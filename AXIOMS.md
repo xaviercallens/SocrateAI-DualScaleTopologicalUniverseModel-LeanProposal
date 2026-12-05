@@ -18,7 +18,28 @@ This file maintains a complete, auditable inventory of all non-standard assumpti
 
 ## Current Inventory
 
-### Axioms — Total Count: **2** declared, **1 load-bearing** (in `Axioms/`)
+### Axioms — Total Count: **0** declared (since 2026-12-05)
+
+> ### 2026-12-05 — BOTH AXIOMS RETIRED (owner's decision)
+>
+> On 2026-12-05 Xavier (T0) authorized the retirement of the two remaining
+> axioms ("Oui, retirer les deux"), items **D-2** and **D-3** of the axiom
+> inventory `docs/AXIOM_INVENTORY_2026-12-05.md` (LeanMaster repository, rows
+> S1-01 and S1-02). No `axiom` is declared any more in `Agora/`, `OpenGoals/`
+> or `Tests/`. The only `axiom` lines left in the repository are 8 in vendored
+> third-party code under `external/zenodo_20290893/`, which is a separate Lake
+> package that no target here imports. `Agora/Axioms/` no longer exists; the
+> rule that any future `axiom` must live in an `Axioms/` directory and be
+> registered here is unchanged.
+>
+> | Former axiom | Disposition |
+> |---|---|
+> | `obrien2016_theorem6_2` | **Retiré le 2026-12-05 sur décision de Xavier (D-3 de l'inventaire, option (a)).** `open_goal_partner_integral_s7` is now proved by `S7Mod4.s7_partner_integral_axiom_free`; its locked statement hash `4d25a70896b021d7` is unchanged. The legacy `Partner.s7_partner_integral` (locked hash `c5fa59921d70cc5c`, removed from `docs/statement_lock.json`) and `Agora/Axioms/OBrien2016.lean` were deleted. This revises the 2026-09-20 choice below to keep both derivations "so they can be compared". O'Brien (2016), Theorem 6.2, stays cited in prose at tier L; the former Lean transcription is at `git show d990fc4:Agora/Axioms/OBrien2016.lean`. `Discharges: obrien2016_theorem6_2`. |
+> | `pipeline_upper_bound` | **Retiré le 2026-12-05 sur décision de Xavier (D-2 de l'inventaire)** — note datée : « retiré le 2026-12-05 sur décision de Xavier (D-2 de l'inventaire) ». This lifts the T0 quarantine decision D3 (2026-07-20, applied 2026-07-24). It is now a `theorem` with the identical statement and the identical name `Agora.Swampland.pipeline_upper_bound`, proved by `⟨1, by norm_num, by norm_num⟩`, in `Agora/Unverified/PipelineBound.lean` (moved out of `Agora/Axioms/`). **It is still DISCLOSED-VACUOUS.** That `S12_max = 1` proves it shows the statement carries no physical content; it was not strengthened, and E-005's discharge path (encoding certified pipeline data) is still open. `pipeline_ensures_perturbative` and `lvs_potential_positivity_and_placeholder` keep their statements and gain no content. `Discharges: pipeline_upper_bound`. |
+>
+> Everything below this box is the state before 2026-12-05, kept as history.
+
+#### Historical state (2026-09-20 to 2026-12-04): **2** declared, **1 load-bearing** (in `Axioms/`)
 
 > ### ⭐ `obrien2016_theorem6_2` IS SUPERSEDED (2026-09-20) — NO LONGER NECESSARY
 >
@@ -80,6 +101,13 @@ This file maintains a complete, auditable inventory of all non-standard assumpti
 
 ### Known tracked gap — vacuous `pipeline_upper_bound` (E-005)
 
+> **Note 2026-12-05.** `pipeline_upper_bound` is no longer an axiom: it is a
+> theorem with the same statement, proved by the witness `1` (retiré le
+> 2026-12-05 sur décision de Xavier, D-2 de l'inventaire; see the box at the
+> top of this inventory). The gap described below is unchanged in substance —
+> the statement still encodes no pipeline data — and E-005 stays open for
+> that reason. The block below is the 2026-07-18 text.
+
 > **Disclosed 2026-07-18 (T0, F6 discipline, found during S1-07).**
 > `Agora/Swampland/DualScaleStability.lean` (pre-existing, on `main`) contains
 >
@@ -103,6 +131,7 @@ This file maintains a complete, auditable inventory of all non-standard assumpti
 | Phase | Max allowed | Used | Remaining | Status |
 |-------|-----------|------|-----------|--------|
 | **Phase 0** (baseline) | — | 0 | — | Open |
+| *Current (2026-12-05)* | — | **0** | — | both axioms retired, see above |
 | **Phase 1** (geometry axiomatization, per S1-05) | TBD by T0 | — | — | Pending |
 | **Phase 2** (K3 criteria verification) | TBD | — | — | Pending |
 

@@ -60,6 +60,12 @@
   `open_goal_partner_integral_s7`; this result reduces that goal to a purely
   2-adic statement but does not close it. Do not cite this file as discharging it.
 
+  [Note 2026-12-05: the 2-adic statement was proved in `S7Mod4` (2026-09-20),
+  and the O'Brien axiom was deleted on 2026-12-05 (owner's decision, D-3 (a) of
+  the 2026-12-05 axiom inventory); `open_goal_partner_integral_s7` now rests on
+  `S7Mod4.s7_partner_integral_axiom_free`. The paragraph above is the 2026-09-20
+  record. This file still does not, by itself, prove integrality.]
+
   Provenance: proved by a 9-agent workflow (recon → lemma DAG → kernel-checked
   attempts → independent verification), then re-verified by the session main loop
   against the repository's own declaration with a statement lock plus a negative

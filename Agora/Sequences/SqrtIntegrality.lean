@@ -23,6 +23,12 @@
   not proof. `s7_partner_integral` therefore STILL rests on the O'Brien axiom;
   this file adds a second, conditional route and changes no existing status.
 
+  [Note 2026-12-05: `S7Mod4.s7_partner_integral_axiom_free` later proved the
+  congruence and used this route; `Axioms.obrien2016_theorem6_2` and the theorem
+  `s7_partner_integral` were deleted on 2026-12-05 (owner's decision, D-3 (a)
+  of the 2026-12-05 axiom inventory). The paragraph above is the 2026-09-20
+  record.]
+
   The criterion is SUFFICIENT, NOT NECESSARY: `s = (1+z)²` has `s 1 = 2` and an
   integral square root. It does separate the sporadic candidates the right way —
   `s10 1 = 2` and `s18`'s `b = 6` both fail it at `n = 1` — but that is an

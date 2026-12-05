@@ -7,6 +7,10 @@
 
   This retires the development's only literature axiom. `AXIOMS.md` goes from two
   entries to one (`pipeline_upper_bound`, disclosed-vacuous, remains).
+  [Note 2026-12-05: on that date the owner decided to retire both remaining
+  axioms (D-2, D-3 (a) of the 2026-12-05 axiom inventory). The O'Brien axiom is
+  deleted, and `pipeline_upper_bound` is now a theorem (still disclosed-vacuous).
+  `AXIOMS.md` lists zero axioms.]
 
   ────────────────────────────────────────────────────────────────────────────────
   THE MECHANISM: DIVISIBILITY IS TERMWISE
@@ -64,6 +68,9 @@
   The legacy `Partner.s7_partner_integral` still routes through
   `Axioms.obrien2016_theorem6_2` and is retained so the two derivations can be
   compared; `s7_partner_integral_axiom_free` below is the one to cite.
+  [Note 2026-12-05: no longer true. The legacy theorem and the axiom were
+  deleted on 2026-12-05 (owner's decision, D-3 (a)); `open_goal_partner_integral_s7`
+  is now proved by `s7_partner_integral_axiom_free`.]
   ════════════════════════════════════════════════════════════════════════════════
 -/
 
@@ -155,7 +162,8 @@ theorem four_dvd_s7_int (n : ℕ) (hn : 1 ≤ n) : (4 : ℤ) ∣ (s7 n : ℤ) :=
     Same conclusion as `Partner.s7_partner_integral`, which routes through
     `Axioms.obrien2016_theorem6_2`. This one does not: its axiom set is
     `propext`, `Classical.choice`, `Quot.sound`. This is the declaration to
-    cite. -/
+    cite. [Note 2026-12-05: the legacy `Partner.s7_partner_integral` and
+    the O'Brien axiom were deleted that day (owner's decision, D-3 (a)).] -/
 theorem s7_partner_integral_axiom_free :
     ∀ n, IsIntegral (partnerSeq s7_params n) :=
   SqrtIntegrality.s7_partner_integral_of_congruence four_dvd_s7_int

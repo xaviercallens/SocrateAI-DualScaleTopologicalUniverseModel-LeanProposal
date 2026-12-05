@@ -39,6 +39,13 @@
     is a bare existential discharged from the DISCLOSED-VACUOUS axiom
     `pipeline_upper_bound`. Its docstring's "S_{1,2} ≤ 1.177" appears nowhere in
     the statement.
+    [Note 2026-12-05: `pipeline_upper_bound` is now a theorem with the same
+    statement, proved by the witness `1`, in `Agora/Unverified/PipelineBound.lean`
+    (retiré le 2026-12-05 sur décision de Xavier, D-2 de l'inventaire). It is
+    still DISCLOSED-VACUOUS; conjunct (v) gained no content.]
+  * `PipelineBound.lean` — added 2026-12-05: the former axiom
+    `pipeline_upper_bound`, now a vacuous theorem, moved here from
+    `Agora/Axioms/`.
   * `ChameleonRescue.lean` — M87* chameleon numerics.
   * `DiscriminantLocus.lean` — an F-theory "physical dictionary" mapping Δ_obs to
     dark-matter subhaloes and Kodaira types to gauge algebras. ⚠️ The Kodaira

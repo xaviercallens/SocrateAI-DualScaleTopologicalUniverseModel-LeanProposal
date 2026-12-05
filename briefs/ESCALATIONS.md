@@ -298,6 +298,20 @@ substantive mathematical content.
 **Filed by:** Fable 5 (T0), during WP S1-07 honesty pass  
 **Date:** 2026-07-18  
 **Status:** OPEN — T0 decision recorded below; discharge deferred to a dedicated WP.
+
+> **Update 2026-12-05 — axiom retired, gap still open.** On 2026-12-05 Xavier (T0) decided
+> to retire the axiom ("Oui, retirer les deux"; D-2 of the 2026-12-05 axiom inventory,
+> `docs/AXIOM_INVENTORY_2026-12-05.md` in the LeanMaster repository). This lifts D3
+> (2026-07-20, quarantine kept). `pipeline_upper_bound` is now a **theorem** with the
+> identical statement and name, proved by `⟨1, by norm_num, by norm_num⟩`, in
+> `Agora/Unverified/PipelineBound.lean` (moved out of `Agora/Axioms/`). Retiré le
+> 2026-12-05 sur décision de Xavier (D-2 de l'inventaire). What this closes: the
+> axiom's presence in the trusted base. What it does **not** close: the substance of
+> E-005. The statement is satisfiable by `S12_max = 1`, carries no physical content, and
+> encodes no pipeline data; it was not strengthened. WP S1-09 (encode certified pipeline
+> data and restate the bound about it) is still the discharge path, and the rule below —
+> no prose may cite `pipeline_upper_bound` or `perturbative_regime` results as
+> data-carrying — still applies. The text below is the 2026-07-18 record.
 **2026-07-20 (D3, two-model):** Deep Think concurs — **MAINTAIN QUARANTINE.** A Lean kernel
 cannot prove a theorem about a pipeline float (1.177) without a deterministic data bridge;
 forging one to shed the axiom tag is an epistemic vulnerability. Keep as an explicit

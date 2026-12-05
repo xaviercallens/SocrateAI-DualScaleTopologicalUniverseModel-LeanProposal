@@ -166,6 +166,9 @@ Three things about these gates, each mutation-verified and recorded in [`LL.md`]
 - ⚠️ **`axiom_audit.py` exits 1 permanently here.** It fails on any registered axiom and the
   steady state is **3** — the two disclosed axioms of [`AXIOMS.md`](AXIOMS.md), neither
   load-bearing. Compare the count against 3, never against 0, and read *which* theorems fail.
+  **Update 2026-12-05:** both axioms were retired that day (owner's decision, D-2 and D-3 (a)
+  of the 2026-12-05 axiom inventory), so the expected count is now **0** and
+  `scripts/release_gates.sh` sets `EXPECTED_FAILING=0`. The sentence above is the 2026-09 state.
 - ⚠️ **There is no CI** (CLAUDE.md rule 3). This script, run by a human, is the gate.
 
 ```bash
@@ -234,6 +237,12 @@ Last checked 2026-09-29 at the pin above. **Re-run the commands rather than trus
 | Statement lock | OK — 555 declarations in 40 files; mutation-verified to fire |
 | `scripts/export_open_goals.py` | all **5** registered goals report `closed` |
 
+**Re-checked 2026-12-05, after the two axioms were retired** (branch `axioms/retire-r1-2026-12-05`):
+`lake build Agora OpenGoals Tests` 3730 jobs, exit 0, no `sorry` warning; axiom audit of `Agora`
+**432 theorems, 0 failing** (exit 0) and of `OpenGoals` 5 theorems, 0 failing (exit 0); `Tests`
+4 of 5 fail only on the disclosed `native_decide` golden tests; statement lock OK. The table above
+is the 2026-09-29 state.
+
 ## 🎯 The last `sorry` is closed (2026-09-20)
 
 `open_goal_partner_eq_sqrt_s7` — that the recurrence-defined order-2 partner of Cooper's s₇ **is**
@@ -253,7 +262,8 @@ wrong. The label describes a proof route, not a goal.
 New consequence: `partner_s7_dyadic` — the s₇ partner lies in ℤ[1/2] for every `n`, upgrading a
 PASS(59) observation to a theorem and excluding every odd prime. ⚠️ Dyadic is **not** integral:
 this reduces `open_goal_partner_integral_s7` to a purely 2-adic statement, and does **not**
-discharge `obrien2016_theorem6_2`.
+discharge `obrien2016_theorem6_2`. *(Note 2026-12-05: the 2-adic statement was later proved
+(`S7Mod4`) and the axiom was deleted on 2026-12-05; see [§ Axioms retired](#axioms-retired-2026-12-05).)*
 
 **Same day, three follow-ons (all kernel-proved, standard axioms only):**
 - **The bridge holds for the whole Cooper template** (`SqrtBridgeGeneric.partner_eq_sqrt`): for
@@ -354,7 +364,9 @@ identity. It is an elementary, self-contained, machine-checked proof needing no 
 input. The modulus is sharp (`8 ∤ s₇(1) = 4`) and the criterion discriminates
 (`4 ∤ s₁₀(1)`). The citation axiom is **retained, not deleted** — `S7Mod4` transitively
 imports `PartnerIntegrality`, so the legacy theorem cannot be rewired without a cycle, and
-keeping both lets the derivations be compared.
+keeping both lets the derivations be compared. *(Superseded 2026-12-05: the axiom and the
+legacy theorem were deleted; `open_goal_partner_integral_s7` is now proved from
+`s7_partner_integral_axiom_free`. See [§ Axioms retired](#axioms-retired-2026-12-05).)*
 
 **Why it had looked hard.** Three recorded failures all attacked a *recurrence*: mod 4 on
 the order-3 recurrence (the `(n+1)³` leading coefficient is even for odd `n`), mod 2 on the
@@ -372,6 +384,31 @@ The two axioms, both registered in [`AXIOMS.md`](AXIOMS.md):
 - **`pipeline_upper_bound`** — flagged **DISCLOSED-VACUOUS**: vacuously true, encodes no pipeline
   data, **not** discharged. The two theorems reaching it carry no content from it; do not cite it
   as evidence.
+
+The list above is the 2026-09-20 state. It is superseded by the next section.
+
+### Axioms retired (2026-12-05)
+
+On 2026-12-05 the owner decided to retire both axioms ("Oui, retirer les deux"; items D-2 and
+D-3 of the 2026-12-05 axiom inventory, `docs/AXIOM_INVENTORY_2026-12-05.md` in the LeanMaster
+repository). Since that date **no `axiom` is declared in `Agora/`, `OpenGoals/` or `Tests/`**;
+the only `axiom` lines left in the repository are in vendored third-party code under
+`external/`, which no build target imports.
+
+- **`obrien2016_theorem6_2`** — *retiré le 2026-12-05 sur décision de Xavier (D-3 de
+  l'inventaire, option (a)).* `open_goal_partner_integral_s7` (statement unchanged, locked hash
+  `4d25a70896b021d7`) is now proved by `S7Mod4.s7_partner_integral_axiom_free`. The legacy
+  `Partner.s7_partner_integral` and `Agora/Axioms/OBrien2016.lean` were deleted. O'Brien 2016,
+  Theorem 6.2, stays cited in prose, at tier L; the old Lean transcription is at
+  `git show d990fc4:Agora/Axioms/OBrien2016.lean`.
+- **`pipeline_upper_bound`** — *retiré le 2026-12-05 sur décision de Xavier (D-2 de
+  l'inventaire).* This lifts T0 decision D3 (quarantine kept, 2026-07-20). It is now a
+  **theorem** with the identical statement and name, proved by the witness `1`, in
+  `Agora/Unverified/PipelineBound.lean`. That a witness as trivial as `S12_max = 1` proves it
+  shows the statement carries **no physical content**: it is still DISCLOSED-VACUOUS, the two
+  theorems that use it still carry nothing from it, and it must not be cited as evidence. It
+  was not strengthened. E-005's discharge path (a genuine encoding of certified pipeline data)
+  is still open.
 
 `native_decide` is confined to `Tests/` (four golden numeric tests, each tagged `TRUST:
 native_decide`). Results proved that way are kernel-checked *modulo compiler trust*, not plain
@@ -437,6 +474,10 @@ typing fact) recorded there. Please do not cite it as established.
 > rest of this notice — the two vacuous `ℕ → ℕ` theorems, and s10/s18 non-integrality — stands
 > unchanged. See [§⭐](#-no-literature-axiom-is-load-bearing-2026-09-20) and
 > [§🎯](#-the-last-sorry-is-closed-2026-09-20).
+>
+> *Correction dated 2026-12-05: the sentence "the declaration `open_goal_partner_integral_s7` no longer exists in the
+> source" is wrong; the declaration exists (`OpenGoals/PartnerIntegrality.lean`) and is now proved by
+> `exact S7Mod4.s7_partner_integral_axiom_free`, with its locked statement unchanged.*
 
 ---
 
@@ -469,7 +510,8 @@ theorem is true, compiles, passes every gate, and proves **less than its name sa
 ```
 .
 ├── Agora/                  # The mathematics. No `sorry` anywhere.
-│   ├── Axioms/             # The ONLY place an `axiom` may be declared (see AXIOMS.md)
+│   ├── Axioms/             # The ONLY place an `axiom` may be declared (see AXIOMS.md).
+│   │                       #   Empty and absent since 2026-12-05: both axioms retired.
 │   ├── Sequences/          # Cooper sequences, recurrences, θ-form operators, Sym² partners
 │   ├── Geometry/           # Lattices, modular action, the rank-22 embedding assembly
 │   ├── Swampland/          # The Almkvist–van Straten Sym² criterion (`P_cleared_eq_zero`)
@@ -487,7 +529,9 @@ theorem is true, compiles, passes every gate, and proves **less than its name sa
 
 The `Agora/` – `Agora/Axioms/` – `Agora/Unverified/` – `OpenGoals/` split is the epistemic
 contract: the mathematics, the declared assumptions, the material that is **not evidence**, and
-the admitted gaps each have exactly one place to live.
+the admitted gaps each have exactly one place to live. (Since 2026-12-05 `Agora/Axioms/` holds
+no file: both declared assumptions were retired, see [§ Axioms retired](#axioms-retired-2026-12-05).
+The rule that any future `axiom` must live there is unchanged.)
 
 ### ⚠️ `Agora/Unverified/` — the quarantine (2026-09-21)
 

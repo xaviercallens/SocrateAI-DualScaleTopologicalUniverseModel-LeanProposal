@@ -25,12 +25,18 @@
 
   0 sorry in this file (the open goal lives in `OpenGoals/`).
 
+  NOTE 2026-12-05. The paragraph above is the 2026-07 header, kept as history.
+  Integrality of the s7 partner IS proved, for all `n`, in
+  `Agora/Sequences/S7Mod4.lean` (`s7_partner_integral_axiom_free`, no literature
+  axiom). This file no longer imports the O'Brien axiom module, which was deleted
+  on 2026-12-05 together with the theorem `s7_partner_integral` that used it
+  (owner's decision, D-3 (a) of the 2026-12-05 axiom inventory).
+
   ════════════════════════════════════════════════════════════════════════════════
 -/
 
 import Agora.Sequences.CooperRecurrences
 import Agora.Sequences.FormalSqrt
-import Agora.Axioms.OBrien2016
 import Mathlib.Data.Rat.Defs
 import Mathlib.Tactic
 
@@ -157,6 +163,10 @@ theorem s18_partner_not_integral : ¬ ∀ n, IsIntegral (partnerSeq s18_params n
 -- ║  and the theorem below does not touch it structurally, only makes   ║
 -- ║  it redundant for the general claim.                                ║
 -- ╚════════════════════════════════════════════════════════════════════╝
+-- NOTE 2026-12-05: the O'Brien axiom (`Axioms/OBrien2016.lean`) and the theorem
+-- `s7_partner_integral` that used it were DELETED (owner's decision, D-3 (a) of the
+-- 2026-12-05 inventory). The box above is the 2026-07-26 record. Integrality of the
+-- s7 partner is now proved axiom-free in `Agora/Sequences/S7Mod4.lean`.
 
 /-- `partnerPair` unfolds one step on its first projection: definitional,
     structural recursion (no well-founded machinery), so `rfl` suffices. -/
@@ -178,7 +188,9 @@ private theorem partnerPair_snd_succ (p : CooperRecurrenceParams) (k : ℕ) :
     to express `partnerSeq (k+2)` via `partnerSeq (k+1)` and `partnerSeq k`,
     then checks the resulting polynomial identity with `s7_params` substituted
     by `field_simp; ring` — the mechanical half of "our object is O'Brien's
-    `c₇`". -/
+    `c₇`". [Note 2026-12-05: `Axioms.obrien2016_theorem6_2` was deleted that
+    day; this lemma is kept because it shows our sequence is O'Brien's `c₇`,
+    which is what the prose citation of his Theorem 6.2 relies on.] -/
 theorem partnerSeq_s7_recurrence (k : ℕ) :
     ((k : ℚ) + 2) ^ 2 * partnerSeq s7_params (k + 2) =
       (26 * ((k : ℚ) + 1) ^ 2 + 13 * ((k : ℚ) + 1) + 2) * partnerSeq s7_params (k + 1)
@@ -216,16 +228,18 @@ theorem partnerSeq_zero (p : CooperRecurrenceParams) : partnerSeq p 0 = 1 := rfl
 
 theorem partnerSeq_one (p : CooperRecurrenceParams) : partnerSeq p 1 = (p.b : ℚ) / 2 := rfl
 
-/-- **The s7 partner is integral. Complete, unconditional — Theorem, not
-    PASS(N).** Closes `open_goal_partner_integral_s7` via `partnerSeq_s7_recurrence`
-    (mechanical: our recurrence matches O'Brien's) and `obrien2016_theorem6_2`
-    (external: his recurrence forces integer values). -/
-theorem s7_partner_integral : ∀ n, IsIntegral (partnerSeq s7_params n) := by
-  have h := Agora.Axioms.obrien2016_theorem6_2 (partnerSeq s7_params)
-    s7_partner_values.1 s7_partner_values.2.1 partnerSeq_s7_recurrence
-  intro n
-  obtain ⟨m, hm⟩ := h n
-  exact ⟨m, hm⟩
+-- REMOVED 2026-12-05 (retiré le 2026-12-05 sur décision de Xavier, D-3 option (a)
+-- of the 2026-12-05 axiom inventory): the legacy theorem `s7_partner_integral`, which
+-- proved `∀ n, IsIntegral (partnerSeq s7_params n)` from `partnerSeq_s7_recurrence`,
+-- `s7_partner_values` and the literature axiom `Axioms.obrien2016_theorem6_2`
+-- (O'Brien 2016, Thm 6.2). Both the theorem and the axiom are deleted. The same
+-- statement is proved without any literature axiom by
+-- `Agora.Sequences.S7Mod4.s7_partner_integral_axiom_free`, which is what
+-- `open_goal_partner_integral_s7` now uses. (It cannot live in this file: `S7Mod4`
+-- imports this file transitively.) The old proof is in git history at d990fc4.
+-- `partnerSeq_s7_recurrence` above is kept: it is a true statement in its own right
+-- (our recurrence is O'Brien's), and it is what makes the O'Brien citation in prose
+-- (tier L) apply to our object.
 
 -- ╔════════════════════════════════════════════════════════════════════╗
 -- ║  §4. INTEGRALITY OF THE s7 PARTNER — PASS(7) (superseded, kept)     ║

@@ -19,6 +19,8 @@
       Agora/Sequences/ThetaOperators.lean via Agora.Geometry.FTheoryFibration.
     - pipeline_upper_bound: S_{1,2} ≤ 1.177 (GPU pipeline result) — NOTE: the
       statement is a vacuous existential; recorded as tracked gap E-005.
+      [2026-12-05: now a theorem, same statement, witness 1 — retiré le
+      2026-12-05 sur décision de Xavier, D-2 de l'inventaire. Still vacuous.]
     - m87_numerical_certificate: (10⁶)^{1/4} > 2.905
     - density_threshold_certificate: 0.155 · R^{1/4} > 0.42 for R ≥ 55
     - exists_real_above_0_45: converted from axiom to (trivially provable)
@@ -251,6 +253,14 @@ theorem dual_scale_components_conjunction :
 
   TOTAL: 3 axioms (1 empirical — flagged vacuous, 2 numerical certificates)
   TOTAL sorry: 0
+
+  NOTE 2026-12-05 (this inventory block is the 2026-07-18 state, kept as
+  history): none of the three listed items is an axiom any more. The two
+  numerical certificates were proved on 2026-07-18 (AXIOMS.md). The empirical
+  one, `pipeline_upper_bound`, became a theorem on 2026-12-05 with the same
+  statement, proved by the witness `1` (retiré le 2026-12-05 sur décision de
+  Xavier, D-2 de l'inventaire; now in `Agora/Unverified/PipelineBound.lean`).
+  It is still DISCLOSED-VACUOUS: it encodes no pipeline data.
 -/
 
 end Agora.Master

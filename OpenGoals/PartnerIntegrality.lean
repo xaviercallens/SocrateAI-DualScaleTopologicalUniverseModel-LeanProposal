@@ -99,10 +99,23 @@ open Agora.Sequences Agora.Sequences.Partner
     integer values. Cited as `Axioms.obrien2016_theorem6_2`
     (`Agora/Axioms/OBrien2016.lean`, registered `AXIOMS.md`). No modular-forms
     machinery needed to be built: it is needed to ESTABLISH O'Brien's
-    q-expansions, not to USE his already-published conclusion. -/
+    q-expansions, not to USE his already-published conclusion.
+
+    ⭐ RE-PROVED 2026-12-05 WITHOUT THE AXIOM (retiré le 2026-12-05 sur
+    décision de Xavier, D-3 option (a) de l'inventaire). Statement unchanged
+    (locked hash `4d25a70896b021d7`). The proof is now
+    `Agora.Sequences.S7Mod4.s7_partner_integral_axiom_free` (axioms `propext`,
+    `Classical.choice`, `Quot.sound`). The legacy theorem
+    `Partner.s7_partner_integral` and the literature axiom
+    `Axioms.obrien2016_theorem6_2` described above were DELETED the same day;
+    everything above this paragraph is the historical record of the
+    2026-07-26 closure and is kept as such. O'Brien (2016), Theorem 6.2, stays
+    cited in prose (tier L); the transcription that was in
+    `Agora/Axioms/OBrien2016.lean` is at
+    `git show d990fc4:Agora/Axioms/OBrien2016.lean`. -/
 theorem open_goal_partner_integral_s7 :
     ∀ n, IsIntegral (partnerSeq s7_params n) := by
-  exact Agora.Sequences.Partner.s7_partner_integral
+  exact Agora.Sequences.S7Mod4.s7_partner_integral_axiom_free
 
 /-- ⭐ **THE AXIOM IS NO LONGER NEEDED (2026-09-20).** The goal above is now also
     proved WITHOUT `Axioms.obrien2016_theorem6_2`, by
@@ -121,7 +134,12 @@ theorem open_goal_partner_integral_s7 :
     circularly via integrality itself). The closing argument touches no
     recurrence at all. The obstruction was the representation, not the depth —
     the third time in this file that a goal recorded as blocked fell to a change
-    of representation rather than to new machinery. -/
+    of representation rather than to new machinery.
+
+    Note 2026-12-05: `open_goal_partner_integral_s7` above is now proved by the
+    same axiom-free route, and the axiom has been deleted (D-3 (a) of the
+    2026-12-05 inventory, owner's decision). This declaration is kept; the two
+    are now the same proof under two names. -/
 theorem open_goal_partner_integral_s7_axiom_free :
     ∀ n, IsIntegral (partnerSeq s7_params n) :=
   Agora.Sequences.S7Mod4.s7_partner_integral_axiom_free
@@ -264,7 +282,12 @@ theorem open_goal_partner_integral_s7_axiom_free :
     excluding every odd prime. ⚠️ This does NOT discharge
     `Axioms.obrien2016_theorem6_2`: dyadic is not integral. It reduces
     `open_goal_partner_integral_s7` to a purely 2-adic statement; that statement
-    is open and was not attempted. ★★ -/
+    is open and was not attempted. ★★
+
+    [Note 2026-12-05: the 2-adic statement was later proved (`S7Mod4`,
+    2026-09-20), and `Axioms.obrien2016_theorem6_2` was deleted on 2026-12-05
+    (owner's decision, D-3 (a) of the inventory). The paragraph above is the
+    2026-09-20 record.] -/
 theorem open_goal_partner_eq_sqrt_s7 :
     ∀ n, partnerSeq s7_params n = FormalSqrt.sqrtSeq (fun k => (s7 k : ℤ)) n :=
   Agora.Sequences.SqrtBridge.partner_eq_sqrt_s7

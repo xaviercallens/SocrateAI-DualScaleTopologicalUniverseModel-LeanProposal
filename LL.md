@@ -99,6 +99,10 @@ information and must be compared against `EXPECTED_FAILING`, never against zero.
 usable pass/fail in LeanMaster, which registers none — **same code, different policy.** Ask of a
 gate not only *have I seen it go red* but **can it go green in this repository's steady state?** A
 signal engineered to be ignored is worse than no signal.
+*Note 2026-12-05: both registered axioms were retired that day (owner's decision, D-2 and D-3 (a)
+of the 2026-12-05 axiom inventory; see AXIOMS.md), so the steady state is now zero and
+`EXPECTED_FAILING=0` in `release_gates.sh`. The audit can go green here from that date; the lesson
+above stands for any repository whose steady state is not zero.*
 
 **§3.4 A gate that has never been seen go red is a gate you are trusting, not running.** Mutate and
 watch it fire. Statement lock, mutation-verified: `T7_disc : |T7.det| = 14` → `= 15` gives

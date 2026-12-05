@@ -11,6 +11,13 @@
 % "blocked-on-mathlib" ruling on it was wrong -- see
 % briefs/BRIDGE_GOAL_CLOSED_2026_09_20.md. Sorry-count claims updated throughout.
 % Axiom inventory checked against AXIOMS.md and Agora/Axioms/*.lean.
+% UPDATE 2026-12-05: both axioms were retired on the owner's decision (D-2, D-3
+% option (a) of the 2026-12-05 axiom inventory): obrien2016_theorem6_2 and the
+% legacy s7_partner_integral were deleted (open_goal_partner_integral_s7 is now
+% proved by S7Mod4.s7_partner_integral_axiom_free); pipeline_upper_bound is now
+% a theorem with the same statement (witness 1), still vacuous. Agora/Axioms/
+% no longer exists. Dated notes added in \S\ref{subsec:axioms} and
+% \S\ref{subsec:not-checked}; the earlier text is kept as the record.
 % ============================================================================
 \section{The formal development}\label{sec:formalization}
 
@@ -38,7 +45,7 @@ Directory & Contents and rule \\
 \midrule
 \artifact{Agora/} & The mathematics. No \artifact{sorry} anywhere. \\
 \artifact{Agora/Axioms/} & The only permitted location for an
-  \artifact{axiom} declaration. \\
+  \artifact{axiom} declaration. (Empty, hence absent, since 2026-12-05.) \\
 \artifact{OpenGoals/} & The only permitted location for a \artifact{sorry};
   each is a named goal. \\
 \artifact{Tests/} & Golden numeric tests against independently computed
@@ -183,6 +190,21 @@ a transcription error pass \artifact{ring} undetected.
 
 \subsection{The axiom inventory, in full}\label{subsec:axioms}
 
+\paragraph{Update, 2026-12-05.} The development now declares \emph{no}
+axiom. On 2026-12-05 the owner decided to retire both declarations described
+below (retir\'es le 2026-12-05 sur d\'ecision de Xavier, items D-2 and D-3 of
+the 2026-12-05 axiom inventory). The O'Brien axiom was deleted together with
+\artifact{s7\_partner\_integral}, the only theorem that used it:
+\artifact{open\_goal\_partner\_integral\_s7}, with its statement unchanged, is
+now proved by \artifact{S7Mod4.s7\_partner\_integral\_axiom\_free}, whose axioms
+are \artifact{propext}, \artifact{Classical.choice} and \artifact{Quot.sound}.
+Theorem~\ref{thm:obrien} remains cited in the text, at status (C); it is no
+longer an input to any kernel-checked statement. \artifact{pipeline\_upper\_bound}
+is now a theorem with the same statement, proved by the witness $1$; that this
+witness suffices shows the statement carries no physical content, and it was not
+strengthened. The rest of this subsection is the text as it stood before
+2026-12-05.
+
 The development registers exactly one load-bearing literature axiom.
 
 \begin{center}
@@ -257,7 +279,9 @@ alongside the general theorem, and the summary theorem
 
 \begin{itemize}
 \item \emph{Theorem~\ref{thm:obrien}}, as discussed. Kernel-checked:
-  that our sequence satisfies its hypotheses.
+  that our sequence satisfies its hypotheses. (Update 2026-12-05: the
+  theorem is no longer used by the formalization; integrality of the $s_7$
+  partner is kernel-checked without it, see \S\ref{subsec:axioms}.)
 \item \emph{That Gorodetsky's operator is the right operator for the Cooper
   sequences.} Our $\theta$-coefficients \artifact{cooperC3}--\artifact{cooperC0}
   encode eq.~(1.7) of \cite{Gorodetsky2023}, and every symmetric-square identity
@@ -366,7 +390,8 @@ remain exact.
 % tag v4.34.0-rc2, rev 85e3a25e006c35636f0e53b0e9296caca2685bc0 -- re-verified
 % at the new pin 2026-09-20 by Opus 5; axiom inventory, native_decide
 % disclosure and sorry location all re-checked, all unchanged); axiom text transcribed from
-% Agora/Axioms/OBrien2016.lean; second axiom + hook rules from AXIOMS.md;
+% Agora/Axioms/OBrien2016.lean (deleted 2026-12-05; see
+% `git show d990fc4:Agora/Axioms/OBrien2016.lean`); second axiom + hook rules from AXIOMS.md;
 % native_decide disclosure from Tests/CooperSequences.lean header; remaining
 % sorry located by grep (OpenGoals/PartnerIntegrality.lean:201 only);
 % three-strikes record transcribed verbatim from

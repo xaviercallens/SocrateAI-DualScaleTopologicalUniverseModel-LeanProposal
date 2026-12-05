@@ -34,6 +34,8 @@
 
   ⚠️ Dyadic is not integral. Nothing here discharges
   `Axioms.obrien2016_theorem6_2`.
+  [Note 2026-12-05: that axiom no longer exists; it was deleted on 2026-12-05,
+  owner's decision, D-3 (a) of the 2026-12-05 axiom inventory.]
 
   0 sorry. Axioms: Lean's three only.
   ════════════════════════════════════════════════════════════════════════════════
