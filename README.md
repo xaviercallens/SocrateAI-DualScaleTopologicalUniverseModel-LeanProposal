@@ -474,6 +474,10 @@ typing fact) recorded there. Please do not cite it as established.
 > rest of this notice — the two vacuous `ℕ → ℕ` theorems, and s10/s18 non-integrality — stands
 > unchanged. See [§⭐](#-no-literature-axiom-is-load-bearing-2026-09-20) and
 > [§🎯](#-the-last-sorry-is-closed-2026-09-20).
+>
+> *Correction dated 2026-12-05: the sentence "the declaration `open_goal_partner_integral_s7` no longer exists in the
+> source" is wrong; the declaration exists (`OpenGoals/PartnerIntegrality.lean`) and is now proved by
+> `exact S7Mod4.s7_partner_integral_axiom_free`, with its locked statement unchanged.*
 
 ---
 
