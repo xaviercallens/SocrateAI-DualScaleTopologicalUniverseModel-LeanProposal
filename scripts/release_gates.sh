@@ -16,6 +16,9 @@
 #    three. So it is compared against EXPECTED_FAILING below, never against
 #    zero. A gate that can never go green is a signal engineered to be ignored;
 #    if you add or discharge a registered axiom, change that number deliberately.
+#    UPDATE 2026-12-05: both registered axioms were retired (owner's decision,
+#    D-2 and D-3 (a) of the 2026-12-05 axiom inventory), so the steady state is
+#    now ZERO and EXPECTED_FAILING is 0. The text above is the 2026-09 state.
 #  * A `sorry` does NOT fail the build (exit 0, warning only). The audit is what
 #    catches it, via `sorryAx`. Do not read a green build as a no-sorry result.
 #  * The two audit scripts are READING LISTS, not verdicts. They cannot establish
@@ -26,8 +29,10 @@
 set -uo pipefail
 cd "$(dirname "$0")/.." || exit 2
 
-EXPECTED_FAILING=3   # pipeline_ensures_perturbative, lvs_potential_positivity_and_placeholder,
-                     # legacy s7_partner_integral — all registered in AXIOMS.md and disclosed.
+EXPECTED_FAILING=0   # 2026-12-05: was 3 (pipeline_ensures_perturbative,
+                     # lvs_potential_positivity_and_placeholder, legacy s7_partner_integral).
+                     # pipeline_upper_bound is now a theorem; the O'Brien axiom and
+                     # s7_partner_integral were deleted. See AXIOMS.md.
 LM="${LM:-$HOME/SocrateAI-Scientific-Agora-LeanMaster}"
 log=$(mktemp -d)/gates.log
 rc=0

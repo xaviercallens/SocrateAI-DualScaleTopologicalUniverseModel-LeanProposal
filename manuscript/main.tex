@@ -185,6 +185,11 @@ that:
     verified about recurrence satisfaction (Section~\ref{sec:integrality}).
 \end{enumerate}
 
+% NOTE 2026-12-05 (comment only; the rendered text and main.pdf are left as
+% published): the axiom referred to here, pipeline_upper_bound, is no longer an
+% axiom. It is a theorem with the same vacuous statement, proved by the witness 1
+% (owner's decision, D-2 of the 2026-12-05 axiom inventory; see AXIOMS.md). The
+% repository now declares no axiom outside vendored external/ code.
 \paragraph{Scope.} This paper reports \emph{only} the arithmetic/algebraic
 formalization described above. The host repository additionally contains
 exploratory Lean code relating these operators to speculative physical
@@ -283,6 +288,11 @@ repository tooling, are relevant to how this paper's claims should be read:
     in a dedicated \texttt{Axioms/} directory, each with a docstring
     justification and an entry in a repository-level axiom registry. None of
     the results reported in this paper depend on any axiom; the one axiom
+    % NOTE 2026-12-05 (comment only; the rendered text and main.pdf are left as
+    % published): the axiom referred to here, pipeline_upper_bound, is no longer an
+    % axiom. It is a theorem with the same vacuous statement, proved by the witness 1
+    % (owner's decision, D-2 of the 2026-12-05 axiom inventory; see AXIOMS.md). The
+    % repository now declares no axiom outside vendored external/ code.
     presently in the registry (Section~\ref{sec:scope}) is unrelated to the
     sequence/operator formalization and is excluded from this report's scope.
   \item[Citation discipline.] Every definition encoding a literature object
@@ -586,6 +596,11 @@ of it is reported here, for two concrete reasons documented in the
 repository's own source:
 \begin{enumerate}
   \item one axiom underlying part of that material is explicitly
+    % NOTE 2026-12-05 (comment only; the rendered text and main.pdf are left as
+    % published): the axiom referred to here, pipeline_upper_bound, is no longer an
+    % axiom. It is a theorem with the same vacuous statement, proved by the witness 1
+    % (owner's decision, D-2 of the 2026-12-05 axiom inventory; see AXIOMS.md). The
+    % repository now declares no axiom outside vendored external/ code.
     self-documented in its own docstring as \emph{vacuous} (it asserts the
     existence of a real number satisfying a bound, witnessed trivially by
     $1$, and is stated to encode no actual pipeline data pending a
@@ -616,6 +631,11 @@ paper's mathematical results establish, or depend on, any physical claim.
   \item \textbf{Sorry/axiom audit:} zero \lstinline{sorry} and zero axioms
     outside the quarantined \texttt{Axioms/} directory in any file cited in
     this paper; the one repository-wide axiom (Section~\ref{sec:scope}) does
+    % NOTE 2026-12-05 (comment only; the rendered text and main.pdf are left as
+    % published): the axiom referred to here, pipeline_upper_bound, is no longer an
+    % axiom. It is a theorem with the same vacuous statement, proved by the witness 1
+    % (owner's decision, D-2 of the 2026-12-05 axiom inventory; see AXIOMS.md). The
+    % repository now declares no axiom outside vendored external/ code.
     not occur in, and is not reachable from, any result reported here.
   \item \textbf{Open-goal export:} \texttt{python3 scripts/export\_open\_goals.py}
     regenerates a machine-readable list of open goals; at the time of writing

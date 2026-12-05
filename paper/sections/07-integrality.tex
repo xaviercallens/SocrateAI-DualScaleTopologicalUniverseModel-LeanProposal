@@ -3,6 +3,11 @@
 % Attribution discipline: integrality of the s7 partner is O'Brien 2016 Thm 6.2
 % (CITED), used in the formalization as the single registered literature axiom;
 % the recurrence-matching step is kernel-checked. Nothing here re-proves it.
+% UPDATE 2026-12-05: the axiom obrien2016_theorem6_2 and s7_partner_integral
+% were deleted on the owner's decision (D-3 (a), 2026-12-05 axiom inventory);
+% the formal integrality result is now S7Mod4.s7_partner_integral_axiom_free
+% only. O'Brien stays cited (C). Dated notes in Rem. mod4-status and the proof
+% of the s7 corollary; the earlier text is kept.
 % ============================================================================
 \section{The arithmetic separation of the three candidates}
 \label{sec:integrality}
@@ -182,6 +187,9 @@ axiom set $\{\mathtt{propext},\mathtt{Classical.choice},\mathtt{Quot.sound}\}$.
 \emph{No literature axiom is load-bearing anywhere in the development.} The
 citation axiom is retained rather than deleted, so that the two derivations can
 be compared; it is now used by exactly one theorem, which nothing else needs.
+(Update 2026-12-05: on the owner's decision the citation axiom and that one
+theorem were deleted; the formalization now proves integrality only through
+Theorem~\ref{thm:mod4}. Theorem~\ref{thm:obrien} stays cited here, at status (C).)
 
 We do not claim $4\mid s_7(n)$ as a new theorem --- it follows from the modular
 identity of Remark~\ref{rem:selfdual-status}, which is classical. We claim an
@@ -293,7 +301,10 @@ mechanical identity; it is kernel-checked as
 In the formalization the cited theorem is the registered axiom
 \artifact{obrien2016\_theorem6\_2}, and the conclusion is
 \artifact{s7\_partner\_integral}; see \S\ref{sec:formalization} for the axiom's
-statement and its disclosure.
+statement and its disclosure. (Update 2026-12-05: both declarations were
+deleted on the owner's decision; the kernel-checked integrality statement is
+now \artifact{s7\_partner\_integral\_axiom\_free}, Remark~\ref{rem:mod4-status}.
+The argument above remains valid as mathematics citing O'Brien.)
 \end{proof}
 
 \begin{remark}[PASS(7)]\label{rem:pass7}
@@ -450,7 +461,8 @@ does and does not license is the subject of \S\ref{sec:framework}.
 % Generated-by: Opus 5 (Stream 1 paper agent) | Verified-by: recurrence and
 % values vs Agora/Sequences/PartnerIntegrality.lean (partnerPair, s7/s10/s18_
 % partner_values, partnerSeq_s7_recurrence, s7_partner_integral_pass7) and
-% Agora/Axioms/OBrien2016.lean; dyadic baseline vs Agora/Sequences/FormalSqrt.
+% Agora/Axioms/OBrien2016.lean (deleted 2026-12-05, see `git show
+% d990fc4:Agora/Axioms/OBrien2016.lean`); dyadic baseline vs Agora/Sequences/FormalSqrt.
 % lean (sqrtSeq_dyadic, dyadic_baseline_control); X7/readings/c7 vs Stream 2
 % data/certificates/S7_PARTNER_MODULAR.json; Hauptmodul orders, held-out orders,
 % kappa and controls vs HAUPTMODUL_S7_GAMMA07PLUS.json and

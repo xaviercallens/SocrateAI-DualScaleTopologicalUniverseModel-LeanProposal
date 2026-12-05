@@ -45,7 +45,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic
-import Agora.Axioms.PipelineBound
+import Agora.Unverified.PipelineBound
 
 noncomputable section
 open Real
@@ -290,13 +290,28 @@ theorem T2_mass_positive (p : LVSParams) (tau_T2 : ℝ) :
 -- `Agora.Swampland`, so the references below resolve unchanged. The statement is verbatim; it
 -- carries the `[DISCLOSED-VACUOUS: ...]` tag there and is registered in AXIOMS.md. Still NOT
 -- discharged — see briefs/ESCALATIONS.md E-005.
+--
+-- ⚠️ 2026-12-05: `pipeline_upper_bound` is no longer an axiom (retiré le 2026-12-05 sur
+-- décision de Xavier, D-2 de l'inventaire). It is now a THEOREM with the identical statement
+-- and name, proved by the witness `1`, in `Agora/Unverified/PipelineBound.lean` (moved out of
+-- `Agora/Axioms/`; the import above was updated accordingly). The paragraph above is kept as
+-- history. Nothing below gained content: the statement is still DISCLOSED-VACUOUS (true with
+-- S12_max = 1, encodes no pipeline data), and E-005's discharge path is still open.
 
 /-- The perturbative regime requires the overall modulus to stay
     bounded away from the strong-coupling singularity. -/
 def perturbative_regime (s : ℝ) : Prop := s > 0 ∧ s ≤ 1.177
 
 /-- The pipeline empirical bound places us securely in the perturbative
-    regime, far from any phase transition. -/
+    regime, far from any phase transition.
+
+    ⚠️ DISCLOSURE, added 2026-12-05. The sentence above is the original
+    docstring and overstates the statement. The statement is the bare
+    existential `∃ s, perturbative_regime s`, true with `s = 1`; it is derived
+    from `pipeline_upper_bound`, which is DISCLOSED-VACUOUS and, since
+    2026-12-05, a theorem proved by the witness `1` (formerly an axiom; retiré
+    le 2026-12-05 sur décision de Xavier, D-2 de l'inventaire). No pipeline or
+    survey datum enters, and nothing is placed in any regime. E-005 is open. -/
 theorem pipeline_ensures_perturbative :
     ∃ s : ℝ, perturbative_regime s := by
   obtain ⟨S, hle, hpos⟩ := pipeline_upper_bound
@@ -323,6 +338,13 @@ theorem pipeline_ensures_perturbative :
     `AXIOMS.md`: vacuously true, encoding no pipeline data, and *not*
     discharged. So (v) carries no observational content and this theorem must
     not be cited as placing anything in a perturbative regime.
+
+    ⚠️ **Note, 2026-12-05.** `pipeline_upper_bound` is now a theorem, not
+    an axiom (retiré le 2026-12-05 sur décision de Xavier, D-2 de l'inventaire):
+    same statement, proved by the witness `1`. So (v) no longer rests on an
+    axiom, but it still carries no observational content — the retirement
+    shows the statement is trivially satisfiable, nothing more. Everything in
+    this disclosure about (v) stays true.
 
     This disclosure existed in `README.md` and `AXIOMS.md` but **not here**,
     so it did not travel with the declaration — a reader meeting this theorem

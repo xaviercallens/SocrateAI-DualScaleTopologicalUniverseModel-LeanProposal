@@ -1,6 +1,4 @@
 {
-  "Agora/Axioms/OBrien2016.lean": {},
-  "Agora/Axioms/PipelineBound.lean": {},
   "Agora/Bridge/LeanMasterK3.lean": {
     "leanmaster_b2_matches_lattice_rank": "45a4e19aab411cfa",
     "leanmaster_k3_rank_importable": "c489049fe9a6d454",
@@ -487,7 +485,6 @@
     "s18_partner_not_integral": "958a92a547c71c48",
     "s18_partner_two_not_integral": "e044d3c1a43bcdc1",
     "s18_partner_values": "da2c166a614af10b",
-    "s7_partner_integral": "c5fa59921d70cc5c",
     "s7_partner_integral_pass7": "856be84ddf6af8a7",
     "s7_partner_values": "1a73b7072dc96c74",
     "sqrt_matches_partner_s10": "fa73d2be495c3115",
@@ -770,6 +767,9 @@
     "tower_mass_decreasing": "6e9967612203e4f7"
   },
   "Agora/Unverified/Phenomenology.lean": {},
+  "Agora/Unverified/PipelineBound.lean": {
+    "pipeline_upper_bound": "448bbb540f1efc33"
+  },
   "OpenGoals/CooperRecurrences.lean": {
     "open_goal_recurrence_s10": "6c31591e7e7dcc7b",
     "open_goal_recurrence_s7": "11e0444bf316809b"

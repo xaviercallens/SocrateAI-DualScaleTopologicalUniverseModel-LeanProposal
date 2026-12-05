@@ -39,7 +39,10 @@ $$\Delta_F = 4f^3 + 27g^2$$
 ### Axiom Inventory (for audit):
 1. `empirical_S12_degree`: S₁₂ Picard-Fuchs ODE has degree 2 (AutoEvolve pipeline)
 2. `empirical_s7_degree`: Cooper s₇ Picard-Fuchs ODE has degree 3 (AutoEvolve pipeline)
-3. `pipeline_upper_bound`: S₁₂ ≤ 1.177 (GPU pipeline observation)
+3. `pipeline_upper_bound`: S₁₂ ≤ 1.177 (GPU pipeline observation) — *note 2026-12-05: this list
+   is historical; the statement was always the vacuous `∃ S12_max, S12_max ≤ 1.177 ∧ S12_max > 0`,
+   and it is now a theorem proved by the witness 1 (axiom retired on the owner's decision, see
+   AXIOMS.md). It encodes no pipeline observation.*
 4. `m87_numerical_certificate`: (10⁶)^{1/4} > 2.905 (numerical computation)
 5. `density_threshold_certificate`: 0.155·R^{1/4} > 0.42 for R ≥ 55 (numerical computation)
 6. `m87_alpha_eff_certificate`: ∃ v, v > 0.45 (consequence of axiom 4)

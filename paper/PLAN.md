@@ -94,7 +94,8 @@ repo artifact — see the claims inventory, §3):**
 5. **The formalization itself as a contribution to formalized mathematics.** A worked
    example of formalizing "experimental number theory adjacent to algebraic geometry"
    under an explicit epistemic discipline: axiom quarantine (exactly one load-bearing
-   literature axiom, O'Brien Thm 6.2, registered and disclosed), source-pinned
+   literature axiom, O'Brien Thm 6.2, registered and disclosed — *2026-12-05: both
+   axioms retired on the owner's decision; no axiom remains, see AXIOMS.md*), source-pinned
    definitions, golden validation of the Sym² formula against first-principles examples,
    PASS(N) reporting for finite checks, and named open goals instead of silent
    weakening. — *Artifacts:* `AXIOMS.md`, `Agora/SymSquare.lean` §3,
@@ -175,7 +176,7 @@ exact symbolic computation, reproducible by a repo checker with negative control
 | 5 | Sym² formula D³+3pD²+(2p²+p'+4q)D+(4pq+2q') validated on two first-principles examples | LEAN | `Agora/SymSquare.lean` §3 golden tests |
 | 6 | s7 params (13,4,-27,3); s10 (6,2,-64,4); s18 (14,6,192,-12) | CITED (Cooper 2012 Table 1 / Gorodetsky) + LEAN (encoded, source-pinned) | `Agora/Sequences/CooperRecurrences.lean` |
 | 7 | s7 partner series 1,2,22,336,6006,… (= A279619); s10 partner non-integral (17/2 at n=2); s18 non-integral (45/2 at n=2) | LEAN (non-integrality: finite witness; s7 head PASS(7)) + EXACT | `Agora/Sequences/PartnerIntegrality.lean`; `S7_PARTNER_MODULAR.json` |
-| 8 | s7 partner integrality (all n) | CITED (O'Brien 2016 Thm 6.2, p.47) + LEAN (recurrence match mechanical; axiom `obrien2016_theorem6_2`, registered) | `Agora/Axioms/OBrien2016.lean`; `AXIOMS.md` |
+| 8 | s7 partner integrality (all n) | CITED (O'Brien 2016 Thm 6.2, p.47) + LEAN (recurrence match mechanical; axiom `obrien2016_theorem6_2`, registered) — *2026-12-05: axiom deleted (owner's decision, D-3 (a)); LEAN integrality now via `S7Mod4.s7_partner_integral_axiom_free`; status letters not changed here, owner to review* | `Agora/Axioms/OBrien2016.lean` (deleted 2026-12-05); `Agora/Sequences/S7Mod4.lean`; `AXIOMS.md` |
 | 9 | X7 = eta1³eta7³/z7³ is a normalized integral uniformizer; normalization is load-bearing; reading of O'Brien eq. (3.15) resolved among three candidates | EXACT | Stream 2 `check_s7_partner_integrality_modular.py`, `S7_PARTNER_MODULAR.json` |
 | 10 | g.f. of A279618 is a Hauptmodul for Gamma_0(7)+; Fricke constant kappa = 49 | EXACT (identities to stated order) + CITED (Atkin–Lehner normalizer, classical) | Stream 2 `check_s7_hauptmodul_gamma07plus.py`, `HAUPTMODUL_S7_GAMMA07PLUS.json` |
 | 11 | Exact Riemann schemes of L2/L3 (s7: sing {0,-1,1/27,inf}; L3 exponents; Fuchs sum 6; MUM at 0; W(L3) = W(L2)³) | EXACT | Stream 2 `check_L3_riemann_scheme.py`, `L3_RIEMANN_SCHEME.json` |

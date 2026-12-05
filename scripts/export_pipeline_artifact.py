@@ -17,6 +17,10 @@ WHAT THIS DOES AND DOES NOT DO (read before citing anywhere):
     stays an explicit, `[DISCLOSED-VACUOUS]`-tagged axiom (RETAIN AXIOMATIC
     FIREWALL). Discharge = a *later*, separately-gated Lean WP that imports this
     artifact and restates the bound about it. This tool touches no .lean file.
+    [Note 2026-12-05: D3 was lifted that day by the owner (D-2 of the
+    2026-12-05 axiom inventory). `pipeline_upper_bound` is now a theorem with
+    the same vacuous statement, proved by the witness 1; it is still NOT
+    discharged in the E-005 sense, since it reads no pipeline data.]
   • The default value 1.177 is the E-005 placeholder float. Until a genuine
     certified Stream 2/3 run supplies its provenance, the artifact is stamped
     `epistemic_status = "PLACEHOLDER-VACUOUS"` — it must NOT be read as a
@@ -168,7 +172,7 @@ def main() -> int:
     print(f"   status        : {artifact['epistemic_status']}")
     print(f"   {CHECKSUM_ALGORITHM}        : {artifact['checksum']}")
     if artifact["epistemic_status"] == "PLACEHOLDER-VACUOUS":
-        print("   ⚠  PLACEHOLDER — does NOT discharge `pipeline_upper_bound` (D3: axiom firewall retained).")
+        print("   ⚠  PLACEHOLDER — does NOT discharge E-005: `pipeline_upper_bound` (a vacuous theorem since 2026-12-05, formerly an axiom) reads no pipeline data.")
     return 0
 
 
