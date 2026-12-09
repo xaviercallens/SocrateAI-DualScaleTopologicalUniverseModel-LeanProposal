@@ -237,6 +237,74 @@ validés, et c'est vous qui les validez.
   échoué sur une manipulation de constantes `C`, sans rapport avec l'énoncé.
 - Producteur = vérificateur ; aucune relecture tierce.
 
+## 6. Suite (9 décembre 2026) : nouveauté, intégralité, et verdict sur le pivot
+
+### 6a. Nouveauté : deux des trois instances sont classiques
+
+Le tableau p. 2 de Gorodetsky (arXiv:2102.11839 v2, déjà épinglé : `refs/cooper_sequences.md`) liste les deux instances
+suivantes :
+- (10, 4, 64), sous le nom « (α) Domb numbers » ;
+- (17, 5, 1), sous le nom « (γ) Apéry numbers ».
+
+`k3_astro/check_k3_astro_integrality.py` vérifie terme à terme, jusqu'à N = 60, que la série d'ordre 3 de (10, 4, 64, 0) est
+Σ C(n,k)² C(2k,k) C(2n−2k,n−k), et que celle de (17, 5, 1, 0) est Σ C(n,k)² C(n+k,k)². **Que la banane et l'opérateur d'Apéry
+appartiennent au gabarit est donc connu**, et ce n'est pas un lien découvert ici. L'instance (2, 1, 4, 0) de la K3 n°1, où
+c = a², ne figure pas dans ce tableau.
+
+### 6b. Intégralité : une donnée qui varie d'une instance à l'autre (tier X, PASS(N) seulement)
+
+La règle a été fixée avant le calcul : la variable est celle du gabarit, et le premier terme vaut 1. Aucun tag de pré-enregistrement
+n'a été posé (voir l'en-tête).
+
+| Instance | Série d'ordre 3 | Partenaire L₂ |
+|---|---|---|
+| s7 (contrôle) | PASS(60) | PASS(60) |
+| s10, s18 (contrôles) | PASS(60) | non entier en n = 2 (concorde avec `s10_partner_two_not_integral` et `s18_partner_two_not_integral`) |
+| K3 n°1 (2, 1, 4, 0), variable w | non entier en n = 2 | non entier en n = 1 |
+| K3 n°2, Apéry (17, 5, 1, 0) | PASS(60) | non entier en n = 1 |
+| banane, Domb (10, 4, 64, 0) | PASS(60) | PASS(60) |
+
+**Après coup**, et seulement après avoir vu ces résultats, j'ai cherché la plus petite échelle μ qui rend la série entière
+(μⁿ·coefficient, jusqu'à N = 60). Pour le partenaire :
+
+| Instance | μ |
+|---|---|
+| s7 | 1 |
+| s10 | 2 |
+| s18 | 2 |
+| Apéry | 4 |
+| K3 n°1 | 8 |
+| banane | 1 |
+
+Pour la série d'ordre 3, μ vaut 1 partout, sauf pour la K3 n°1, où μ = 8.
+
+Ces valeurs de s7, s10 et s18 **reproduisent** une note déjà présente : `K3_CRITERIA.md`, C3, règle AM-2 (D8′), qui donne la même
+constante avec PASS(160). Cette constante y est « reported as an attribute, never used as a gate and never scored ». Elle ne
+classe donc rien, ici non plus.
+
+Un défaut mineur, antérieur à ce module, est signalé sans être corrigé : la docstring de `s18_P2` dans `PartnerOperators.lean`
+(« s7 is the ONLY one … integral ») ne précise pas que l'énoncé vaut dans la normalisation de Cooper. La directive interdit de
+modifier les modules existants ; la correction (une note de divulgation à sa place) vous revient.
+
+### 6c. Verdict sur le pivot (tier C, avis de l'agent)
+
+- **Ce qu'il a apporté de réel.**
+  - Une correction de sources : deux des trois articles cités n'impriment pas les opérateurs demandés.
+  - L'épinglage de cinq sources, avec des transcriptions recoupées.
+  - La confirmation que trois géométries publiées en physique de la diffusion sont des instances du même gabarit d'opérateurs
+    que nos candidats.
+- **Ce qu'il ne pouvait pas apporter, par construction.**
+  - Une sélection, puisque W ≡ 0 vaut partout.
+  - Une nouveauté sur l'appartenance au gabarit : deux instances sur trois sont classiques.
+  - De la physique.
+- **Son coût.** De nouvelles décisions pour vous (énoncés, emplacement du gel, tier, pré-enregistrement), qui s'ajoutent au tag de
+  `SELECTOR.md` et aux PR ouvertes. C'est votre temps, et non le calcul, qui limite aujourd'hui le programme.
+- **Recommandation.**
+  - Garder le pivot, étroit et subordonné au gel du sélecteur.
+  - Ne le poursuivre que sur des quantités qui diffèrent d'une instance à l'autre et qui se calculent : réseau transcendant,
+    intégralité comme simple attribut, monodromie calculée.
+  - Ne jamais traiter ces K3 comme des candidats du programme.
+
 ---
 Generated-by: Claude Opus 5.5 | Verified-by: `k3_astro/check_k3_astro_symsquare.py` (exact, controls) ; `lake env lean` (typage
 du brouillon) | Reviewed-by: T0 N

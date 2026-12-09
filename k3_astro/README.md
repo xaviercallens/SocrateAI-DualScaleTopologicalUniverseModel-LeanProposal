@@ -8,6 +8,7 @@ Full account, in French: [`docs/PIVOT_K3_ASTRO_2026-12.md`](../docs/PIVOT_K3_AST
 |---|---|
 | `check_k3_astro_symsquare.py` | exact SymPy: Almkvist–van Straten W, forced order-2 partner, comparison with the printed partners, template fit, Riemann schemes; positive and negative controls; exit 0 iff every expectation holds |
 | `certificates/K3_ASTRO_SYMSQUARE.json` | its certificate (deterministic) |
+| `check_k3_astro_integrality.py` | exact: integrality of the order-3 and partner series (PASS(N) or first non-integral index), Apéry/Domb identification against Gorodetsky p. 2, post-hoc rescaling block; certificate `certificates/K3_ASTRO_INTEGRALITY.json` |
 | `PROPOSED_STATEMENTS.lean` | DRAFT statements as `def … : Prop` — no theorem, no `sorry`, no `axiom`; for human validation |
 
 Run: `python3 k3_astro/check_k3_astro_symsquare.py` (needs sympy) and `lake env lean k3_astro/PROPOSED_STATEMENTS.lean`.
