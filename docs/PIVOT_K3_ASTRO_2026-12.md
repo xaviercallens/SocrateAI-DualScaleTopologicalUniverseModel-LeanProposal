@@ -471,6 +471,9 @@ Ils compilent, et un essai de preuve hors dépôt les ferme.
 
 ## 11. Réseau transcendant, option 3(b) (9 décembre) : la banane aboutit, et ne redonne pas Duhr
 
+> **Résolu au §12 (même jour).** U ⊕ ⟨24⟩ est un sous-réseau d'indice 4 du U ⊕ ⟨12⟩ de Duhr, ce que la « comparaison »
+> ci-dessous envisageait comme simple possibilité. Le texte de ce §11 est laissé tel qu'il a été écrit.
+
 Vous avez choisi l'option 3(b) : adapter maintenant le pipeline, en commençant par la banane. Le pilote
 `k3_astro/check_k3_astro_lattice.py` exécute toujours le fichier U1 épinglé de K3-DarkMatter, non modifié (sha256 au certificat).
 Il remplace à l'exécution cinq morceaux, chacun déclaré et consigné dans `k3_astro/certificates/K3_ASTRO_LATTICE.json` :
@@ -510,6 +513,67 @@ Il remplace à l'exécution cinq morceaux, chacun déclaré et consigné dans `k
     Γ₀(n)⁺. BKV donnent Γ₁(6)⁺³ pour cette famille (p. 27, tier L) : ce cadre ne s'applique pas tel quel ;
   - le lien entre la famille de BKV et le cas à masses égales de Duhr reste de tier C.
 - La question est posée à Duhr et à BKV dans les notes de `docs/k3_astro_outreach/`.
+
+## 12. L'écart de la banane est résolu : 24 et 12 sont d'accord (9 décembre)
+
+**Résultat.** Le « U ⊕ ⟨24⟩ » calculé à partir de l'opérateur et le « H ⊕ ⟨12⟩ » imprimé par Duhr ne se contredisent pas. Le
+réseau transcendant reste celui de Duhr. Ce que notre pipeline calcule, c'est le réseau engendré par l'orbite du vecteur du cusp
+sous le groupe de monodromie. Pour la banane, ce groupe est Γ₀(6)+3, d'indice 2 dans le groupe complet Γ₀(6)⁺. L'orbite
+n'engendre alors qu'un **sous-réseau d'indice 4** de U ⊕ ⟨12⟩, dont la forme vaut **2·(U ⊕ ⟨24⟩)**.
+
+**La chaîne, en trois maillons calculés.**
+
+| Maillon | Ce qui est établi | Script et certificat |
+|---|---|---|
+| 1. Côté opérateur | Les trois générateurs de la monodromie Sym², reconnus puis vérifiés exactement : N₀ (tour de z = 0), N(1/16), N(1/4) | `check_k3_astro_lattice.py`, `K3_ASTRO_LATTICE.json` |
+| 2. Liaison | Une matrice rationnelle explicite P conjugue ces trois générateurs à l'action de T (τ ↦ τ+1) et de deux involutions e₁, e₂ de type W₃ sur le modèle U ⊕ ⟨12⟩. Les six générateurs projectifs distincts de Γ₀(6)+3 s'écrivent comme mots explicites en T, e₁, e₂ : ⟨T, e₁, e₂⟩ = Γ₀(6)+3 | `check_k3_astro_banana_link.py`, `K3_ASTRO_BANANA_LINK.json` |
+| 3. Modèle | Dans U ⊕ ⟨12⟩, l'orbite du vecteur du cusp sous Γ₀(6)+3 engendre le sous-réseau de base (2,0,1), (0,1,0), (0,0,2) : indice 4, forme 2·(U ⊕ ⟨24⟩) | `check_k3_astro_orbit_lattice_model.py`, `K3_ASTRO_ORBIT_LATTICE_MODEL.json` |
+
+Les trois scripts sortent en 0, avec des certificats identiques d'une exécution à l'autre pour les maillons 2 et 3. Le maillon 2
+ne contient aucun calcul numérique : c'est de l'algèbre linéaire rationnelle exacte sur les générateurs du maillon 1.
+
+**Détails du maillon 2.**
+- e₁ = [[−3, −2], [6, 3]] et e₂ = [[−3, −1], [12, 3]], trouvés par recherche, non saisis.
+- L'espace des matrices P est de dimension 1.
+- Les involutions calculées sont des réflexions (déterminant −1) : elles diffèrent de l'action de e₁, e₂ par le signe central −1,
+  lu sur les déterminants. Ce signe ne change aucun réseau.
+- Contrôles négatifs : aucune conjugaison n'existe avec des involutions de type W₂, ni après modification d'un coefficient de
+  N(1/4).
+
+**Ce que le maillon 2 confirme au passage.** Le groupe de monodromie calculé est conjugué à Γ₀(6)+3. C'est ce qu'affirment
+Bloch–Kerr–Vanhove (Γ₁(6)⁺³, pp. 4 et 27) ; ce point passe donc de « cité » à « recalculé ».
+
+**Le tableau complet du modèle (maillon 3).** Il donne le réseau d'orbite du vecteur du cusp pour chaque groupe situé entre Γ₀(n)
+et Γ₀(n)⁺ :
+
+| Groupe | Indice dans U ⊕ ⟨2n⟩ | Contenu de la forme | Forme primitive |
+|---|---|---|---|
+| Γ₀(6) | 12 | 6 | U ⊕ ⟨8⟩ |
+| Γ₀(6)+2 | 3 | 3 | U ⊕ ⟨4⟩ |
+| **Γ₀(6)+3 (banane)** | **4** | **2** | **U ⊕ ⟨24⟩** |
+| Γ₀(6)+6 | 1 | 1 | U ⊕ ⟨12⟩ |
+| Γ₀(6)⁺ (complet) | 1 | 1 | U ⊕ ⟨12⟩ |
+| Γ₀(7) | 7 | 7 | U ⊕ ⟨2⟩ |
+| Γ₀(7)+7 (cooper_s7) | 1 | 1 | U ⊕ ⟨14⟩ |
+| Γ₀(10) | 20 | 10 | U ⊕ ⟨8⟩ |
+| Γ₀(10)+2 | 5 | 5 | U ⊕ ⟨4⟩ |
+| Γ₀(10)+5 | 4 | 2 | U ⊕ ⟨40⟩ |
+| Γ₀(10)+10 | 1 | 1 | U ⊕ ⟨20⟩ |
+| Γ₀(10)⁺ (complet, cooper_s10) | 1 | 1 | U ⊕ ⟨20⟩ |
+
+**Deux conséquences.**
+1. **Le « 2n dérivé » du pipeline n'est pas un invariant du réseau transcendant.** Il dépend du groupe de monodromie. La règle
+   « réseau d'orbite = T » n'est valable ici que pour le groupe complet ou pour le sous-groupe de Fricke (+n).
+2. **Rien à retirer pour cooper_s7 ni cooper_s10.** Leurs groupes sont Γ₀(7)⁺ et le groupe complet Γ₀(10)⁺, selon le registre de
+   K3-DarkMatter (point 3, et enregistrement D3). Le modèle redonne U ⊕ ⟨14⟩ et U ⊕ ⟨20⟩ avec indice 1, comme le pipeline.
+   Il reste que le pipeline U1 **ne vérifie pas** lui-même quel est le groupe : c'est une hypothèse implicite, à consigner côté
+   K3-DarkMatter. Cette note vous revient ; je ne modifie pas son CLAUDE.md.
+
+**Ce qui n'est pas établi.**
+- **Que T = U ⊕ ⟨12⟩ :** c'est l'énoncé de Duhr (tier L). Nous montrons la compatibilité, et que la monodromie est Γ₀(6)+3.
+- **Le maillon 1 repose sur une reconnaissance numérique à 60 chiffres**, suivie de vérifications exactes. Ce n'est pas une
+  monodromie certifiée par arithmétique de boules.
+- **Producteur = vérificateur.** Une vérification indépendante, sans accès à nos scripts, est en cours.
 
 ---
 Generated-by: Claude Opus 5.5 | Verified-by: `k3_astro/check_k3_astro_symsquare.py` (exact, controls) ; `lake env lean` (typage

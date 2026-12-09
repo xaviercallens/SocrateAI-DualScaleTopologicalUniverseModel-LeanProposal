@@ -15,12 +15,15 @@ We used your eq. (2.2.2) as the reference operator for the equal-mass three-loop
 - **Detection of slips.** A one-symbol transcription slip (t − 4 → t − 5) is detected both ways: the operator is then no
   longer a symmetric square, and no longer a family member.
 
-We also computed the monodromy of the order-2 partner numerically, then recognised and checked it exactly. The lattice spanned
-by the orbit of the cusp-invariant vector in Sym² is U ⊕ ⟨24⟩, after an explicit integral splitting. Duhr gives H ⊕ ⟨12⟩ for
-the transcendental lattice of the equal-mass family. Does your Γ₁(6)⁺³ account for the orbit lattice being of index 4 in T,
-with form divisible by 2?
+We also computed the monodromy of the order-2 partner numerically, then recognised and checked it exactly.
 
-The companion note is attached (ARTICLE_DRAFT). Your Γ₁(6)⁺³ is quoted, not computed by us.
+- **Your monodromy group, re-derived.** The three Sym² generators are conjugate, by an explicit rational matrix, to τ ↦ τ+1 and
+  two W₃-type involutions, [[−3,−2],[6,3]] and [[−3,−1],[12,3]]. Together these generate Γ₀(6)+3: we give explicit words for a
+  generating set. This re-derives your Γ₁(6)⁺³ from the operator.
+- **The orbit lattice.** The lattice spanned by the orbit of the cusp-invariant vector is U ⊕ ⟨24⟩. It is the index-4
+  sublattice, with form 2·(U ⊕ ⟨24⟩), of the lattice U ⊕ ⟨12⟩ that Duhr gives for the equal-mass family.
+
+The companion note is attached (ARTICLE_DRAFT).
 
 With best regards,
 [owner]

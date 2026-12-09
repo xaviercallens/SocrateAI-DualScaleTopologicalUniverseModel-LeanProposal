@@ -246,6 +246,7 @@ def install_algebraic_stage1(u1):
     return {"sort": [STAGE1_SORT_OLD, STAGE1_SORT_NEW], "loop_old": old_loop, "loop_new": new_loop}
 
 ROUTES = {}
+CAPTURED = {}
 
 FAMS = {
     # name: (template params, mu, source)
@@ -359,6 +360,15 @@ def main():
 
     u1.build_loops = build_loops_avoiding
     replaced_stage3 = install_generalised_stage3(u1)
+    # capture the exact Sym^2 generators handed to stage 3 (for k3_astro/check_k3_astro_banana_link.py)
+    orig_s3 = u1.stage3_lattice
+
+    def s3_capture(family, L2, loci, Ns, scramble=False, verbose=True):
+        CAPTURED[family] = {"N0_cusp_as_in_U1_stage3": [["1", "1", "1"], ["0", "1", "2"], ["0", "0", "1"]],
+                            "loci": {str(l): [[str(x) for x in row] for row in Ns[str(l)].tolist()] for l in loci}}
+        return orig_s3(family, L2, loci, Ns, scramble=scramble, verbose=verbose)
+
+    u1.stage3_lattice = s3_capture
     replaced_alg = install_algebraic_loci(u1)
     replaced_alg.append({'object': 'stage1_yukawa', **install_algebraic_stage1(u1)})
     import mpmath as mp
@@ -388,7 +398,8 @@ def main():
                                                "proper_even_invariant_overlattices") if kk in st}
             keep["loci"] = res["loci"]
             cert["results"][name] = {"status": "COMPLETED", "stage3": json.loads(json.dumps(keep, default=str)),
-                                     "loop_routes": dict(ROUTES)}
+                                     "loop_routes": dict(ROUTES),
+                                     "sym2_generators_flag_coordinates": CAPTURED.get(name)}
             print(f"      det = {st.get('det')}, derived 2n = {st.get('derived_2n')}, "
                   f"U-splitting: {'yes' if st.get('u_splitting') else 'no'}")
         except u1.ControlFailure as e:

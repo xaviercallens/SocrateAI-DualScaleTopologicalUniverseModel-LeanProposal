@@ -12,15 +12,17 @@ so we took the operator from your ref. [39], Bloch–Kerr–Vanhove eq. (2.2.2),
 - **Integrality.** Unlike the Apéry case, its order-2 partner has integer coefficients, and an integral holomorphic solution
   to order 60.
 
-We also recomputed a lattice from the monodromy of the order-2 partner: the orbit lattice of the cusp-invariant vector in
-Sym², in a pipeline that reproduces U ⊕ ⟨14⟩ and U ⊕ ⟨20⟩ for two Cooper families. For this family we find, after an explicit
-integral splitting, **U ⊕ ⟨24⟩**, not your H ⊕ ⟨12⟩.
+We also recomputed a lattice from the monodromy of the order-2 partner: the lattice spanned by the orbit of the
+cusp-invariant vector in Sym². For this family it is U ⊕ ⟨24⟩ after an explicit integral splitting. This agrees with your
+H ⊕ ⟨12⟩:
 
-The two are compatible if the orbit lattice is an index-4 sublattice of H ⊕ ⟨12⟩ whose form is divisible by 2 (for example
-U(2) ⊕ ⟨48⟩). Our identification of the orbit lattice with T relies on a Γ₀(n)⁺ framework, whereas Bloch–Kerr–Vanhove quote
-Γ₁(6)⁺³. We have not resolved this, and our note records it as open.
+- the computed monodromy is conjugate, by an explicit rational matrix, to Γ₀(6)+3 acting on U ⊕ ⟨12⟩;
+- inside U ⊕ ⟨12⟩, the orbit of the cusp vector under Γ₀(6)+3 spans a sublattice of index 4 whose form is 2·(U ⊕ ⟨24⟩);
+- under the full Γ₀(6)⁺, or under Γ₀(6)+6, the orbit spans all of U ⊕ ⟨12⟩.
 
-Would you expect the monodromy-orbit lattice to be a proper sublattice of T here? Or do you see an error in our reading?
+So a monodromy-orbit computation sees your lattice only up to this index when the group is a proper non-Fricke subgroup of
+Γ₀(n)⁺. It is an instance of your remark below eq. (4.23) that the monodromy group need not equal Γ₀(n)⁺. We thought the
+explicit sublattice might be of use; the scripts and certificates are in the repository.
 
 With best regards,
 [owner]
