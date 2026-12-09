@@ -8,8 +8,9 @@
   file asserts nothing and contains no `sorry` and no `axiom`. It is not imported by `Agora.lean`
   or by any library target, and the lakefile is unchanged; compile it on its own with
       lake env lean k3_astro/PROPOSED_STATEMENTS.lean
-  Once a human has validated (or amended) a statement, it moves to the frozen statements file and
-  only then receives a proof. No existing module is modified by this file.
+  Once a human has validated (or amended) a statement, it receives a proof only then. Where validated
+  statements are frozen is the owner's decision: the plan names `Statements.lean`, but no such file
+  exists on origin/main (3cddac4). No existing module is modified by this file.
 
   WHICH "SYMMETRIC-SQUARE THEOREM" IS APPLIED. The θ-form one of
   `Agora/Sequences/PartnerOperators.lean` (at origin/main 3cddac4): `partner_res3`, `partner_res2`,

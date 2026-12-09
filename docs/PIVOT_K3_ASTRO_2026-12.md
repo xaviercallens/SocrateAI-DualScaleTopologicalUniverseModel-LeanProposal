@@ -7,14 +7,24 @@
 
 Chaque affirmation porte son tier :
 - **L** : littérature épinglée, avec fichier et page ;
-- **X** : calcul exact SymPy, sans aucun flottant ; producteur = vérificateur ;
+- **X** : tier X au sens de la directive. Le RAPPORT (§0) et le CLAUDE.md de ce dépôt réservent X au calcul flottant ; or ce
+  calcul est exact (SymPy, rationnels, aucun flottant). Producteur = vérificateur ;
 - **C** : raisonnement de l'agent.
 
 Rien ici n'est de tier A.
 
-Le socle est conservé tel quel : les opérateurs du gabarit de Stream 1 (`Agora/Sequences/PartnerOperators.lean`,
-`Agora/SymSquare.lean`, à `origin/main` `3cddac4`), cooper_s7, cooper_s10 et c_10(d). Le document de directive cite un
-« Stream 1 v5 » ; ce libellé n'a été trouvé dans aucun dépôt. Le gabarit est donc désigné ici par les noms de ses déclarations.
+**Pas de pré-enregistrement.** Le RAPPORT demande un tag git de pré-enregistrement avant toute expérience numérique. Ce calcul a
+été exécuté sur l'instruction directe de la directive, sans tag : vous ne m'avez pas délégué de tag. Ce n'est pas une expérience au
+sens d'un test d'hypothèse (aucun seuil, aucune issue attendue fixée d'avance hors contrôles), mais le point vous revient.
+
+**Le socle n'est pas touché** : aucun fichier existant n'est modifié par ce module.
+- **« Stream 1 v5 ».** C'est le dépôt Zenodo v5 du 8 octobre 2026 (10.5281/zenodo.23248582, `README.md` ligne 21,
+  `.zenodo.json`).
+- **Les fichiers du gabarit.** Ce sont `Agora/SymSquare.lean`, `Agora/Sequences/PartnerOperators.lean` et
+  `Agora/Sequences/CooperRecurrences.lean`. Ils sont identiques entre le tag `v0.27-paper-addendum-2026-10-08` et `origin/main`
+  `3cddac4` (`git diff` vide). Le gabarit utilisé ici est donc celui de la v5.
+- **cooper_s7 et cooper_s10** sont présents dans ce dépôt.
+- **c_10(d)** n'a pas été localisé dans ce dépôt par `git grep "c_10"`. Il est conservé au sens où rien n'y touche.
 
 Fichiers du module :
 
@@ -27,7 +37,8 @@ Fichiers du module :
 | `k3_astro/README.md` | pointeur et limites |
 
 Commande de vérification : `python3 k3_astro/check_k3_astro_symsquare.py`. Elle sort en 0 si et seulement si tous les attendus
-sont tenus ; `--no-write` n'écrit pas le certificat.
+sont tenus ; `--no-write` n'écrit pas le certificat. Deux exécutions successives donnent un certificat identique octet pour octet
+(vérifié par `cmp`).
 
 ## 1. Épinglage (tier L) : ce que les sources contiennent vraiment
 
@@ -136,10 +147,20 @@ l'échelle de z : **ce n'est pas un discriminant de réseau**, et aucune lecture
 | partenaire de la K3 n°2 | aucun cité dans les sources épinglées | — |
 | famille banane de BKV (H²_var) | Γ₁(6)⁺³ | BKV pp. 4 et 27 |
 | familles de réseau T = U ⊕ ⟨2n⟩ (n = 6 pour U ⊕ ⟨12⟩) | contenu dans Γ₀(n)⁺, « not necessarily » égal | Duhr, p. imprimée 21 |
-| cooper_s7, cooper_s10 (gabarit de Stream 1) | points elliptiques de X₀(7)⁺, X₀(10)⁺ | registre K3-DarkMatter, point 3 (Dolgachev, Doran) |
+| cooper_s7, cooper_s10 (gabarit de Stream 1) | aucun groupe cité ici ; voir la note ci-dessous | registre K3-DarkMatter, point 3 ; TODO de K3-DarkMatter, enregistrement D3 du 2026-12-05 |
 
-Les quatre groupes cités ne sont pas comparés entre eux : il faudrait les calculer, et ce n'est pas fait ici. On ne réconcilie pas
-non plus BKV (Γ₁(6)⁺³) et Duhr (Γ₀(6)⁺, sans garantie d'égalité).
+**Note sur la dernière ligne.** Le registre de K3-DarkMatter (point 3) ne nomme pas de groupe de monodromie. Il dit que les lieux
+singuliers finis de cooper_s7 et de cooper_s10 « are order-2 elliptic points of the X₀(n)+ modular curve, not Kodaira
+degenerations ». L'enregistrement D3 du 2026-12-05 précise : « The s10 curve is Γ₀(10)\*, the memo's "Γ₀(10)+" in Conway–Norton
+notation. » Ce sont des énoncés sur une courbe modulaire, cités comme tels, et non des groupes de monodromie.
+
+**Les exposants « + » ne se comparent pas tels qu'imprimés.** Chaque source a sa notation :
+- chez Duhr (pp. 21-22), Γ₀(n)⁺ est engendré par Γ₀(n) et « the images of Atkin-Lehner involutions », au pluriel ;
+- chez BKV, Γ₁(6)⁺³ ajoute la seule involution d'indice 3 ;
+- dans le mémo, « Γ₀(10)+ » est, selon D3, Γ₀(10)\* en notation de Conway–Norton.
+
+Rien de cela n'est réconcilié ici. Les groupes cités ne sont pas comparés entre eux : il faudrait les calculer, et ce n'est pas
+fait. En particulier, BKV (Γ₁(6)⁺³) et Duhr (contenu dans Γ₀(6)⁺, sans garantie d'égalité) ne sont pas mis en regard.
 
 ## 3. Préparation Lean 4 (tier A visé, rien d'acquis)
 
@@ -164,6 +185,10 @@ E-006). Elle ne sert qu'au contrôle négatif N1.
 Deux définitions nouvelles sont proposées : `ThetaResiduals` et `ThetaSymSquareInstance`. Elles ne font que nommer la conjonction
 déjà prouvée dans `PartnerOperators.lean` ; ce sont néanmoins de nouvelles définitions, soumises à validation au même titre que
 les énoncés.
+
+**Où iraient les énoncés validés.** Le RAPPORT (§0) et le CLAUDE.md de ce dépôt disent que les énoncés sont gelés dans
+`Statements.lean`. **Ce fichier n'existe pas sur `origin/main`** (`git grep` ne le trouve que dans ces deux textes). L'emplacement
+des énoncés validés est donc à décider par vous ; ce module ne crée pas `Statements.lean` de lui-même.
 
 **Observation, pour votre décision.** Les énoncés 1 et 2 sont des instances de théorèmes génériques déjà prouvés. Une fois
 validés, leur preuve devrait être l'instanciation `partner_res* k3n*_params`. Le résultat de la compilation et de cet essai de
