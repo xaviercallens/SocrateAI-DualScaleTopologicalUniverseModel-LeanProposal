@@ -144,7 +144,9 @@ Picard–Fuchs operators of the scattering integrals; that is the cited works' r
       **2·(U ⊕ ⟨24⟩)**, and the two paths give the same sublattice;
     - W₂ does not preserve it, so Γ₀(6)⁺ is not the monodromy group.
 
-    The operator-side U ⊕ ⟨24⟩ and Duhr's H ⊕ ⟨12⟩ therefore agree. In the same model, the full group and its Fricke subgroup
+    The operator-side U ⊕ ⟨24⟩ and Duhr's H ⊕ ⟨12⟩ therefore agree. Duhr's lattice belongs to the weighted complete-intersection family with the same periods
+    (his §5.1). For the toric hypersurface family, BKV give H ⊕ ⟨6⟩, which is rationally (U ⊕ ⟨12⟩) scaled by ½; there the same
+    orbit lattice has index 16 in the binary-form model. Duhr's equal-mass Σ₁ is exactly the restriction of his Σ₄ (checked). In the same model, the full group and its Fricke subgroup
     give index 1 (n = 6, 7, 10). Lean 4 statements for the integer part are proposed and not yet validated. T = H ⊕ ⟨12⟩ itself
     stays quoted.
   - **Apéry.** The monodromy is computed, but its entries in the Frobenius basis are not rational, so the lattice is not
