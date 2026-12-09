@@ -1,0 +1,200 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\usepackage[htt]{hyphenat}
+\sloppy
+\emergencystretch=3em
+\newcommand{\Sym}{\operatorname{Sym}^2}
+\newcommand{\Q}{\mathbb{Q}}
+
+\title{Machine-checked symmetric-square structure of the K3 periods\\ in post-Minkowskian black-hole scattering\\[0.5em]
+\large A companion note (DRAFT --- not submitted, not sent)}
+\author{[Author, affiliation: to be filled by the owner]}
+\date{Draft of 9 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+At four and five post-Minkowskian (PM) orders, the Feynman integrals of $2\to2$ black-hole scattering involve the periods
+of two one-parameter families of K3 surfaces~\cite{BFMW,KNSP,Vanhove}. A third K3 family underlies the three-loop
+equal-mass banana integral~\cite{BKV,Duhr}. We collect the printed Picard--Fuchs operators and transcribe them from page
+images. Where two sources print the same operator, we cross-check them. We then show that the three operators are members of a
+single four-parameter family of third-order operators (Gorodetsky's eq.~(1.7)~\cite{Gorodetsky}), up to an explicit gauge
+factor and change of variable. Two of these memberships, Ap\'ery and Domb, are classical. For that family, a Lean~4 library
+proves that every member is $P_2\cdot\Sym(L_2)$ for an explicit $L_2$. We state and prove in Lean~4 the specialisations to
+the two black-hole K3 operators, with two negative controls; all proofs depend only on \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}. We also check, in exact arithmetic, the published claims on the two
+Calabi--Yau threefold operators of the 5PM classification, and record one convention mismatch in a printed
+self-adjointness factor. Nothing in this note concerns the physics of the scattering problem.
+\end{abstract}
+
+\paragraph{Status of every statement.}
+\begin{itemize}
+\item \emph{Quoted} means read in a cited source, with page numbers in the repository file
+  \texttt{papers/foundations/k3\_astro\_pf\_extracts.md}.
+\item \emph{Computed} means exact rational or symbolic arithmetic. A finite-order result is written PASS($N$). Each computation
+  is listed with its script in \S\ref{sec:repro}.
+\item \emph{Kernel-checked} means a Lean~4 theorem whose name is given in the text.
+\item The producer of the computations is also their verifier. An independent re-derivation in a second system is reported in
+  \S\ref{sec:indep}, once it is complete.
+\end{itemize}
+
+\section{Where the operators are printed}
+The two K3 sectors of~\cite{BFMW} are identified through leading-singularity integrals, its eqs.~(3.15) and~(3.26). For their
+Picard--Fuchs operators it cites other works. The operators are printed as follows ($\theta=z\,d/dz$):
+
+\begin{center}\small
+\begin{tabular}{p{4.2cm}p{6.6cm}p{3.6cm}}
+\toprule
+Sector & Operator & Printed in\\
+\midrule
+K3 of 4PM, reappearing at 5PM 1SF and 2SF & $(2\theta-1)^3+z^2(2\theta+1)^3-4z\theta(4\theta^2+1)$, $z=x^2$ & \cite{KNSP} eq.~(8); \cite{Vanhove} eq.~(54), in $x$\\
+second K3, 5PM 2SF, diagram 40 & $\theta^3-z(2\theta+1)(17\theta^2+17\theta+5)+z^2(\theta+1)^3$ (Ap\'ery) & \cite{KNSP} eq.~(14) $=$ \cite{Vanhove} eq.~(68)\\
+equal-mass banana, $T=H\oplus\langle12\rangle$~\cite{Duhr} & $t^2(t-4)(t-16)\partial^3+6t(t^2-15t+32)\partial^2+(7t^2-68t+64)\partial+t-4$ & \cite{BKV} eq.~(2.2.2)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent Vanhove's eq.~(54) is the pull-back of KNSP's eq.~(8) under $z=x^2$, with $y_{\rm KNSP}=x\,y_{(54)}$ (computed). This
+confirms the two transcriptions against each other.
+
+\section{One family, three members}
+Gorodetsky writes the family as
+\[
+L(a,b,c,d)=\theta^3-z(2\theta+1)(a\theta^2+a\theta+b)+z^2\bigl(c(\theta+1)^3+d(\theta+1)\bigr).
+\]
+The Almkvist--van Straten criterion~\cite{AvS} vanishes identically on it, so every member is a symmetric square. Solving for the
+parameters (computed) gives:
+\begin{center}\small
+\begin{tabular}{lll}
+\toprule
+Operator & $(a,b,c,d)$ & Gauge and change of variable\\
+\midrule
+4PM K3, \cite{KNSP} (8) & $(2,1,4,0)$ & $y=z^{1/2}F$, then $z=2w$\\
+Ap\'ery (diagram 40) & $(17,5,1,0)$ & none\\
+banana, \cite{BKV} (2.2.2) & $(10,4,64,0)$ & $t=1/z$, $y=zF$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{itemize}
+\item \textbf{Classical memberships.} Gorodetsky's table (p.~2) lists $(17,5,1)$ as the Ap\'ery numbers and $(10,4,64)$ as the
+  Domb numbers. We confirm both holomorphic series term by term (PASS(60)).
+\item \textbf{The 4PM K3 is the degenerate member $c=a^2$.} Its $\theta^3$-coefficient, $(1-2w)^2$, has a double root.
+\item \textbf{The forced second-order partners} (computed):
+  \begin{itemize}
+  \item for Ap\'ery, the partner is exactly Vanhove's eq.~(69);
+  \item for Vanhove's (54), it is exactly his eq.~(55);
+  \item for KNSP's (8), it equals the Legendre operator $\theta^2-z(\theta+\tfrac12)^2$ only after the gauge
+    $y\mapsto z^{1/4}y$. The identification $\mathcal L^{(3)}=\Sym(\mathcal L^{(2)})$ of~\cite{KNSP}, p.~4, holds up to that
+    factor.
+  \end{itemize}
+\end{itemize}
+
+\paragraph{Integrality} (computed, PASS(60), in each operator's template variable with unit first term):
+\begin{itemize}
+\item banana: the order-3 and order-2 series are both integral;
+\item Ap\'ery: the order-3 series is integral, but the partner series is not ($5/2$ at $n=1$);
+\item 4PM K3: neither is integral.
+\end{itemize}
+Integrality depends on the normalisation of the variable. It is an attribute of the instance, not an invariant of the surface.
+
+\section{Lean 4 formalisation}
+\textbf{The library.} Lean v4.34.0-rc2 with Mathlib v4.34.0-rc2. The general result is in
+\texttt{Agora/Sequences/PartnerOperators.lean}: the theorems \texttt{partner\_res3} \dots\ \texttt{partner\_res0} are polynomial
+identities over $\Q[z]$. They give $L_3=P_2\cdot\Sym(L_2)$ in $\theta$-form for every member of the family.
+
+\textbf{Our files.}
+\begin{itemize}
+\item \texttt{Statements.lean} holds eight statements and two vocabulary definitions, validated on 9 December 2026. It is a
+  freeze candidate: the statement lock is generated, and the tag is pending.
+\item \texttt{k3\_astro/K3AstroProofs.lean} holds one theorem per statement, typed by the statement itself.
+\item \texttt{\#print axioms} reports only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+\end{itemize}
+
+\textbf{The statements.}
+\begin{itemize}
+\item \texttt{Statement\_K3n2\_operator}: the member $(17,5,1,0)$ is, $\theta$ by $\theta$, the printed Ap\'ery operator,
+  $(1-34z+z^2)\theta^3+(-51z+3z^2)\theta^2+(-27z+3z^2)\theta+(-5z+z^2)$.
+\item \texttt{Statement\_K3n2\_partner}: its partner is Vanhove's (69),
+  $(1-34z+z^2)\theta^2+(-17z+z^2)\theta+(-\tfrac52 z+\tfrac14 z^2)$.
+\item \texttt{Statement\_K3n1\_operator} and \texttt{\_partner}: the same for $(2,1,4,0)$, with partner $P_2=(1-2w)^2$.
+\item \texttt{Statement\_K3n1\_symSquare} and \texttt{Statement\_K3n2\_symSquare}: the four residual identities hold for both
+  K3 operators.
+\item Negative controls:
+  \begin{itemize}
+  \item $\partial^3+1$ is the symmetric square of no monic second-order operator with polynomial coefficients;
+  \item Ap\'ery${}+z\theta$ admits no $\theta$-form partner.
+  \end{itemize}
+\end{itemize}
+
+\textbf{What the Lean layer does not contain.}
+\begin{itemize}
+\item the gauge and change of variable for the 4PM K3, which are checked in SymPy only;
+\item the Almkvist--van Straten criterion itself;
+\item anything about periods, monodromy or geometry.
+\end{itemize}
+The formal statements certify the algebra of the operators as transcribed. They do not certify that these operators are the
+Picard--Fuchs operators of the scattering integrals; that is the result of the cited works.
+
+\section{The Calabi--Yau operators of the 5PM classification}
+We checked $L_1^{(4)}=\theta^4-2^8z(\theta+\tfrac12)^4$ (\cite{KNSP} (10) $=$ \cite{Vanhove} (70)) and $L_2^{(4)}$
+(\cite{KNSP} (17) $=$ \cite{Vanhove} (72)).
+\begin{itemize}
+\item \textbf{Hadamard structure.} The holomorphic period of $L_1^{(4)}$ is $\sum_n\binom{2n}{n}^4z^n$, the coefficientwise
+  square of the Legendre period in $w=2^8z$ (PASS(50)).
+\item \textbf{Riemann schemes.} They are computed exactly and agree with the P-symbols (A1) and (A2) of~\cite{KNSP}.
+\item \textbf{Self-adjointness}, \cite{KNSP} eq.~(6).
+  \begin{itemize}
+  \item Both operators satisfy $L^*\circ c=c\circ L$, with $c$ fixed by $\partial c/c=2a_3/(n+1)$:
+    $c\propto z^3(1-2^8z)$, respectively $z^3(1-2^{10}z)$.
+  \item \textbf{Convention mismatch.} The factor printed for $L_1^{(4)}$, $c(z)=16/(z^3(1-2^8z))$, satisfies the identity with
+    the order of composition reversed, $c\circ L^*=L\circ c$, and is up to a constant the reciprocal of the rule's $c$. The K3
+    example (eq.~(8)) behaves the same way.
+  \item We read this as a convention for $c$, not an error in the operators.
+  \end{itemize}
+\item \textbf{Integrality} (PASS(50)). The holomorphic period, the mirror map and the genus-0 instanton numbers are integral,
+  with $\kappa=4$ for $L_2^{(4)}$ as stated in~\cite{KNSP}, and $\kappa=16$ for $L_1^{(4)}$, fixed before computing. With
+  $\kappa=1$ the numbers are already integral, so integrality does not test $\kappa$.
+\item \textbf{Not checked:} $\chi=80$ and $\gamma$, which need analytic continuation to the conifold point.
+\end{itemize}
+
+\section{What was not done}
+\begin{itemize}
+\item \textbf{The transcendental lattices were not recomputed.} Our monodromy-lattice pipeline was written for two rational
+  finite singular points and a non-MUM point at infinity. It refuses all three families, which have respectively a double point,
+  irrational points (Ap\'ery) and a second MUM point (banana). Duhr's $H\oplus\langle12\rangle$ is therefore quoted, not
+  cross-checked.
+\item \textbf{No monodromy group is computed.}
+\item \textbf{Nothing is said about observables.}
+\end{itemize}
+
+\section{Independent re-derivation}\label{sec:indep}
+[To be completed with the result of the second-system (SageMath) re-derivation of the claims of \S\S1--4, written without access
+to the first checker.]
+
+\section{Reproducing}\label{sec:repro}
+Repository \texttt{SocrateAI-DualScaleTopologicalUniverseModel-LeanProposal}, branch \texttt{k3-astro/pivot-2026-12}:
+\begin{verbatim}
+python3 k3_astro/check_k3_astro_symsquare.py
+python3 k3_astro/check_k3_astro_integrality.py
+python3 k3_astro/check_k3_astro_cy3.py
+k3_astro/build_k3_astro.sh   # Lean, prints axioms
+\end{verbatim}
+
+\begin{thebibliography}{99}
+\bibitem{BFMW} D.~Brammer, H.~Frellesvig, R.~Morales, M.~Wilhelm, \emph{Classification of Feynman integral geometries for black-hole scattering at 5PM order}, arXiv:2505.10274.
+\bibitem{KNSP} A.~Klemm, C.~Nega, B.~Sauer, J.~Plefka, \emph{Calabi-Yau periods for black hole scattering in classical general relativity}, Phys.\ Rev.\ D 109 (2024) 124046, arXiv:2401.07899.
+\bibitem{Vanhove} P.~Vanhove, \emph{From Scattering Amplitudes to Geometry: Periods and Feynman Integrals in Classical Gravity}, arXiv:2612.06116.
+\bibitem{Duhr} C.~Duhr, \emph{Modular forms for three-loop banana integrals}, arXiv:2502.15325.
+\bibitem{BKV} S.~Bloch, M.~Kerr, P.~Vanhove, \emph{A Feynman integral via higher normal functions}, Compos.\ Math.\ 151 (2015) 2329, arXiv:1406.2664.
+\bibitem{Gorodetsky} O.~Gorodetsky, \emph{New representations for all sporadic Ap\'ery-like sequences, with applications to congruences}, Exp.\ Math.\ 32 (2023), arXiv:2102.11839.
+\bibitem{AvS} G.~Almkvist, D.~van Straten, \emph{Calabi-Yau operators of degree two}, arXiv:2103.08651.
+\end{thebibliography}
+\end{document}
