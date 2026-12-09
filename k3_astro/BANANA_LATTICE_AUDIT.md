@@ -107,6 +107,28 @@ invariants. Ce qui est établi sans ambiguïté :
 - le groupe, Γ₀(6)+3 ;
 - le sous-réseau d'orbite et sa forme primitive, U ⊕ ⟨24⟩.
 
+### 4 ter. Résolution du conflit (lecture de Duhr §5.1 et calcul exact, 9 décembre 2026)
+
+**Le conflit est levé : les deux réseaux portent sur deux familles différentes de K3, qui ont les mêmes périodes.**
+- **Ce que dit Duhr (arXiv:2502.15325, §5.1, p. imprimée 31 ; tier L).** Les coupures maximales donnent « a family of
+  hyperplane sections in a toric ambient space ». Il travaille pourtant avec « another family of K3 surfaces, realised as a
+  complete intersection in weighted projective space, that has the same periods » (ses réf. [42, 114]). Son H ⊕ ⟨12⟩ est le
+  réseau de **cette seconde famille**, restreinte aux masses égales.
+- **La famille de BKV et Verrill** est l'hypersurface torique (1 + Σxᵢ)(1 + Σxᵢ⁻¹) = t. C'est elle qui porte H ⊕ ⟨6⟩.
+- **Vérifié exactement.** La restriction de la forme Σ₄ de Duhr (éq. (5.5)) aux masses égales, c'est-à-dire l'orthogonal des
+  nouvelles classes algébriques qui imposent Π₁₁ = Π₁₂ = Π₁₃ = Π₁₄, est le sous-réseau primitif de base (e₂, e₁₁+e₁₂+e₁₃+e₁₄, e₀).
+  Sa forme est exactement [[0,0,1],[0,12,0],[1,0,0]], c'est-à-dire l'éq. (5.7) de Duhr.
+- **Vérifié exactement.** Sur ℚ, U ⊕ ⟨12⟩ est isométrique à (U ⊕ ⟨6⟩)(2), puisque U(2) ≅_ℚ U. Les deux réseaux sont donc
+  rationnellement liés par le facteur 2. C'est le profil attendu de deux familles de mêmes périodes reliées par une isogénie de
+  degré 2 ; que ce soit bien une isogénie est une lecture (tier C), non démontrée ici.
+- **Coquille relevée.** Le Σ₄ imprimé par Duhr a pour signature (2, 4) et pour déterminant **+3**, alors que son texte écrit
+  « det Σ = −3 ».
+
+**Conséquence pour cet audit.** La monodromie et le réseau d'orbite sont ceux de l'opérateur, donc communs aux deux familles :
+groupe Γ₀(6)+3, sous-réseau d'orbite de forme primitive U ⊕ ⟨24⟩. L'indice relatif au réseau transcendant dépend de la famille :
+**4** dans le H ⊕ ⟨12⟩ de la famille de Duhr, **16** dans le H ⊕ ⟨6⟩ de celle de BKV et Verrill (§4 bis). Ces deux indices
+supposent que chaque réseau est plongé comme dans le modèle des formes binaires ; ce plongement n'est pas démontré.
+
 ## 5. Ce que ce module ne prouve pas
 
 - **Quel est le réseau transcendant de la famille banane.** Duhr imprime U ⊕ ⟨12⟩, BKV et Verrill U ⊕ ⟨6⟩ (§4 bis). L'indice du

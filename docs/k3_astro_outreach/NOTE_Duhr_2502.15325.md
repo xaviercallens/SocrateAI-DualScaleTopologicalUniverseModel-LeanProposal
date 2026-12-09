@@ -23,6 +23,13 @@ We also recomputed a lattice from the monodromy, by two independent paths:
   **2·(U ⊕ ⟨24⟩)**. At z = 0 it is the orbit lattice of Y² under Γ₀(6)+3;
 - W₂ does not preserve it, so the full Γ₀(6)⁺ is not the monodromy group.
 
+A remark on the two lattices in the literature: Bloch–Kerr–Vanhove (and Verrill) give H ⊕ ⟨6⟩ for the toric hypersurface
+family, and your H ⊕ ⟨12⟩ concerns the weighted complete-intersection family with the same periods (§5.1). We checked that
+your Σ₁ is exactly the restriction of Σ₄ to the equal-mass locus, and that U ⊕ ⟨12⟩ ≅ (U ⊕ ⟨6⟩)(2) over ℚ, as expected for two
+families with the same periods. So we read no contradiction between the two. With respect to the toric family's H ⊕ ⟨6⟩, the
+same orbit lattice has index 16. A small point: the Σ₄ printed in (5.5) has signature (2, 4) and determinant +3, while the text
+says det Σ = −3.
+
 This is consistent with your remark below eq. (4.23) that the monodromy group need not equal Γ₀(n)⁺. In the same model, the full
 group, or its Fricke subgroup +6, gives index 1.
 
