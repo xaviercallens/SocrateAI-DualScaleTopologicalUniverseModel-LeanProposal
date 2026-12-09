@@ -6,12 +6,14 @@ check_k3_astro_lattice.py — K3-Astro: the monodromy-invariant lattice of the t
 HOW
   * `checkers/check_U1_lattice.py` of SocrateAI-Scientific-Agora-K3-DarkMatter (path given by --k3-repo,
     default ~/K3-DarkMatter-wt-s10-k3; its sha256 is recorded) is imported as a module. Nothing in it is edited.
-    At run time only four of its module attributes are replaced:
+    At run time only six of its module attributes (plus Continuator) are replaced:
       REFS      -> k3_astro/data/k3_astro_recurrences.json, written by this script from template parameters;
       FAMILIES  -> the two Stream 1 controls plus the three K3-Astro families;
       build_loops -> a disclosed replacement that detours through the upper half-plane only when another
                    singular point lies on the real segment to a positive locus (needed for the banana, whose loci
                    1/16 and 1/4 are both positive); inactive for s7 and s10, which is checked;
+      stage3_lattice -> the pinned source with ONLY its infinity-consistency block generalised to a double
+                   infinity exponent (maximally unipotent product); replaced text recorded in the certificate;
       cross_check_lean_provenance -> the original for cooper_s7/s10, a no-op for the new families
                    (that cross-check compares with a Lean table that only has s7 and s10; for the new families the
                    recurrences are instead checked here against the template operator, see below).
@@ -113,7 +115,138 @@ def partner_terms(rec, n=10):
     return a
 
 
+# ---------------------------------------------------------------------------------------------------------------
+# Generalised stage 3 (owner's decision 3(b), 2026-12-09): the ONLY change to U1's stage3_lattice is its
+# "product relation at infinity" consistency block, which assumed two DISTINCT infinity exponents of L2 (finite-
+# order infinity monodromy, as for s7 and s10). When the exponent is DOUBLE (a MUM point at infinity, as for the
+# banana), the product of the three loops must instead be maximally unipotent up to the scalar e^{2 pi i 2r}:
+# (P - lam I)^3 = 0 and (P - lam I)^2 != 0. The rest of stage 3 (invariant form, orbit lattice, Gram, det,
+# discriminant, derived 2n, U-splitting) is the pinned source text, unchanged. The exact replaced text is
+# recorded in the certificate.
+# ---------------------------------------------------------------------------------------------------------------
+STAGE3_OLD_START = "    rinf = sp.solve(sp.Eq(ind_inf, 0), rho)\n"
+STAGE3_OLD_END = "    # joint invariant symmetric bilinear form\n"
+STAGE3_NEW_BLOCK = """    rinf_m = sp.roots(sp.Poly(ind_inf, rho))
+    rinf = sorted(sp.Rational(r) for r, m in rinf_m.items() for _ in range(m))
+    chk(len(rinf) == 2, f"{family}: infinity indicial equation not order 2: {rinf}")
+    r1, r2 = rinf
+    e_list = [2 * r1, r1 + r2, 2 * r2]
+    exp_re = sp.simplify(sum(sp.cos(2 * sp.pi * e) for e in e_list))
+    exp_im = sp.simplify(sum(sp.sin(2 * sp.pi * e) for e in e_list))
+    chk(exp_im == 0 and exp_re.is_integer,
+        f"{family}: expected infinity trace {exp_re}+{exp_im}i not an integer")
+    exp_trace = sp.Integer(exp_re)
+    import itertools
+    infty_orders = []
+    if r1 != r2:
+        m_ord = int(sp.lcm([sp.Rational(e).q for e in e_list]))
+        for perm in itertools.permutations(range(3)):
+            P = gens[perm[0]] * gens[perm[1]] * gens[perm[2]]
+            if P.trace() == exp_trace and P**m_ord == sp.eye(3):
+                infty_orders.append(perm)
+        kind = f"finite order | {m_ord}"
+    else:
+        lam = sp.cos(2 * sp.pi * 2 * r1)
+        chk(lam in (1, -1), f"{family}: double infinity exponent {r1} gives non-real scalar")
+        lam = sp.Integer(lam)
+        for perm in itertools.permutations(range(3)):
+            P = gens[perm[0]] * gens[perm[1]] * gens[perm[2]]
+            Nn = P - lam * sp.eye(3)
+            if P.trace() == exp_trace and Nn**3 == sp.zeros(3) and Nn**2 != sp.zeros(3):
+                infty_orders.append(perm)
+        kind = f"maximally unipotent times {lam}"
+    chk(infty_orders, f"{family}: no ordering of the three loops matches the "
+        f"infinity monodromy (expected trace {exp_trace}, {kind})")
+    if verbose:
+        print(f"  [stage3] exact: elliptic Sym^2 involutions OK; infinity product "
+              f"(exponents {r1},{r2} -> trace {exp_trace}, {kind}) for orderings {infty_orders}")
+
+"""
+
+
+def install_generalised_stage3(u1):
+    import inspect
+    src = inspect.getsource(u1.stage3_lattice)
+    i = src.index(STAGE3_OLD_START)
+    j = src.index(STAGE3_OLD_END)
+    replaced = src[i:j]
+    new_src = src[:i] + STAGE3_NEW_BLOCK + src[j:]
+    ns = u1.__dict__
+    exec(compile(new_src, "<generalised stage3_lattice>", "exec"), ns)
+    return replaced
+
+# ---------------------------------------------------------------------------------------------------------------
+# Algebraic (irrational) singular points (owner's decision 3(b)). U1 converts every locus with
+# mp.mpf(x.p)/mp.mpf(x.q), i.e. it assumes rational loci; Apery's loci are 17/4 +- 3 sqrt(2) after rescaling.
+# In stage2_monodromy and Continuator.__init__ (pinned source text, otherwise unchanged) that conversion is
+# replaced by an 80-digit evaluation of the exact algebraic number, and `sp.Rational(r)` for the computed roots by
+# the exact root itself. For rational loci the two conversions agree exactly (checked by the s7/s10 controls,
+# which must still give 2n = 14 and 20). The replaced snippets are recorded in the certificate.
+# ---------------------------------------------------------------------------------------------------------------
+ALG_SNIPPETS = [
+    ("mp.mpf(x.p) / mp.mpf(x.q)", "mp.mpf(sp.N(x, 80))"),
+    ("loci = sorted([sp.Rational(r) for r in sp.solve(sp.Eq(Q2p, 0), z)])",
+     "loci = sorted([sp.nsimplify(r) for r in sp.solve(sp.Eq(Q2p, 0), z)], key=lambda r: float(sp.N(r, 30)))"),
+]
+
+
+def install_algebraic_loci(u1):
+    import inspect
+    done = []
+    for obj_name in ("stage2_monodromy", "Continuator"):
+        src = inspect.getsource(getattr(u1, obj_name))
+        new = src
+        for old, rep in ALG_SNIPPETS:
+            if old in new:
+                new = new.replace(old, rep)
+                done.append({"object": obj_name, "old": old, "new": rep})
+        exec(compile(new, f"<algebraic-loci {obj_name}>", "exec"), u1.__dict__)
+    return done
+
+
+def loc_mpf(mpm, x):
+    return mpm.mpf(sp.N(x, 80))
+
+# Stage 1 for algebraic loci: U1 expands each factor (1 - z/r) as an exact Fraction series, assuming r rational.
+# For a conjugate pair of irrational loci with EQUAL Yukawa exponent, the product of their factors is a rational
+# polynomial; that product is used instead. Rational loci keep U1's code path verbatim.
+STAGE1_SORT_OLD = "pts = [sp.Integer(0)] + sorted(roots, key=lambda r: sp.Rational(r))"
+STAGE1_SORT_NEW = "pts = [sp.Integer(0)] + sorted(roots, key=lambda r: float(sp.N(r, 30)))"
+STAGE1_LOOP_OLD_START = "    for r in pts:\n        if r == 0:\n            continue\n        rq = Fr("
+STAGE1_LOOP_OLD_END = "    y0q = scompose(y0, zq, n)\n"
+
+
+def install_algebraic_stage1(u1):
+    import inspect
+    src = inspect.getsource(u1.stage1_yukawa)
+    assert STAGE1_SORT_OLD in src
+    src = src.replace(STAGE1_SORT_OLD, STAGE1_SORT_NEW)
+    assert "        e = sp.Rational(-2, 3) * rho\n" in src
+    src = src.replace("        e = sp.Rational(-2, 3) * rho\n",
+                      "        e = sp.nsimplify(sp.radsimp(sp.simplify(sp.Rational(-2, 3) * rho)))\n")
+    i = src.index(STAGE1_LOOP_OLD_START)
+    j = src.index(STAGE1_LOOP_OLD_END)
+    old_loop = src[i:j]
+    indented = "\n".join(("    " + ln) if ln.strip() else ln for ln in old_loop.rstrip("\n").split("\n"))
+    new_loop = ("    if all(r == 0 or r.is_Rational for r in pts):\n" + indented + "\n"
+                "    else:\n"
+                "        nz = [r for r in pts if r != 0]\n"
+                "        chk(len(set(exps[r] for r in nz)) == 1, f'{family}: irrational loci with unequal exponents')\n"
+                "        e = exps[nz[0]]\n"
+                "        chk(e < 0, f'{family}: unexpected positive exponent {e}')\n"
+                "        Pc = sp.Poly(sp.expand(sp.prod([(1 - z / r) for r in nz])), z)\n"
+                "        cs = [sp.nsimplify(c) for c in reversed(Pc.all_coeffs())]\n"
+                "        chk(all(c.is_Rational for c in cs), f'{family}: product of locus factors not rational')\n"
+                "        poly = [Fr(int(c.p), int(c.q)) for c in cs] + [Fr(0)] * n\n"
+                "        fac = scompose(poly[:n], zq, n)\n"
+                "        for _ in range(-e):\n"
+                "            den = smul(den, fac, n)\n")
+    src = src[:i] + new_loop + src[j:]
+    exec(compile(src, "<algebraic-loci stage1_yukawa>", "exec"), u1.__dict__)
+    return {"sort": [STAGE1_SORT_OLD, STAGE1_SORT_NEW], "loop_old": old_loop, "loop_new": new_loop}
+
 ROUTES = {}
+CAPTURED = {}
 
 FAMS = {
     # name: (template params, mu, source)
@@ -178,6 +311,7 @@ def main():
 
     spec = importlib.util.spec_from_file_location("u1", u1_path)
     u1 = importlib.util.module_from_spec(spec)
+    sys.modules["u1"] = u1  # lets inspect.getsource find the pinned source of its classes
     sys.path.insert(0, os.path.dirname(u1_path))
     spec.loader.exec_module(u1)
     from pathlib import Path
@@ -197,22 +331,46 @@ def main():
     mpm = u1.mp
 
     def build_loops_avoiding(loci, z0):
-        loops = orig_loops(loci, z0)
-        allpts = [mpm.mpf(0)] + [mpm.mpf(x.p) / mpm.mpf(x.q) for x in loci]
+        # U1's construction (positive locus: along the real axis; negative: over the upper half plane), with one
+        # change: a positive locus whose real-axis approach is blocked by another singular point is reached over
+        # the upper half plane too. Loci are evaluated with loc_mpf (exact for rationals).
+        loops = {}
+        allpts = [mpm.mpf(0)] + [loc_mpf(mpm, x) for x in loci]
         for loc in loci:
-            zc = mpm.mpf(loc.p) / mpm.mpf(loc.q)
-            blocked = zc > 0 and any(z0 < s < zc for s in allpts)
-            if blocked:
-                others = [s for s in allpts if abs(s - zc) > mpm.mpf(10) ** -12]
-                R = min(min(abs(zc - s) for s in others) / 2, abs(zc) / 2)
+            zc = loc_mpf(mpm, loc)
+            others = [q for q in allpts if abs(q - zc) > mpm.mpf(10) ** -12]
+            gap = min(abs(zc - q) for q in others)
+            R = min(gap / 2, abs(zc) / 2)
+            blocked = zc > 0 and any(z0 < q < zc for q in allpts)
+            if zc > 0 and not blocked:
+                entry = zc - R
+                loops[str(loc)] = [z0, entry] + u1.circle(zc, R, mpm.pi) + [entry, z0]
+                ROUTES[str(loc)] = "original"
+            else:
                 h = mpm.mpc(0, R)
                 loops[str(loc)] = ([z0, z0 + h, zc + h] + u1.circle(zc, R, mpm.pi / 2) + [zc + h, z0 + h, z0])
-                ROUTES[str(loc)] = "upper half-plane (replacement)"
-            else:
-                ROUTES[str(loc)] = "original"
+                ROUTES[str(loc)] = "original" if zc < 0 else "upper half-plane (replacement)"
+        if all(x.is_Rational for x in loci):
+            ref = orig_loops(loci, z0)
+            same = all(len(ref[k]) == len(v) and all(abs(complex(a) - complex(b)) < 1e-40 for a, b in zip(ref[k], v))
+                       for k, v in loops.items() if ROUTES.get(k) == "original")
+            if not same:
+                raise u1.ControlFailure("rewritten loop routes differ from U1's on rational loci")
         return loops
 
     u1.build_loops = build_loops_avoiding
+    replaced_stage3 = install_generalised_stage3(u1)
+    # capture the exact Sym^2 generators handed to stage 3 (for k3_astro/check_k3_astro_banana_link.py)
+    orig_s3 = u1.stage3_lattice
+
+    def s3_capture(family, L2, loci, Ns, scramble=False, verbose=True):
+        CAPTURED[family] = {"N0_cusp_as_in_U1_stage3": [["1", "1", "1"], ["0", "1", "2"], ["0", "0", "1"]],
+                            "loci": {str(l): [[str(x) for x in row] for row in Ns[str(l)].tolist()] for l in loci}}
+        return orig_s3(family, L2, loci, Ns, scramble=scramble, verbose=verbose)
+
+    u1.stage3_lattice = s3_capture
+    replaced_alg = install_algebraic_loci(u1)
+    replaced_alg.append({'object': 'stage1_yukawa', **install_algebraic_stage1(u1)})
     import mpmath as mp
     mp.mp.dps = u1.DPS
     u1.stage0_framework()
@@ -222,7 +380,10 @@ def main():
             "tier": "joint monodromy-invariant lattice: computed; its identification with T: Tier B framework "
                     "(Dolgachev sec. 7, Doran Thm 5.13), not re-proved; stage 2 numerical recognition + exact checks; "
                     "producer = verifier",
-            "families": used, "results": {}}
+            "families": used, "results": {},
+            "algebraic_loci_generalisation": replaced_alg,
+            "stage3_generalisation": {"replaced_text_of_pinned_stage3": replaced_stage3,
+                                      "replacement": STAGE3_NEW_BLOCK}}
     todo = list(FAMS) if not args.only else [f for f in FAMS if f in args.only.split(",")]
     for name in ["cooper_s7", "cooper_s10"] + todo:
         print(f"== U1 pipeline: {name}")
@@ -237,7 +398,8 @@ def main():
                                                "proper_even_invariant_overlattices") if kk in st}
             keep["loci"] = res["loci"]
             cert["results"][name] = {"status": "COMPLETED", "stage3": json.loads(json.dumps(keep, default=str)),
-                                     "loop_routes": dict(ROUTES)}
+                                     "loop_routes": dict(ROUTES),
+                                     "sym2_generators_flag_coordinates": CAPTURED.get(name)}
             print(f"      det = {st.get('det')}, derived 2n = {st.get('derived_2n')}, "
                   f"U-splitting: {'yes' if st.get('u_splitting') else 'no'}")
         except u1.ControlFailure as e:
@@ -245,6 +407,7 @@ def main():
                                      "log_tail": buf.getvalue().splitlines()[-8:]}
             print(f"      pipeline refused (recorded): {e}")
         except Exception as e:  # recorded, not hidden
+            import traceback; tb = traceback.format_exc().splitlines()[-6:]; print("\n".join("      | " + x for x in tb))
             cert["results"][name] = {"status": "PIPELINE_ERROR", "reason": f"{type(e).__name__}: {e}",
                                      "log_tail": buf.getvalue().splitlines()[-8:]}
             print(f"      pipeline error (recorded): {type(e).__name__}: {e}")

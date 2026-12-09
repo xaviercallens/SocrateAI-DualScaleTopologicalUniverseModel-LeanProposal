@@ -129,10 +129,23 @@ Picard–Fuchs operators of the scattering integrals; that is the cited works' r
 
 ## 5. Not done
 
-- **The transcendental lattices were not recomputed.** Our monodromy-lattice pipeline was written for families with two
-  rational finite singular points and a non-MUM point at infinity. It refuses all three families, which have respectively a
-  double point, irrational points (Apéry) and a second MUM point (banana). Duhr's H ⊕ ⟨12⟩ is therefore quoted, not
-  cross-checked.
+- **Transcendental lattices.** Our monodromy-lattice pipeline was written for families with two rational finite singular
+  points and a non-MUM point at infinity. After disclosed generalisations (loop routes, a MUM point at infinity, algebraic
+  loci), with the original families still giving 2n = 14 and 20:
+  - **banana.** The orbit lattice of the cusp vector is computed: primitive even Gram with explicit splitting U ⊕ ⟨24⟩. This
+    **agrees** with Duhr's T = H ⊕ ⟨12⟩, by three computed links:
+    1. the three Sym² monodromy generators are recognised and checked exactly;
+    2. an explicit rational matrix conjugates them to T, e₁, e₂ acting on U ⊕ ⟨12⟩, with e₁ = [[−3,−2],[6,3]] and
+       e₂ = [[−3,−1],[12,3]] of type W₃, and ⟨T, e₁, e₂⟩ = Γ₀(6)+3 (explicit words for a generating set);
+    3. inside U ⊕ ⟨12⟩, the orbit of the cusp vector under Γ₀(6)+3 spans the sublattice with basis (2,0,1), (0,1,0), (0,0,2),
+       of index 4, with form 2·(U ⊕ ⟨24⟩).
+
+    So the monodromy-orbit lattice is a proper sublattice of T whenever the group is a proper subgroup of Γ₀(n)⁺ other than the
+    Fricke one. For n = 6: Γ₀(6) gives U ⊕ ⟨8⟩, +2 gives U ⊕ ⟨4⟩, +3 gives U ⊕ ⟨24⟩, +6 and the full group give U ⊕ ⟨12⟩. This
+    also re-derives BKV's monodromy group Γ₁(6)⁺³ from the operator.
+  - **Apéry.** The monodromy is computed, but its entries in the Frobenius basis are not rational, so the lattice is not
+    read off.
+  - **4PM K3.** Not treated: it has a single MUM-type finite point.
 - **No monodromy group is computed.**
 - **Nothing about observables.**
 
