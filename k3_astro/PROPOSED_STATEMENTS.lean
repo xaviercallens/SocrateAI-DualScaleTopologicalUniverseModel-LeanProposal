@@ -4,6 +4,10 @@
 
   DRAFT — NOT FROZEN — SUBMITTED FOR HUMAN VALIDATION (K3-Astro pivot, December 2026).
 
+  Owner's review, 2026-12-09: `Statement_K3n2_operator` (2′), `Statement_K3n2_partner` (2″) and
+  `Statement_negative_control_D3_plus_1` (N1) VALIDATED and proved in `k3_astro/K3AstroValidated.lean`;
+  the other five proposals and the two vocabulary definitions are left unvalidated (owner's choice).
+
   This file proposes STATEMENTS only. Every proposal is a `def … : Prop`, not a theorem, so the
   file asserts nothing and contains no `sorry` and no `axiom`. It is not imported by `Agora.lean`
   or by any library target, and the lakefile is unchanged; compile it on its own with

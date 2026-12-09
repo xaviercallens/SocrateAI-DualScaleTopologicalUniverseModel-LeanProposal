@@ -1,0 +1,373 @@
+{
+ "metadata": {
+  "k3_refs_sha256": "f6c7ee9e34ba2c9b8d8132c6aa9109db951ab696de09f23aab3ef03ce8679a76",
+  "what": "recurrences for check_k3_astro_lattice.py; s7/s10 copied from K3-DarkMatter refs/recurrences_v1.json, the rest derived"
+ },
+ "sequences": {
+  "cooper_s10": {
+   "_meta_note": "Recurrence is P0(n)\u00b7a(n) + P1(n)\u00b7a(n+1) + P2(n)\u00b7a(n+2) = 0. Leading coeff P2(n) = (n+2)\u00b3 (same as s7, structural feature). MUM validated. Shift order 2; generating-function ODE order 3 (K3-type). Finalists: s7, s10, s18.",
+   "closed_form": "\u2211_{k=0}^{n} C(n,k)\u2074",
+   "initial_terms": [
+    1,
+    2,
+    18,
+    164,
+    1810,
+    21252,
+    263844,
+    3395016,
+    44916498,
+    607041380
+   ],
+   "recurrence_coefficients": {
+    "P0": [
+     -60,
+     -188,
+     -192,
+     -64
+    ],
+    "P1": [
+     -42,
+     -82,
+     -54,
+     -12
+    ],
+    "P2": [
+     8,
+     12,
+     6,
+     1
+    ]
+   },
+   "recurrence_python": "((42+82*(k-1)+54*(k-1)**2+12*(k-1)**3)*s[-1] + (60+188*(k-1)+192*(k-1)**2+64*(k-1)**3)*s[-2]) / (8+12*(k-1)+6*(k-1)**2+(k-1)**3)",
+   "source": "OEIS A005260 (http://oeis.org/A005260); Cooper 2012 sporadic sequence s\u2081\u2080; Lean4 Structures/CooperS10Recurrence.lean",
+   "status": "OK",
+   "type": "order-3"
+  },
+  "cooper_s10_partner": {
+   "_meta_note": "Extended-form order-2 (B(n)=(8n-5)(8n-3) is a full quadratic). MUM validated; recurrence re-validated to n=58; mirror map z(q) equals cooper_s10's bulk z(q) exactly to q^14. The partner series f is NOT integral (2-power denominators), so it is an operator-level partner rather than an Apery-like integer sequence \u2014 the elliptic partner exists as L2 even though it is not a catalogued integer sequence. Verdict PASS(58); all-n operator identity is a Stream-1 follow-up.",
+   "closed_form": "[order-2 partner operator L2 with cooper_s10 = Sym^2(L2); f = sqrt of the s10 generating function; f is RATIONAL, not integral (denominators are powers of 2)]",
+   "initial_terms_rational": [
+    "1",
+    "1",
+    "17/2",
+    "147/2",
+    "6363/8",
+    "73647/8",
+    "1812069/16",
+    "23160699/16"
+   ],
+   "recurrence_coefficients": {
+    "A": [
+     1,
+     6,
+     12
+    ],
+    "B": [
+     15,
+     -64,
+     64
+    ],
+    "C": [
+     1,
+     2,
+     1
+    ]
+   },
+   "recurrence_python": "((12*k**2+6*k+1)*s[-1] + (64*k**2-64*k+15)*s[-2])/((k+1)**2)",
+   "source": "DERIVED (not literature transcription): symmetric-square root of cooper_s10 (order-3, A005260 = sum C(n,k)^4), extracted by checkers/check_C3b_symsqrt.py; certificate data/certificates/C3b_symsqrt_cooper_s10.json.",
+   "status": "OK",
+   "type": "order-2"
+  },
+  "cooper_s7": {
+   "_meta_note": "Recurrence is P0(n)\u00b7a(n) + P1(n)\u00b7a(n+1) + P2(n)\u00b7a(n+2) = 0. Leading coeff P2(n) = (n+2)\u00b3. MUM validated (monodromy at z=0 maximally unipotent). Shift order 2; generating-function ODE order 3 (K3-type).",
+   "closed_form": "\u2211_{j=0}^{n} C(n,j)\u00b2 \u00b7 C(2j,n) \u00b7 C(j+n,j)",
+   "initial_terms": [
+    1,
+    4,
+    48,
+    760,
+    13840,
+    273504,
+    5703096,
+    123519792,
+    2751843600,
+    62659854400
+   ],
+   "recurrence_coefficients": {
+    "P0": [
+     -24,
+     -78,
+     -81,
+     -27
+    ],
+    "P1": [
+     -90,
+     -177,
+     -117,
+     -26
+    ],
+    "P2": [
+     8,
+     12,
+     6,
+     1
+    ]
+   },
+   "recurrence_python": "((90+177*(k-1)+117*(k-1)**2+26*(k-1)**3)*s[-1] + (24+78*(k-1)+81*(k-1)**2+27*(k-1)**3)*s[-2]) / (8+12*(k-1)+6*(k-1)**2+(k-1)**3)",
+   "source": "OEIS A183204 (http://oeis.org/A183204); Cooper 2012 sporadic sequence s\u2087; Lean4 Structures/CooperS7Recurrence.lean",
+   "status": "OK",
+   "type": "order-3"
+  },
+  "cooper_s7_partner": {
+   "_meta_note": "Extended-form order-2 (B(n)=3(3n-1)(3n-2) is a full quadratic, not pure -Bn^2, so NOT one of Zagier's six pure sporadics). MUM validated; recurrence re-validated to n=58; mirror map z(q) equals cooper_s7's bulk z(q) exactly to q^14 (Sym^2 preserves the mirror map -> the C3b moduli map is the identity). This IS the weight-2 elliptic partner for the s7 K3. Verdict PASS(58): finite-order machine check; an all-n operator identity L3=Sym^2(L2) is a Stream-1 symbolic follow-up.",
+   "closed_form": "[order-2 partner operator L2 with cooper_s7 = Sym^2(L2); f = sqrt of the s7 generating function]",
+   "initial_terms": [
+    1,
+    2,
+    22,
+    336,
+    6006,
+    117348,
+    2428272,
+    52303680,
+    1160427510,
+    26337699740
+   ],
+   "recurrence_coefficients": {
+    "A": [
+     2,
+     13,
+     26
+    ],
+    "B": [
+     6,
+     -27,
+     27
+    ],
+    "C": [
+     1,
+     2,
+     1
+    ]
+   },
+   "recurrence_python": "((26*k**2+13*k+2)*s[-1] + (27*k**2-27*k+6)*s[-2])/((k+1)**2)",
+   "source": "DERIVED (not literature transcription): symmetric-square root of cooper_s7 (order-3, A183204), extracted by checkers/check_C3b_symsqrt.py; certificate data/certificates/C3b_symsqrt_cooper_s7.json. Integer sequence is OEIS A279619 (1,2,22,336,6006,117348,2428272,52303680,...; fetched b-file 2026-07-24). INDEPENDENTLY CONFIRMED 2026-07-26 against the primary source: O'Brien 2016 MSc thesis Theorem 6.1 (docs/literature/obrien_2016_massey_thesis.txt, hash-pinned in refs/literature_provenance.txt) states the identical recurrence (n+1)^2 c7(n+1)=(26n^2+13n+2)c7(n)+3(3n-1)(3n-2)c7(n-1), c7(-1)=0, c7(0)=1, and prints all 10 terms exactly matching this entry's initial_terms.",
+   "status": "OK",
+   "type": "order-2"
+  },
+  "k3astro_banana_domb": {
+   "initial_terms": [
+    1,
+    4,
+    28,
+    256,
+    2716,
+    31504,
+    387136,
+    4951552,
+    65218204,
+    878536624
+   ],
+   "recurrence_coefficients": {
+    "P0": [
+     64,
+     192,
+     192,
+     64
+    ],
+    "P1": [
+     -72,
+     -138,
+     -90,
+     -20
+    ],
+    "P2": [
+     8,
+     12,
+     6,
+     1
+    ]
+   },
+   "source": "derived from template params (10, 4, 64, 0) (BKV (2.2.2) after t = 1/z, y = z F)",
+   "status": "OK",
+   "type": "order-3"
+  },
+  "k3astro_banana_domb_partner": {
+   "initial_terms_rational": [
+    "1",
+    "2",
+    "12",
+    "104",
+    "1078",
+    "12348",
+    "150528",
+    "1914432",
+    "25108668",
+    "337111736"
+   ],
+   "recurrence_coefficients": {
+    "A": [
+     2,
+     10,
+     20
+    ],
+    "B": [
+     -16,
+     64,
+     -64
+    ],
+    "C": [
+     1,
+     2,
+     1
+    ]
+   },
+   "source": "partner of (10, 4, 64, 0) (PartnerIntegrality.lean recurrence)",
+   "status": "OK",
+   "type": "order-2"
+  },
+  "k3astro_no1_4PM": {
+   "initial_terms": [
+    1,
+    2,
+    "11/2",
+    17,
+    "1787/32",
+    "3047/16",
+    "42631/64",
+    "75937/32",
+    "70223483/8192",
+    "128223827/4096"
+   ],
+   "recurrence_coefficients": {
+    "P0": [
+     16,
+     48,
+     48,
+     16
+    ],
+    "P1": [
+     -30,
+     -56,
+     -36,
+     -8
+    ],
+    "P2": [
+     8,
+     12,
+     6,
+     1
+    ]
+   },
+   "source": "derived from template params (4, 2, 16, 0) (KNSP (8) after y = z^(1/2) F, z = 2w; then w -> 2w')",
+   "status": "OK",
+   "type": "order-3"
+  },
+  "k3astro_no1_4PM_partner": {
+   "initial_terms_rational": [
+    "1",
+    "1",
+    "9/4",
+    "25/4",
+    "1225/64",
+    "3969/64",
+    "53361/256",
+    "184041/256",
+    "41409225/16384",
+    "147744025/16384"
+   ],
+   "recurrence_coefficients": {
+    "A": [
+     1,
+     4,
+     8
+    ],
+    "B": [
+     -4,
+     16,
+     -16
+    ],
+    "C": [
+     1,
+     2,
+     1
+    ]
+   },
+   "source": "partner of (4, 2, 16, 0) (PartnerIntegrality.lean recurrence)",
+   "status": "OK",
+   "type": "order-2"
+  },
+  "k3astro_no2_apery": {
+   "initial_terms": [
+    1,
+    20,
+    1168,
+    92480,
+    8448256,
+    838661120,
+    87903539200,
+    9573291868160,
+    1072687508684800,
+    122864493921566720
+   ],
+   "recurrence_coefficients": {
+    "P0": [
+     16,
+     48,
+     48,
+     16
+    ],
+    "P1": [
+     -468,
+     -924,
+     -612,
+     -136
+    ],
+    "P2": [
+     8,
+     12,
+     6,
+     1
+    ]
+   },
+   "source": "derived from template params (68, 20, 16, 0) (Ap\u00e9ry, KNSP (14) / Vanhove (68); then z -> 4z')",
+   "status": "OK",
+   "type": "order-3"
+  },
+  "k3astro_no2_apery_partner": {
+   "initial_terms_rational": [
+    "1",
+    "10",
+    "534",
+    "40900",
+    "3672550",
+    "360764460",
+    "37546578300",
+    "4068324634440",
+    "454111557020550",
+    "51858065465743900"
+   ],
+   "recurrence_coefficients": {
+    "A": [
+     10,
+     68,
+     136
+    ],
+    "B": [
+     -4,
+     16,
+     -16
+    ],
+    "C": [
+     1,
+     2,
+     1
+    ]
+   },
+   "source": "partner of (68, 20, 16, 0) (PartnerIntegrality.lean recurrence)",
+   "status": "OK",
+   "type": "order-2"
+  }
+ }
+}

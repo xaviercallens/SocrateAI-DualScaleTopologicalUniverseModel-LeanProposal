@@ -1,0 +1,406 @@
+{
+  "N": 50,
+  "certificate": "K3_ASTRO_CY3",
+  "checker": "k3_astro/check_k3_astro_cy3.py",
+  "checks": {
+    "1_transcription": {
+      "items": {
+        "L1_4_V70_eq_KNSP10": true,
+        "L2_4_V72_eq_KNSP17": true,
+        "Legendre_V_p38_eq_KNSP_p4": true,
+        "var_L1_V70_eq_KNSP10": true,
+        "var_L2_V71_eq_KNSP_p6": true
+      },
+      "verdict": "AGREE"
+    },
+    "2_hadamard": {
+      "first_terms_z": [
+        "1",
+        "16",
+        "1296",
+        "160000",
+        "24010000",
+        "4032758016"
+      ],
+      "legendre_first_terms_w": [
+        "1",
+        "1/4",
+        "9/64",
+        "25/256"
+      ],
+      "verdict": "PASS(50)"
+    },
+    "3_riemann": {
+      "KNSP_A1_L1_4_printed": {
+        "0": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "1/256": [
+          "0",
+          "1",
+          "1",
+          "2"
+        ],
+        "oo": [
+          "1/2",
+          "1/2",
+          "1/2",
+          "1/2"
+        ]
+      },
+      "KNSP_A2_L2_4_printed": {
+        "0": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "1/1024": [
+          "0",
+          "1/2",
+          "3/2",
+          "2"
+        ],
+        "oo": [
+          "1/2",
+          "1/2",
+          "1/2",
+          "1/2"
+        ]
+      },
+      "L1_4": {
+        "0": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "1/256": [
+          "0",
+          "1",
+          "1",
+          "2"
+        ],
+        "oo": [
+          "1/2",
+          "1/2",
+          "1/2",
+          "1/2"
+        ]
+      },
+      "L1_vs_A1": "AGREE",
+      "L2_4": {
+        "0": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "1/1024": [
+          "0",
+          "1/2",
+          "3/2",
+          "2"
+        ],
+        "oo": [
+          "1/2",
+          "1/2",
+          "1/2",
+          "1/2"
+        ]
+      },
+      "L2_vs_A2": "AGREE",
+      "convention": "exponent s at ∞ means y ~ z^(-s); points with exponents 0..3 omitted"
+    },
+    "4_self_adjoint": {
+      "note": "KNSP's printed c for L1^(4) (p. 5) and for the K3 example (8) (p. 4) satisfy the reciprocal ordering c∘L* = ±L∘c, not (6) as printed; each is a constant times 1/c_rule. Recorded as found; read as a convention difference, not a misprint claim (the printed c's are the Yukawa-type normalisations).",
+      "rows": {
+        "K3_KNSP8_c_printed_KNSP_p4": {
+          "Lstar_c_eq_sign_c_L (eq. (6) as printed)": false,
+          "c": "4/(z*(z - 1)**2)",
+          "c_Lstar_eq_sign_L_c (reciprocal ordering)": true
+        },
+        "K3_KNSP8_c_rule": {
+          "Lstar_c_eq_sign_c_L (eq. (6) as printed)": true,
+          "c": "z*(z - 1)**2",
+          "c_Lstar_eq_sign_L_c (reciprocal ordering)": false
+        },
+        "L1_4_c_printed_KNSP_p5": {
+          "Lstar_c_eq_sign_c_L (eq. (6) as printed)": false,
+          "c": "-16/(z**3*(256*z - 1))",
+          "c_Lstar_eq_sign_L_c (reciprocal ordering)": true
+        },
+        "L1_4_c_rule": {
+          "Lstar_c_eq_sign_c_L (eq. (6) as printed)": true,
+          "c": "z**3*(256*z - 1)/256",
+          "c_Lstar_eq_sign_L_c (reciprocal ordering)": false
+        },
+        "L2_4_c_rule": {
+          "Lstar_c_eq_sign_c_L (eq. (6) as printed)": true,
+          "c": "z**3*(1024*z - 1)/1024",
+          "c_Lstar_eq_sign_L_c (reciprocal ordering)": false
+        },
+        "ctrl_L2_48to49_c_rule": {
+          "Lstar_c_eq_sign_c_L (eq. (6) as printed)": false,
+          "c": "z**3*(1024*z - 1)/1024",
+          "c_Lstar_eq_sign_L_c (reciprocal ordering)": false
+        },
+        "ctrl_L2_7to8_c_rule": {
+          "Lstar_c_eq_sign_c_L (eq. (6) as printed)": true,
+          "c": "z**3*(1024*z - 1)/1024",
+          "c_Lstar_eq_sign_L_c (reciprocal ordering)": false
+        }
+      },
+      "rule": "∂c/c = 2 a_3/4, L monic in ∂_z; normalised c/z^3 -> 1"
+    },
+    "5_integrality": {
+      "L1_4": {
+        "K_first_terms": [
+          "16",
+          "512",
+          "78336",
+          "11239424",
+          "1645130240",
+          "244747968512"
+        ],
+        "K_two_ways_agree_to_order_N_minus_1": true,
+        "kappa_input": 16,
+        "lcm_denominators_n_d_kappa1": 1,
+        "n_d": "PASS(50)",
+        "n_d_first": [
+          "512",
+          "9728",
+          "416256",
+          "25703936",
+          "1957983744",
+          "170535923200",
+          "16300354777600",
+          "1668063096387072"
+        ],
+        "n_d_kappa1": "PASS(50)",
+        "n_d_kappa1_first": [
+          "32",
+          "608",
+          "26016",
+          "1606496",
+          "122373984",
+          "10658495200",
+          "1018772173600",
+          "104253943524192"
+        ],
+        "order": 50,
+        "period_first_terms": [
+          "1",
+          "16",
+          "1296",
+          "160000",
+          "24010000",
+          "4032758016"
+        ],
+        "period_y0": "PASS(50)",
+        "q_of_z": "PASS(50)",
+        "round_trip_q_of_z_of_q": true,
+        "z_of_q": "PASS(50)",
+        "z_of_q_first_terms": [
+          "1",
+          "-64",
+          "1120",
+          "-38912",
+          "-1536464",
+          "-177833984"
+        ]
+      },
+      "L2_4": {
+        "K_first_terms": [
+          "4",
+          "-640",
+          "-222080",
+          "-58286080",
+          "-13969773440",
+          "-3201479280640"
+        ],
+        "K_two_ways_agree_to_order_N_minus_1": true,
+        "kappa_input": 4,
+        "lcm_denominators_n_d_kappa1": 1,
+        "n_d": "PASS(50)",
+        "n_d_first": [
+          "-640",
+          "-27680",
+          "-2158720",
+          "-218274240",
+          "-25611834240",
+          "-3307437195680",
+          "-456659977764480",
+          "-66240772293620160"
+        ],
+        "n_d_kappa1": "PASS(50)",
+        "n_d_kappa1_first": [
+          "-160",
+          "-6920",
+          "-539680",
+          "-54568560",
+          "-6402958560",
+          "-826859298920",
+          "-114164994441120",
+          "-16560193073405040"
+        ],
+        "order": 50,
+        "period_first_terms": [
+          "1",
+          "112",
+          "47376",
+          "27846400",
+          "19020643600",
+          "14161273120512"
+        ],
+        "period_y0": "PASS(50)",
+        "q_of_z": "PASS(50)",
+        "round_trip_q_of_z_of_q": true,
+        "z_of_q": "PASS(50)",
+        "z_of_q_first_terms": [
+          "1",
+          "-320",
+          "34400",
+          "-1894400",
+          "62019120",
+          "-2162509824"
+        ]
+      },
+      "ctrl_L1_2pow7_recorded": {
+        "K_first_terms": [
+          "16",
+          "256",
+          "19584",
+          "1404928",
+          "102820640",
+          "7648374016"
+        ],
+        "K_two_ways_agree_to_order_N_minus_1": true,
+        "kappa_input": 16,
+        "lcm_denominators_n_d_kappa1": 5279897079430786263617912108603895160524994227732480000,
+        "n_d": "FAIL at index 3 (value 468224/9)",
+        "n_d_first": [
+          "256",
+          "2416",
+          "468224/9",
+          "3212533/2",
+          "1529674752/25",
+          "23981562224/9",
+          "6239979563264/49",
+          "1668063048189897/256"
+        ],
+        "n_d_kappa1": "FAIL at index 3 (value 29264/9)",
+        "n_d_kappa1_first": [
+          "16",
+          "151",
+          "29264/9",
+          "3212533/32",
+          "95604672/25",
+          "1498847639/9",
+          "389998722704/49",
+          "1668063048189897/4096"
+        ],
+        "order": 50,
+        "period_first_terms": [
+          "1",
+          "8",
+          "324",
+          "20000",
+          "1500625",
+          "126023688"
+        ],
+        "period_y0": "FAIL at index 8 (value 1714723915100625/16)",
+        "q_of_z": "FAIL at index 9 (value 24806571268436557/32)",
+        "round_trip_q_of_z_of_q": true,
+        "z_of_q": "FAIL at index 9 (value -32534732905645/32)",
+        "z_of_q_first_terms": [
+          "1",
+          "-32",
+          "280",
+          "-4864",
+          "-96029",
+          "-5557312"
+        ]
+      },
+      "ctrl_L2_7to8": {
+        "K_first_terms": [
+          "4",
+          "0",
+          "-245760",
+          "-10737418240/81",
+          "-53257175040",
+          "-189881260070404096/10125"
+        ],
+        "K_two_ways_agree_to_order_N_minus_1": true,
+        "kappa_input": 4,
+        "lcm_denominators_n_d_kappa1": 277911593768091785108541550227262848643331473515966081004161780489139028253410962474524227233573010152843565796129811966586657432707137506285152670217541486206050563168947290340534403416024239719036265640547789826897417952977775712497532367706298828125,
+        "n_d": "FAIL at index 3 (value -10737418240/2187)",
+        "n_d_first": [
+          "0",
+          "-30720",
+          "-10737418240/2187",
+          "-832139520",
+          "-189881260070404096/1265625",
+          "-4981409057412515840/177147",
+          "-223942904508595048344977408/41691864375",
+          "-12631640036969240259817472/12301875"
+        ],
+        "n_d_kappa1": "FAIL at index 3 (value -2684354560/2187)",
+        "n_d_kappa1_first": [
+          "0",
+          "-7680",
+          "-2684354560/2187",
+          "-208034880",
+          "-47470315017601024/1265625",
+          "-1245352264353128960/177147",
+          "-55985726127148762086244352/41691864375",
+          "-3157910009242310064954368/12301875"
+        ],
+        "order": 50,
+        "period_first_terms": [
+          "1",
+          "128",
+          "55296",
+          "2654732288/81",
+          "1821574955008/81",
+          "283356102022660096/16875"
+        ],
+        "period_y0": "FAIL at index 3 (value 2654732288/81)",
+        "q_of_z": "FAIL at index 4 (value 20401094656/243)",
+        "round_trip_q_of_z_of_q": true,
+        "z_of_q": "FAIL at index 4 (value -16777216/243)",
+        "z_of_q_first_terms": [
+          "1",
+          "-256",
+          "0",
+          "-16777216/243",
+          "372506624/243",
+          "132915950256128/28125"
+        ]
+      },
+      "kappa_rule": "κ is an input fixed before the n_d were computed: L2^(4) κ = 4 as claimed by KNSP p. 6; L1^(4) κ = 16, the numerator of KNSP's printed c(z) p. 5. n_d scale linearly with κ, so integrality does not test κ; κ = 1 numbers and the lcm of their denominators are recorded.",
+      "normalisation": "printed z, no rescaling, q = z exp(y1/y0), no q -> -q"
+    },
+    "6_chi_gamma": {
+      "verdict": "NOT CHECKED",
+      "why": "χ = 80 and γ need analytic continuation of the periods to the conifold (ζ(3) term); not attempted, no numerical value is reported"
+    }
+  },
+  "content_sha256": "b16314aab79ee39c486b0cc962765099ede9ed3970595241308aaaeaaf84bf37",
+  "not_claimed": [
+    "no physical statement",
+    "no Kodaira or fibre-type reading of any exponent",
+    "finite-order integrality is evidence (PASS(N)), not a proof",
+    "κ, χ, γ of L2^(4) are not tested (κ is an input; χ, γ need analytic continuation)"
+  ],
+  "sources": {
+    "KNSP": "arXiv:2401.07899, p. 4 eq. (6), (8) + c(z); p. 5 eq. (10) + c(z) + Hadamard text; p. 6 eq. (17), 'χ = 80, κ = 4, γ = κ(6m-5)', Appendix A (A1), (A2)",
+    "Vanhove": "arXiv:2612.06116, p. 38: eqs. (70), (71), (72), Table 2 (+ Legendre under (70))"
+  },
+  "tier": "exact (sympy rationals + fractions.Fraction), producer = verifier; finite order only; not a kernel proof",
+  "transcription": "from rendered page images (pdftoppm -r 130), each source typed separately",
+  "verdict": "ALL_EXPECTATIONS_MET"
+}

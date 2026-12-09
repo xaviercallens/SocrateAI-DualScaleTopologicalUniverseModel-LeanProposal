@@ -305,6 +305,89 @@ modifier les modules existants ; la correction (une note de divulgation à sa pl
     intégralité comme simple attribut, monodromie calculée.
   - Ne jamais traiter ces K3 comme des candidats du programme.
 
+## 7. Après vos réponses du 9 décembre : énoncés validés, lignes CY3, réseau transcendant
+
+### 7a. Énoncés 2′, 2″ et N1 : validés par vous, prouvés
+
+Vous avez validé ces trois énoncés seulement (« 2′, 2″ et N1 seulement »). Ils sont prouvés dans `k3_astro/K3AstroValidated.lean` :
+`k3n2_operator`, `k3n2_partner` et `negative_control_D3_plus_1`. Chaque énoncé y est recopié à l'identique du brouillon, et
+déplié pour que le type du théorème en montre le contenu.
+- `lake env lean k3_astro/K3AstroValidated.lean` sort en 0, avec un seul avertissement de style (`<;>`).
+- `#print axioms`, lancé sur une copie hors dépôt, donne pour chacun des trois théorèmes : `propext`, `Classical.choice`,
+  `Quot.sound`.
+- Producteur = vérificateur ; aucune relecture tierce.
+- Le fichier n'est importé par aucune cible, et le lakefile n'est pas modifié. L'emplacement définitif des énoncés gelés reste
+  à décider, puisque `Statements.lean` n'existe pas.
+- Les cinq autres propositions restent des brouillons non validés dans `PROPOSED_STATEMENTS.lean`.
+
+Ces théorèmes font entrer dans le noyau **la transcription** de Vanhove (68)/(69) = KNSP (14), et un contrôle négatif. Ils ne
+sélectionnent rien, et ne disent rien de la physique.
+
+### 7b. Lignes CY3 du tableau 2 de Vanhove (tier X, exact ; vérificateur écrit par un agent et relancé par moi)
+
+`k3_astro/check_k3_astro_cy3.py` sort en 0 ; son certificat est `k3_astro/certificates/K3_ASTRO_CY3.json`, identique octet pour
+octet sur deux exécutions.
+
+Opérateurs :
+- L1⁽⁴⁾ = θ⁴ − 2⁸z(θ + ½)⁴ : Vanhove (70) = KNSP (10) ;
+- L2⁽⁴⁾ : Vanhove (72) = KNSP (17), avec le changement de variable (71).
+
+Les deux sources ont été relevées sur images, chacune séparément ; elles concordent.
+
+| Affirmation publiée | Résultat |
+|---|---|
+| L1⁽⁴⁾ est le produit de Hadamard de Legendre par lui-même (KNSP p. 5 ; Vanhove p. 38) | **vérifié**, PASS(50) : la série holomorphe est Σ C(2n,n)⁴ zⁿ, carré coefficient par coefficient de la série de Legendre en w = 2⁸z |
+| point MUM en z = 0 | vérifié pour les deux opérateurs : exposants (0, 0, 0, 0) |
+| symboles de Riemann (A1), (A2) de KNSP | **concordent** avec les schémas calculés : L1⁽⁴⁾ a {0, 1, 1, 2} en 1/256 et {½ ×4} en ∞ ; L2⁽⁴⁾ a {0, ½, 3/2, 2} en 1/1024 et {½ ×4} en ∞ |
+| autoadjonction CY, éq. (6) de KNSP, avec la règle ∂c/c = 2a₃/(n+1) | vérifiée pour les deux opérateurs, avec c donné par la règle : c ∝ z³(1 − 2⁸z), et z³(1 − 2¹⁰z) |
+| c(z) = 16/(z³(1 − 2⁸z)) **tel qu'imprimé** (KNSP p. 5) | **ne vérifie pas (6) telle qu'imprimée.** Il vérifie l'ordre inverse, c∘L* = L∘c ; c'est (à une constante près) l'inverse du c de la règle. Vérifié indépendamment par moi. L'exemple K3 de KNSP, (8) avec c = 4/(z(1 − z)²), suit le même schéma. **Lecture retenue : une différence de convention (c contre 1/c), pas une erreur sur l'opérateur.** |
+| intégralité : période, q(z), z(q), nombres d'instantons n_d | PASS(50) pour les deux opérateurs. κ a été fixé **avant** le calcul des n_d : κ = 16 pour L1⁽⁴⁾ (lu au numérateur du c imprimé), κ = 4 pour L2⁽⁴⁾ (affirmation de KNSP). Premiers n_d : 512, 9728, … pour L1⁽⁴⁾ ; −640, −27680, … pour L2⁽⁴⁾. **Limite :** avec κ = 1, les n_d sont déjà entiers jusqu'à l'ordre 50, donc l'intégralité **ne teste pas** κ = 4 ni κ = 16 ; ces valeurs restent des données d'entrée. |
+| χ = 80, γ = κ(6m − 5) pour L2⁽⁴⁾ | **non vérifiés** : il faudrait une continuation analytique jusqu'au point conifold, qui n'est pas faite |
+
+Contrôles :
+- 48 → 49 dans le facteur en z¹ de L2⁽⁴⁾ casse (6).
+- 7 → 8 laisse (6) vraie, puisque les termes en θ⁰ s'annulent dans (6), mais rend les n_d non entiers dès d = 3.
+- Le carré de Hadamard du pinceau (⅓, ⅔) ne redonne pas L1⁽⁴⁾, quelle que soit l'échelle.
+- 2⁸ → 2⁷ casse l'identité de Hadamard et l'intégralité.
+
+Hors directive K3 : c'est vous qui avez demandé ces lignes le 9 décembre. Rien sur la physique, et l'intégralité ne vaut
+qu'à ordre fini.
+
+### 7c. Réseau transcendant : **non obtenu** ; le pipeline U1 ne couvre pas ces familles
+
+Vous avez demandé de calculer le réseau plutôt que de le citer. J'ai fait tourner sur les trois familles le pipeline U1 de
+K3-DarkMatter (`checkers/check_U1_lattice.py`), celui qui a produit U ⊕ ⟨14⟩ pour cooper_s7 et U ⊕ ⟨20⟩ pour cooper_s10. Le pilote
+est `k3_astro/check_k3_astro_lattice.py`, et le certificat `k3_astro/certificates/K3_ASTRO_LATTICE.json`.
+
+**Mode opératoire.**
+- Le fichier du pipeline n'est pas modifié ; son sha256 est consigné dans le certificat.
+- Les récurrences des trois familles sont dérivées des paramètres du gabarit. Le convertisseur redonne exactement les entrées s7
+  et s10 épinglées dans les refs de K3-DarkMatter.
+- Sur les mêmes chemins qu'à l'origine, s7 redonne 2n = 14 et s10 redonne 2n = 20.
+
+**Résultat : aucune des trois familles n'aboutit.** Le pipeline refuse chacune bruyamment, sur une hypothèse qu'il tient de s7 et
+de s10.
+
+| Famille | Arrêt | Hypothèse du pipeline mise en défaut |
+|---|---|---|
+| K3 n°1 (2, 1, 4, 0) | étape 2 : « expected 2 finite loci, got [1/4] » | deux points singuliers finis ; ici c = a², un seul point double |
+| K3 n°2, Apéry (17, 5, 1, 0) | étape 2 : TypeError sur 17/4 − 3√2 | points singuliers rationnels ; ici ils sont irrationnels (17 ± 12√2 avant changement d'échelle) |
+| banane, Domb (10, 4, 64, 0) | sur le chemin d'origine : pas de fin en 50 min ; avec la variante déclarée : étape 3, « infinity indicial equation not order 2 » | des chemins sur l'axe réel suffisants (faux ici : les deux points, 1/16 et 1/4, sont positifs), et un infini qui n'est pas un point MUM (faux ici : exposant double) |
+
+**La variante de chemins.**
+- Pour la banane, j'ai remplacé à l'exécution la fonction `build_loops`. La variante passe par le demi-plan supérieur lorsqu'un
+  autre point singulier se trouve sur le segment réel.
+- Elle n'est active que dans ce cas. Pour s7 et s10, les chemins d'origine sont conservés, et c'est vérifié.
+- Avec elle, l'étape 2 aboutit sur la banane ; l'étape 3 refuse ensuite.
+- Je ne suis pas allé plus loin : adapter l'étape 3 à un infini MUM, ou l'étape 2 à des points irrationnels ou à un point
+  unique, reviendrait à réécrire la partie mathématique du pipeline.
+
+**Conséquence.** La valeur H ⊕ ⟨12⟩ de Duhr pour la banane reste **citée (tier L), non recoupée**, et aucun réseau n'est calculé
+pour les K3 n°1 et n°2.
+
+Ce résultat est négatif, mais il nous apprend quelque chose : la chaîne de réseau du programme n'a été écrite et contrôlée que
+pour la forme des singularités de s7 et s10.
+
 ---
 Generated-by: Claude Opus 5.5 | Verified-by: `k3_astro/check_k3_astro_symsquare.py` (exact, controls) ; `lake env lean` (typage
 du brouillon) | Reviewed-by: T0 N
