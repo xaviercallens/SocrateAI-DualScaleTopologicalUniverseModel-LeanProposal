@@ -94,7 +94,9 @@ réseau de cette famille.
 Ces deux valeurs ne concordent pas. Soit les familles diffèrent, soit l'une des deux est erronée ; cet audit ne le tranche pas.
 
 **Calcul (même modèle, exact).** Dans l'espace des formes binaires :
-- T₆ = U ⊕ ⟨12⟩ est contenu dans T₃ = U ⊕ ⟨6⟩ avec indice 4 ;
+- en tant qu'ensembles de formes, T₆ (forme disc/12, isométrique à U ⊕ ⟨12⟩) est contenu dans T₃ (forme disc/6, isométrique à
+  U ⊕ ⟨6⟩) avec indice 4. Les deux formes quadratiques diffèrent d'un facteur 2 : ce ne sont donc pas des sous-réseaux
+  isométriques l'un de l'autre (6/12 n'est pas un carré) ;
 - les deux réseaux sont invariants par Γ₀(6)+3 ;
 - le réseau d'orbite du vecteur du cusp est le même ensemble dans les deux. Il est d'indice **4** dans U ⊕ ⟨12⟩ (contenu 2), et
   d'indice **16** dans U ⊕ ⟨6⟩ (contenu 4). Sa forme primitive est U ⊕ ⟨24⟩ dans les deux cas.
