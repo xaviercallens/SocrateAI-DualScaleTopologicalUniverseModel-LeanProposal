@@ -153,7 +153,7 @@ def Statement_negative_control_perturbed_Apery : Prop :=
     ThetaResiduals (cooperC3 k3n2_params) (cooperC2 k3n2_params)
       (cooperC1 k3n2_params + X) (cooperC0 k3n2_params) P2 P1 P0
 
-/-! ## ROUND 2 PROPOSALS (2026-12-09) — the banana K3 (T = U ⊕ ⟨12⟩ per Duhr eq. (5.7), Tier L). NOT validated. -/
+/-! ## ROUND 2 PROPOSALS (2026-12-09) — the banana K3. VALIDATED by the owner the same day; now in `Statements.lean`. -/
 
 /-- Template parameters of the banana operator: `(a, b, c, d) = (10, 4, 64, 0)`.
     -- Source: computed by `k3_astro/check_k3_astro_symsquare.py` from Bloch–Kerr–Vanhove

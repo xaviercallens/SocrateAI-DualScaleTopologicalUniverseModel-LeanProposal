@@ -430,6 +430,25 @@ pour la forme des singularités de s7 et s10.
 
 Ils compilent, et un essai de preuve hors dépôt les ferme.
 
+## 9. Troisième tour (9 décembre) : décisions et état avant fusion
+
+**Vos réponses.**
+- **PR #15.** « Fusionner maintenant ». Je fusionne après votre « oui » explicite pour cette fusion.
+- **Gel.** « Sur main après fusion + verrou du dépôt ».
+- **Énoncés 3′ et 3″.** Validés.
+- **Chercheurs.** « Relire puis Vanhove d'abord ».
+
+**Ce qui a été fait sur la branche.**
+- **`Statements.lean`** compte maintenant 15 déclarations : 10 énoncés, 3 jeux de paramètres et 2 définitions. 3′ et 3″ y sont
+  recopiés à l'identique du brouillon.
+- **Preuves.** Les 10 énoncés sont prouvés dans `k3_astro/K3AstroProofs.lean`. `k3_astro/build_k3_astro.sh` sort en 0, et
+  `#print axioms` donne `propext`, `Classical.choice` et `Quot.sound` pour chacun des 10 théorèmes.
+- **Verrou.** Les 15 déclarations sont ajoutées à `docs/statement_lock.json`. Le diff ne contient que des ajouts (15 ajoutées,
+  0 retirée, 0 modifiée), et `--check` sort en 0. Le verrou séparé `k3_astro/STATEMENTS_LOCK_PROPOSED.json` est retiré.
+
+**Ce qui reste après la fusion.** Poser le tag annoté `k3-astro-statements-freeze-2026-12-09` sur le commit de fusion dans
+`main`. C'est votre acte, ou le mien sur votre « oui » explicite.
+
 ---
 Generated-by: Claude Opus 5.5 | Verified-by: `k3_astro/check_k3_astro_symsquare.py` (exact, controls) ; `lake env lean` (typage
 du brouillon) | Reviewed-by: T0 N

@@ -6,16 +6,16 @@
   ("Énoncés gelés dans `Statements.lean`"). Created 2026-12-09 on the owner's instruction
   ("Crée le statements.lean et propose les gels des énoncés"). It did not exist before.
 
-  CONTENT. The eight K3-Astro statements and the two new definitions (`ThetaResiduals`,
+  CONTENT. The ten K3-Astro statements (eight validated in the first round, 3′ and 3″ — the banana —
+  in the second round, same day) and the two new definitions (`ThetaResiduals`,
   `ThetaSymSquareInstance`), VALIDATED by the owner on 2026-12-09 ("Je valide les 8 énoncés et
   définitions nouvelles"). Declarations are copied verbatim from `k3_astro/PROPOSED_STATEMENTS.lean`
   (commit f790aa5 onward); only the namespace and docstrings differ.
 
-  FREEZE STATUS: PROPOSED, NOT YET FROZEN. The freeze is the owner's act. Proposal:
-    · the statement lock `k3_astro/STATEMENTS_LOCK_PROPOSED.json` (LeanMaster
-      `tools/statement_lock.py`, which hashes every `def` here, body included, comments stripped);
-    · an annotated git tag on the commit that adds this file, name proposed in
-      `docs/PIVOT_K3_ASTRO_2026-12.md` §8.
+  FREEZE STATUS (2026-12-09, owner's choice "Sur main après fusion + verrou du dépôt"): every declaration
+  here is locked in the repository's `docs/statement_lock.json` (LeanMaster `tools/statement_lock.py`,
+  `def` bodies included, comments stripped). The freeze is completed by the annotated tag
+  `k3-astro-statements-freeze-2026-12-09` on the merge commit of PR #15 in `main` — the owner's act.
   After the freeze, an agent may change proofs and docstrings, never a declaration here.
 
   Statements are `def … : Prop`; proofs live in `k3_astro/K3AstroProofs.lean`. This file contains no
@@ -139,5 +139,30 @@ def Statement_negative_control_perturbed_Apery : Prop :=
   ¬ ∃ P2 P1 P0 : Polynomial ℚ,
     ThetaResiduals (cooperC3 k3n2_params) (cooperC2 k3n2_params)
       (cooperC1 k3n2_params + X) (cooperC0 k3n2_params) P2 P1 P0
+
+/-! ## The banana K3 (T = U ⊕ ⟨12⟩ per Duhr eq. (5.7), Tier L) — statements 3′ and 3″, validated by the owner 2026-12-09 (second round). -/
+
+/-- Template parameters of the banana operator: `(a, b, c, d) = (10, 4, 64, 0)`.
+    -- Source: computed by `k3_astro/check_k3_astro_symsquare.py` from Bloch–Kerr–Vanhove
+    arXiv:1406.2664 eq. (2.2.2), p. 9, after t = 1/z and the gauge y = z·F (SymPy only);
+    Gorodetsky arXiv:2102.11839 v2 p. 2, entry "(α) Domb numbers" (10, 4, 64). -/
+def banana_params : CooperRecurrenceParams := ⟨10, 4, 64, 0⟩
+
+/-- STATEMENT 3′ (banana, the template instance θ by θ):
+    θ³: `1 − 20z + 64z²`; θ²: `−30z + 192z²`; θ¹: `−18z + 192z²`; θ⁰: `−4z + 64z²`. -/
+def Statement_banana_operator : Prop :=
+  cooperC3 banana_params = 1 - 20 * X + 64 * X ^ 2 ∧
+  cooperC2 banana_params = -30 * X + 192 * X ^ 2 ∧
+  cooperC1 banana_params = -18 * X + 192 * X ^ 2 ∧
+  cooperC0 banana_params = -4 * X + 64 * X ^ 2
+
+/-- STATEMENT 3″ (banana, symmetric square in θ-form, with its partner explicitly):
+    `P2 = 1 − 20z + 64z²`, `P1 = −10z + 64z²`, `P0 = −2z + 16z²` — the partner has INTEGER coefficients
+    (unlike Apéry's), matching the integral partner series of `check_k3_astro_integrality.py` (PASS(60)). -/
+def Statement_banana_symSquare : Prop :=
+  ThetaSymSquareInstance banana_params ∧
+  partnerP2 banana_params = 1 - 20 * X + 64 * X ^ 2 ∧
+  partnerP1 banana_params = -10 * X + 64 * X ^ 2 ∧
+  partnerP0 banana_params = -2 * X + 16 * X ^ 2
 
 end K3Astro.Statements

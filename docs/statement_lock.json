@@ -779,6 +779,23 @@
     "open_goal_partner_integral_s7": "4d25a70896b021d7",
     "open_goal_partner_integral_s7_axiom_free": "0b7775f07fd8a6a6"
   },
+  "Statements.lean": {
+    "Statement_K3n1_operator": "0994dcfd132736bf",
+    "Statement_K3n1_partner": "174dd07acd95beba",
+    "Statement_K3n1_symSquare": "e2c13c590346ba73",
+    "Statement_K3n2_operator": "32a2854782c54042",
+    "Statement_K3n2_partner": "63fc43b65c17c7fa",
+    "Statement_K3n2_symSquare": "16a041fe9fd3b988",
+    "Statement_banana_operator": "aed49a6d7cba1365",
+    "Statement_banana_symSquare": "f6eb478e288b986b",
+    "Statement_negative_control_D3_plus_1": "4683e2cd80cdc90d",
+    "Statement_negative_control_perturbed_Apery": "2a4b4340bf6e6983",
+    "ThetaResiduals": "35471ad375b9950e",
+    "ThetaSymSquareInstance": "b1e45cd842815c9a",
+    "banana_params": "5d07dc219b86eabe",
+    "k3n1_params": "39e559de1d8a77ba",
+    "k3n2_params": "c6736ce05f5a370c"
+  },
   "Tests/CooperSequences.lean": {
     "cooperRecOK": "e58a684aa262d30d",
     "s10_closed_form_satisfies_recurrence_upto": "4f9367addf3b0d66",

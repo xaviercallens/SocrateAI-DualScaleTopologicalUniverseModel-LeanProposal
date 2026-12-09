@@ -1,0 +1,214 @@
+{
+ "C0_transcription_54_vs_8": {
+  "claim": "Vanhove (54) is the pull-back of KNSP (8) under z=x^2 with y_KNSP = x*y54",
+  "method": "theta-form substitution theta_z=theta_x/2, z^j->x^{2j}, gauge by x; compare monic d/dx forms",
+  "verdict": "CONFIRMED"
+ },
+ "C1_sym_squares": {
+  "claim": "KNSP (8), Vanhove (54), Apery KNSP (14), BKV (2.2.2) are each Sym^2 of a 2nd-order operator (monic, i.e. up to left factor)",
+  "details": {
+   "Apery14": {
+    "a1_linear_coeff_in_b0": "4",
+    "is_sym2": true,
+    "partner_monic_coeffs_[b0,b1,1]": [
+     "(1/4*z - 5/2)/(z^3 - 34*z^2 + z)",
+     "(2*z^2 - 51*z + 1)/(z^3 - 34*z^2 + z)",
+     "1"
+    ]
+   },
+   "BKV222": {
+    "a1_linear_coeff_in_b0": "4",
+    "is_sym2": true,
+    "partner_monic_coeffs_[b0,b1,1]": [
+     "(1/4*z - 2)/(z^3 - 20*z^2 + 64*z)",
+     "(2*z^2 - 30*z + 64)/(z^3 - 20*z^2 + 64*z)",
+     "1"
+    ]
+   },
+   "KNSP8": {
+    "a1_linear_coeff_in_b0": "4",
+    "is_sym2": true,
+    "partner_monic_coeffs_[b0,b1,1]": [
+     "1/16/z^2",
+     "(3/2*z - 1/2)/(z^2 - z)",
+     "1"
+    ]
+   },
+   "Vanhove54": {
+    "a1_linear_coeff_in_b0": "4",
+    "is_sym2": true,
+    "partner_monic_coeffs_[b0,b1,1]": [
+     "1/(z^2 - 1)",
+     "(3*z^2 - 1)/(z^3 - z)",
+     "1"
+    ]
+   }
+  },
+  "method": "monic L3; forced partner b1=a2/3, b0 from a1 (Sym^2 built from scratch by reducing D^k(y^2) mod y''=-b1y'-b0y); test Sym^2(partner)==L3 exactly",
+  "verdict": "CONFIRMED"
+ },
+ "C2_forced_partners": {
+  "claim": "partner(54)=(55) exactly; partner(Apery)=Vanhove (69) exactly; partner(KNSP 8)=Legendre only after y -> z^{1/4} y",
+  "method": "compare monic d/dz forms exactly",
+  "partner54_eq_55": true,
+  "partnerApery_eq_69": true,
+  "partnerKNSP8_eq_Legendre_ungauged": false,
+  "partnerKNSP8_eq_z14_gauged_Legendre": true,
+  "partnerKNSP8_theta_form": {
+   "0": "-T^2 + 1/2*T - 1/16",
+   "1": "T^2 + 1/2*T + 1/16"
+  },
+  "verdict": "CONFIRMED"
+ },
+ "C3_gorodetsky_family": {
+  "claim": "Apery=(17,5,1,0) untransformed; BKV=(10,4,64,0) after t=1/z, y=z F; KNSP8=(2,1,4,0) after y=z^{1/2}F, z=2w",
+  "details": {
+   "Apery": {
+    "gauge_alpha": "0",
+    "params": "(17, 5, 1, 0)",
+    "scale": "1"
+   },
+   "BKV": {
+    "gauge_alpha(y=z^alpha F)": "1",
+    "params": "(10, 4, 64, 0)",
+    "scale": "1",
+    "theta_form": {
+     "0": "T^3",
+     "1": "-20*T^3 - 30*T^2 - 18*T - 4",
+     "2": "64*T^3 + 192*T^2 + 192*T + 64"
+    }
+   },
+   "KNSP8": {
+    "gauge_alpha(y=z^alpha F)": "1/2",
+    "params_z=2w": "(2, 1, 4, 0)",
+    "params_z=w": "(1, 1/2, 1, 0)",
+    "theta_form_z=2w": {
+     "0": "T^3",
+     "1": "-4*T^3 - 6*T^2 - 4*T - 1",
+     "2": "4*T^3 + 12*T^2 + 12*T + 4"
+    }
+   }
+  },
+  "method": "theta-form transforms; gauge exponent derived as the triple root of the theta^0 coefficient (forces P0 = theta^3); (a,b,c,d) solved from linear equations, residual terms checked absent. Note family is closed under z->lam z: (a,b,c,d)->(lam a,lam b,lam^2 c,lam^2 d), so the scale 2 is a choice, not forced",
+  "verdict": "CONFIRMED"
+ },
+ "C4_series": {
+  "N": 60,
+  "apery_match": true,
+  "claim": "holomorphic series of (17,5,1,0) = Apery numbers; of (10,4,64,0) = Domb numbers",
+  "domb_match": true,
+  "first_terms_apery": [
+   "1",
+   "5",
+   "73",
+   "1445",
+   "33001"
+  ],
+  "first_terms_domb": [
+   "1",
+   "4",
+   "28",
+   "256",
+   "2716"
+  ],
+  "method": "recurrence from theta-form, u0=1, exact rationals, compared term by term",
+  "verdict": "CONFIRMED"
+ },
+ "C5_L1_4_period": {
+  "N": 50,
+  "claim": "holomorphic period of L1^(4) = sum C(2n,n)^4 z^n",
+  "first_terms": [
+   "1",
+   "16",
+   "1296",
+   "160000"
+  ],
+  "method": "recurrence, exact",
+  "verdict": "CONFIRMED"
+ },
+ "C6_self_adjointness": {
+  "claim": "printed c for L1^(4) (and for KNSP 8) fails L*oc=(-1)^{n+1} coL but satisfies the reversed coL* = (-1)^{n+1} Loc; reciprocal c satisfies eq.(6); L2^(4) works with c=z^3(1-2^10 z)",
+  "details": {
+   "KNSP8_printed(sign -1)": {
+    "Lstar_o_c_eq_sign_c_o_L": false,
+    "c_o_Lstar_eq_sign_L_o_c": true,
+    "dlog_rule": false
+   },
+   "KNSP8_reciprocal(sign -1)": {
+    "Lstar_o_c_eq_sign_c_o_L": true,
+    "c_o_Lstar_eq_sign_L_o_c": false,
+    "dlog_rule": true
+   },
+   "L1_4_printed": {
+    "Lstar_o_c_eq_sign_c_o_L": false,
+    "c_o_Lstar_eq_sign_L_o_c": true,
+    "dlog_rule": false
+   },
+   "L1_4_reciprocal": {
+    "Lstar_o_c_eq_sign_c_o_L": true,
+    "c_o_Lstar_eq_sign_L_o_c": false,
+    "dlog_rule": true
+   },
+   "L2_4_z3(1-2^10z)": {
+    "Lstar_o_c_eq_sign_c_o_L": true,
+    "c_o_Lstar_eq_sign_L_o_c": false,
+    "dlog_rule": true
+   }
+  },
+  "method": "L monic in d/dz, L* = sum (-D)^i a_i, exact operator identities; sign (-1)^{n+1} read from eq.(6) image (+1 for order 4, -1 for order 3)",
+  "verdict": "CONFIRMED"
+ },
+ "C7_instantons": {
+  "L1_4": {
+   "all_integral": true,
+   "mirror_map_integral": true,
+   "n_1..5": [
+    "512",
+    "9728",
+    "416256",
+    "25703936",
+    "1957983744"
+   ],
+   "period_first": [
+    "1",
+    "16",
+    "1296",
+    "160000"
+   ]
+  },
+  "L2_4": {
+   "all_integral": true,
+   "mirror_map_integral": true,
+   "n_1..5": [
+    "-640",
+    "-27680",
+    "-2158720",
+    "-218274240",
+    "-25611834240"
+   ],
+   "period_first": [
+    "1",
+    "112",
+    "47376",
+    "27846400"
+   ]
+  },
+  "N": 30,
+  "claim": "genus-0 instanton numbers integral to order >=20; L2^(4) kappa=4: -640,-27680,-2158720; L1^(4) kappa=16: 512,9728,416256",
+  "method": "Frobenius basis varpi_k = sum_j log^j/j! f_{k-j} (f_0(0)=1,f_{k>0}(0)=0); q = exp(varpi1/varpi0) (no sign twist); Y = kappa*theta_q^2(varpi2/varpi0) = kappa + sum_d n_d d^3 q^d/(1-q^d); Moebius-type inversion",
+  "verdict": "CONFIRMED"
+ },
+ "NEG_controls": {
+  "claim": "perturbed inputs must fail",
+  "details": {
+   "NC1_Apery_17theta2->18theta2_is_sym2": false,
+   "NC2_Apery_plus_z*theta_is_sym2": false,
+   "NC3_(10,4,63,0)_series_eq_Domb": false,
+   "NC4_L1_4_plus_z*theta_instantons_integral_to_8": false,
+   "NC5_L1_4_with_c=z^3(1-2^9z)_selfadjoint": false
+  },
+  "method": "same code paths with perturbed data",
+  "note": "CONFIRMED here means every control failed as it should",
+  "verdict": "CONFIRMED"
+ }
+}

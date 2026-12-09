@@ -1,5 +1,5 @@
 /-
-  k3_astro/K3AstroProofs.lean — proofs of the eight K3-Astro statements of `Statements.lean`.
+  k3_astro/K3AstroProofs.lean — proofs of the ten K3-Astro statements of `Statements.lean`.
 
   Each theorem's type is exactly a `Statement_*` of `K3Astro.Statements`, so a statement cannot be
   weakened here: changing one means changing `Statements.lean`, which the statement lock detects.
@@ -74,6 +74,18 @@ theorem negative_control_perturbed_Apery : Statement_negative_control_perturbed_
   have hX : (X : Polynomial ℚ) = 0 := by linear_combination (-2) * h0 - X * hd
   exact X_ne_zero hX
 
+theorem banana_operator : Statement_banana_operator := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;>
+  simp [cooperC3, cooperC2, cooperC1, cooperC0, banana_params, map_ofNat] <;> ring
+
+theorem banana_symSquare : Statement_banana_symSquare := by
+  refine ⟨⟨partner_res3 _, partner_res2 _, partner_res1 _, partner_res0 _⟩, ?_, ?_, ?_⟩
+  · simp [partnerP2, banana_params, map_ofNat]; norm_num
+  · simp [partnerP1, banana_params, map_ofNat]
+  · unfold partnerP0 banana_params
+    simp only [Int.cast_ofNat, Int.cast_zero, add_zero]
+    rw [show ((4 : ℚ) / 2) = 2 by norm_num, show ((64 : ℚ) / 4) = 16 by norm_num, map_ofNat C 2, map_ofNat C 16]
+
 end K3Astro.Proofs
 
 #print axioms K3Astro.Proofs.K3n1_symSquare
@@ -84,3 +96,5 @@ end K3Astro.Proofs
 #print axioms K3Astro.Proofs.K3n2_partner
 #print axioms K3Astro.Proofs.negative_control_D3_plus_1
 #print axioms K3Astro.Proofs.negative_control_perturbed_Apery
+#print axioms K3Astro.Proofs.banana_operator
+#print axioms K3Astro.Proofs.banana_symSquare
