@@ -193,22 +193,44 @@
     "27846400"
    ]
   },
-  "N": 30,
+  "N": 50,
   "claim": "genus-0 instanton numbers integral to order >=20; L2^(4) kappa=4: -640,-27680,-2158720; L1^(4) kappa=16: 512,9728,416256",
   "method": "Frobenius basis varpi_k = sum_j log^j/j! f_{k-j} (f_0(0)=1,f_{k>0}(0)=0); q = exp(varpi1/varpi0) (no sign twist); Y = kappa*theta_q^2(varpi2/varpi0) = kappa + sum_d n_d d^3 q^d/(1-q^d); Moebius-type inversion",
   "verdict": "CONFIRMED"
  },
- "NEG_controls": {
-  "claim": "perturbed inputs must fail",
-  "details": {
-   "NC1_Apery_17theta2->18theta2_is_sym2": false,
-   "NC2_Apery_plus_z*theta_is_sym2": false,
-   "NC3_(10,4,63,0)_series_eq_Domb": false,
-   "NC4_L1_4_plus_z*theta_instantons_integral_to_8": false,
-   "NC5_L1_4_with_c=z^3(1-2^9z)_selfadjoint": false
-  },
-  "method": "same code paths with perturbed data",
-  "note": "CONFIRMED here means every control failed as it should",
-  "verdict": "CONFIRMED"
+ "NC1_Apery_17theta2->18theta2_is_sym2": {
+  "claim": "negative control (perturbed input): NC1_Apery_17theta2->18theta2_is_sym2",
+  "control_passed": true,
+  "expected_verdict": "REFUTED",
+  "method": "same code path as the corresponding claim, perturbed data",
+  "verdict": "REFUTED"
+ },
+ "NC2_Apery_plus_z*theta_is_sym2": {
+  "claim": "negative control (perturbed input): NC2_Apery_plus_z*theta_is_sym2",
+  "control_passed": true,
+  "expected_verdict": "REFUTED",
+  "method": "same code path as the corresponding claim, perturbed data",
+  "verdict": "REFUTED"
+ },
+ "NC3_(10,4,63,0)_series_eq_Domb": {
+  "claim": "negative control (perturbed input): NC3_(10,4,63,0)_series_eq_Domb",
+  "control_passed": true,
+  "expected_verdict": "REFUTED",
+  "method": "same code path as the corresponding claim, perturbed data",
+  "verdict": "REFUTED"
+ },
+ "NC4_L1_4_plus_z*theta_instantons_integral_to_8": {
+  "claim": "negative control (perturbed input): NC4_L1_4_plus_z*theta_instantons_integral_to_8",
+  "control_passed": true,
+  "expected_verdict": "REFUTED",
+  "method": "same code path as the corresponding claim, perturbed data",
+  "verdict": "REFUTED"
+ },
+ "NC5_L1_4_with_c=z^3(1-2^9z)_selfadjoint": {
+  "claim": "negative control (perturbed input): NC5_L1_4_with_c=z^3(1-2^9z)_selfadjoint",
+  "control_passed": true,
+  "expected_verdict": "REFUTED",
+  "method": "same code path as the corresponding claim, perturbed data",
+  "verdict": "REFUTED"
  }
 }

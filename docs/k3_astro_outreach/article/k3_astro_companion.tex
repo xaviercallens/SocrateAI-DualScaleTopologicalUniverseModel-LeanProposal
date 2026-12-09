@@ -42,7 +42,7 @@ self-adjointness factor. Nothing in this note concerns the physics of the scatte
   is listed with its script in \S\ref{sec:repro}.
 \item \emph{Kernel-checked} means a Lean~4 theorem whose name is given in the text.
 \item The producer of the computations is also their verifier. An independent re-derivation in a second system is reported in
-  \S\ref{sec:indep}, once it is complete.
+  \S\ref{sec:indep}.
 \end{itemize}
 
 \section{Where the operators are printed}
@@ -176,8 +176,22 @@ We checked $L_1^{(4)}=\theta^4-2^8z(\theta+\tfrac12)^4$ (\cite{KNSP} (10) $=$ \c
 \end{itemize}
 
 \section{Independent re-derivation}\label{sec:indep}
-[To be completed with the result of the second-system (SageMath) re-derivation of the claims of \S\S1--4, written without access
-to the first checker.]
+A second agent, given only this note and the source PDFs, re-derived the claims in SageMath without access to the first
+checkers or their certificates (\texttt{k3\_astro/independent/verify\_k3\_astro.sage}). It transcribed every operator itself from
+page images, and found no disagreement with the transcriptions used here.
+\begin{itemize}
+\item \textbf{Confirmed:} the pull-back relation between (54) and (8); the symmetric-square property of all four K3 operators,
+  with $\Sym$ built from scratch; the forced partners; the three family memberships, with the parameters derived; the Ap\'ery and
+  Domb series to order 60; the Hadamard period to order 50; the self-adjointness reading, including the reciprocal-$c$
+  observation for both printed factors; and the first instanton numbers, integral to order 50.
+\item \textbf{Negative controls.} Five perturbed inputs were refuted as designed.
+\item \textbf{Not re-checked:} the Riemann schemes, $\chi$ and $\gamma$, and the Lean layer.
+\end{itemize}
+This is a second system and a second agent. It is not an external human review.
+
+\textbf{Normalisation remark (from the independent run).} The family is closed under $z\mapsto\lambda z$, which sends
+$(a,b,c,d)$ to $(\lambda a,\lambda b,\lambda^2c,\lambda^2d)$. The parameters $(2,1,4,0)$ of the 4PM K3 therefore reflect a choice
+of scale ($z=2w$); at $z=w$ they are $(1,\tfrac12,1,0)$.
 
 \section{Reproducing}\label{sec:repro}
 Repository \texttt{SocrateAI-DualScaleTopologicalUniverseModel-LeanProposal}, branch \texttt{k3-astro/pivot-2026-12}:
