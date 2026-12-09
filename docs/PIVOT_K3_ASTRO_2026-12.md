@@ -58,8 +58,8 @@ Les opérateurs sont donc pris dans deux sources supplémentaires, épinglées �
   « JHEP 2025 ».
 - **PDF dans le dépôt public.** Seuls les deux PDF sous licence CC BY y sont : Vanhove et KNSP.
 - **Les trois autres PDF.** Brammer, Duhr et BKV sont diffusés par arXiv sous licence non exclusive. Ils sont gardés sur le
-  disque de données (`/mnt/disks/disk-socrateai-local-1/k3_astro_sources_2026-12/`), avec leur empreinte. Les verser au dépôt
-  est votre décision.
+  disque de données (`/mnt/disks/disk-socrateai-local-1/k3_astro_sources_2026-12/`), avec leur empreinte. Décision du
+  propriétaire, le 9 décembre 2026 : ne pas les verser.
 
 ## 2. Test de factorisation (tier X, exact)
 
@@ -191,7 +191,7 @@ preuve hors dépôt est consigné au §5.
 8. **Transcriptions.** Celles des K3 n°1 et n°2 sont recoupées par deux sources. Celle de la banane n'a qu'une source, et son
    contrôle par faute de frappe montre seulement qu'une erreur de ce type serait détectée.
 9. **Producteur = vérificateur** pour tout le calcul. Un seul système (SymPy) ; aucune relecture tierce.
-10. **Bibliographie.** Les références de revue (JHEP) et les droits de redistribution ne sont pas vérifiés ; voir §1.
+10. **Bibliographie.** Les références de revue (JHEP) ne sont pas vérifiées, et les trois PDF sous licence arXiv non exclusive ne sont pas versés ; voir §1.
 
 ## 5. Compilation du brouillon, et essai de preuve hors dépôt
 

@@ -36,15 +36,15 @@ Version column. The Licence column gives the licence shown on the arXiv abstract
 
 | Key | arXiv | Version | Authors, title | Licence | sha256 | PDF in repo? |
 |---|---|---|---|---|---|---|
-| BFMW | 2505.10274 | v2 ("matches journal version") | Brammer, Frellesvig, Morales, Wilhelm — *Classification of Feynman integral geometries for black-hole scattering at 5PM order* | arXiv non-exclusive | `1db1ed23c0fc792de1700e5fcd43aab6f5f852e76c897dcb20f401bc89ffaf2b` | no — owner's decision pending |
+| BFMW | 2505.10274 | v2 ("matches journal version") | Brammer, Frellesvig, Morales, Wilhelm — *Classification of Feynman integral geometries for black-hole scattering at 5PM order* | arXiv non-exclusive | `1db1ed23c0fc792de1700e5fcd43aab6f5f852e76c897dcb20f401bc89ffaf2b` | no — owner's decision 2026-12-09: not committed |
 | V | 2612.06116 | v1 (2026-12-03) | Vanhove — *From Scattering Amplitudes to Geometry: Periods and Feynman Integrals in Classical Gravity* (review, lectures) | CC BY 4.0 | `72ab06aae74657a12a2556b141462bc1e452214c62fdce8644421e49b2400b44` | yes, `2612_06116.pdf` |
-| D | 2502.15325 | v1 | Duhr — *Modular forms for three-loop banana integrals* | arXiv non-exclusive | `2bbb357dc00a3d7021db772171acf709a9cb89e44e42b6a6bcf5df016b44f9d5` | no — owner's decision pending |
+| D | 2502.15325 | v1 | Duhr — *Modular forms for three-loop banana integrals* | arXiv non-exclusive | `2bbb357dc00a3d7021db772171acf709a9cb89e44e42b6a6bcf5df016b44f9d5` | no — owner's decision 2026-12-09: not committed |
 | KNSP | 2401.07899 | v3 | Klemm, Nega, Sauer, Plefka — *Calabi-Yau periods for black hole scattering in classical general relativity* | CC BY 4.0 | `5d955c0b154529a4fa81ba13b4c98b4ae5c089687c7addb253ab9bd3038382a4` | yes, `2401_07899.pdf` |
-| BKV | 1406.2664 | v3 | Bloch, Kerr, Vanhove — *A Feynman integral via higher normal functions* | arXiv non-exclusive | `f731f239365f71e7d1c9fddfac9438f4ace3731d6d54959ff358c565c417246f` | no — owner's decision pending |
+| BKV | 1406.2664 | v3 | Bloch, Kerr, Vanhove — *A Feynman integral via higher normal functions* | arXiv non-exclusive | `f731f239365f71e7d1c9fddfac9438f4ace3731d6d54959ff358c565c417246f` | no — owner's decision 2026-12-09: not committed |
 
 - **Where the PDFs are.** All five are on the VM at `/mnt/disks/disk-socrateai-local-1/k3_astro_sources_2026-12/`.
 - **Which are committed.** Only the two CC BY PDFs are in this public repository. The other three are distributed by arXiv under
-  its non-exclusive licence, which grants no redistribution right; committing them is the owner's decision.
+  its non-exclusive licence, which grants no redistribution right; the owner decided on 2026-12-09 not to commit them (AskUserQuestion, recommended option).
 - **Journal references.** The directive says "JHEP 2025" for BFMW and D. Neither arXiv page shows a journal reference; BFMW's
   comment field says only "matches journal version". The journal references are therefore **not verified** here.
 - **Page numbers.** "PDF p." counts PDF pages from 1. "printed p." is the number printed on the page.
