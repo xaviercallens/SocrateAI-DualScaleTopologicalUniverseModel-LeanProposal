@@ -81,9 +81,34 @@ Il coïncide avec T seulement lorsque le groupe est Γ₀(n)⁺ ou son sous-grou
 ce sont les groupes de Fricke Γ₀(7)⁺ et Γ₀(10)⁺ : rien n'est à retirer. Mais le pipeline U1 ne vérifie pas lui-même cette
 hypothèse.
 
+## 4 bis. Note datée, 9 décembre 2026 (après la revue de littérature) : quel T ?
+
+La revue de littérature (`research_notes/Surfaces K3 en physique revue/`) a trouvé une **seconde valeur imprimée** pour le
+réseau de cette famille.
+- **BKV eux-mêmes** (arXiv:1406.2664 v3) écrivent H²_var ≅ H ⊕ ⟨6⟩, avec une polarisation E₈(−1)² ⊕ H ⊕ ⟨−6⟩ et une monodromie
+  Γ₁(6)⁺³.
+- **Verrill (1996, Prop. 3, p. 431)**, d'après les notes de revue, donne aussi U ⊕ ⟨6⟩ pour la famille A₃ / Domb. Je ne l'ai pas
+  relu moi-même.
+- **Duhr** imprime H ⊕ ⟨12⟩ pour le cas banane à masses égales.
+
+Ces deux valeurs ne concordent pas. Soit les familles diffèrent, soit l'une des deux est erronée ; cet audit ne le tranche pas.
+
+**Calcul (même modèle, exact).** Dans l'espace des formes binaires :
+- T₆ = U ⊕ ⟨12⟩ est contenu dans T₃ = U ⊕ ⟨6⟩ avec indice 4 ;
+- les deux réseaux sont invariants par Γ₀(6)+3 ;
+- le réseau d'orbite du vecteur du cusp est le même ensemble dans les deux. Il est d'indice **4** dans U ⊕ ⟨12⟩ (contenu 2), et
+  d'indice **16** dans U ⊕ ⟨6⟩ (contenu 4). Sa forme primitive est U ⊕ ⟨24⟩ dans les deux cas.
+
+**Conséquence.** Le verdict « indice 4, forme divisible par 2 » est exact **relativement au T de Duhr**. Relativement au T de BKV
+et Verrill, le même sous-réseau est d'indice 16 et de forme divisible par 4. La monodromie ne choisit pas entre ces deux réseaux
+invariants. Ce qui est établi sans ambiguïté :
+- le groupe, Γ₀(6)+3 ;
+- le sous-réseau d'orbite et sa forme primitive, U ⊕ ⟨24⟩.
+
 ## 5. Ce que ce module ne prouve pas
 
-- **Que T = U ⊕ ⟨12⟩ soit le réseau transcendant de la famille banane.** C'est l'énoncé de Duhr (tier L), et le lien entre la
+- **Quel est le réseau transcendant de la famille banane.** Duhr imprime U ⊕ ⟨12⟩, BKV et Verrill U ⊕ ⟨6⟩ (§4 bis). L'indice du
+  réseau d'orbite vaut 4 dans le premier et 16 dans le second. C'est l'énoncé de Duhr qui sert de référence ici (tier L), et le lien entre la
   famille de BKV et le cas à masses égales de Duhr reste de tier C. Nous montrons la compatibilité, l'indice 4 et le groupe ; pas T
   lui-même.
 - **Que l'action de la monodromie sur T soit celle du modèle.** L'indice 4 est calculé dans le modèle où Γ₀(6)⁺ agit sur
