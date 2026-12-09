@@ -575,6 +575,28 @@ et Γ₀(n)⁺ :
   monodromie certifiée par arithmétique de boules.
 - **Producteur = vérificateur.** Une vérification indépendante, sans accès à nos scripts, est en cours.
 
+### 12 bis. Énoncés Lean proposés pour la partie entière (tour 3, non validés)
+
+`k3_astro/PROPOSED_STATEMENTS_ROUND3.lean` est **généré** par `k3_astro/gen_banana_lattice_lean.py` à partir des certificats :
+aucune matrice n'y est saisie à la main, et chaque identité est vérifiée en arithmétique exacte avant l'écriture. Le fichier
+contient sept propositions `def … : Prop`, sur des matrices entières 3×3 :
+
+| Énoncé | Contenu |
+|---|---|
+| R3-1 | T, e₁ et e₂ sont des isométries de U ⊕ ⟨12⟩ |
+| R3-2 | e₁ et e₂ agissent comme des involutions |
+| R3-3 | le sous-réseau Λ, de base (2,0,1), (0,1,0), (0,0,2), est stable par les trois générateurs |
+| R3-4 | Λ est d'indice 4 |
+| R3-5 | la forme restreinte à Λ est le double d'une forme `gramL` |
+| R3-6 | `gramL` est U ⊕ ⟨24⟩, par un changement de base unimodulaire explicite |
+| R3-N | contrôle négatif : Λ n'est **pas** stable par W₂ |
+
+- **Compilation.** `lake env lean` sort en 0, sans message ; G2 sort en 0.
+- **Essai de preuve hors dépôt.** Les sept énoncés se ferment : `decide` pour les identités matricielles, `simp` pour les
+  déterminants, `omega` pour le contrôle négatif. Rien n'est versé comme preuve avant votre validation.
+- **Ce que ces énoncés ne contiennent pas**, et qui reste en Python : que ces matrices sont la monodromie de l'opérateur, qu'elles
+  engendrent Γ₀(6)+3, et que l'orbite engendre exactement Λ. Lean n'énonce ici que la stabilité, l'indice et la forme.
+
 ---
 Generated-by: Claude Opus 5.5 | Verified-by: `k3_astro/check_k3_astro_symsquare.py` (exact, controls) ; `lake env lean` (typage
 du brouillon) | Reviewed-by: T0 N

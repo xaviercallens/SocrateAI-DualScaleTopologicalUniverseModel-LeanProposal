@@ -1,6 +1,6 @@
 ---
 title: "Mémo — Pivot K3-Astro : où en est-on, que vaut-il, jusqu'où aller ?"
-date: "9 décembre 2026"
+date: "9 décembre 2026 — version 2"
 ---
 
 **Pour :** Xavier Callens (T0). **De :** l'agent coordinateur (Claude). **Statut :** document de travail, tier C pour les avis.
@@ -14,8 +14,9 @@ Le pivot a produit une **base propre et vérifiée** :
 - les affirmations publiées sur les opérateurs, confirmées par deux systèmes indépendants ;
 - un brouillon d'article et des notes aux auteurs.
 
-Il a aussi produit **une vraie question ouverte** : le réseau calculé pour la banane, U ⊕ ⟨24⟩, n'est pas celui imprimé par Duhr,
-H ⊕ ⟨12⟩.
+Il a aussi produit **un résultat net** (version 2 de ce mémo, soir du 9 décembre). Le réseau calculé pour la banane,
+U ⊕ ⟨24⟩, et celui qu'imprime Duhr, H ⊕ ⟨12⟩, sont d'accord : 24 est le sous-réseau d'indice 4 engendré par la monodromie, qui
+est Γ₀(6)+3 et non le groupe complet.
 
 Il n'a rien établi sur la physique, et il ne sélectionne rien pour le programme K3-DarkMatter.
 
@@ -33,9 +34,10 @@ Il n'a rien établi sur la physique, et il ne sélectionne rien pour le programm
 # 3. Ce qui n'est pas acquis
 
 - **Le réseau transcendant.**
-  - **Banane.** Le calcul donne U ⊕ ⟨24⟩, ce qui n'est **pas** H ⊕ ⟨12⟩. Les deux sont compatibles seulement si le réseau
-    engendré par la monodromie est un sous-réseau d'indice 4 de T, à forme divisible par 2. Notre identification du réseau avec T
-    s'appuie sur un cadre (Γ₀(n)⁺) qui ne s'applique pas tel quel au groupe cité par BKV, Γ₁(6)⁺³. **Question ouverte.**
+  - **Banane : question résolue.** Le calcul donne U ⊕ ⟨24⟩. C'est le sous-réseau d'indice 4, de forme 2·(U ⊕ ⟨24⟩), que
+    l'orbite du vecteur du cusp engendre dans le U ⊕ ⟨12⟩ de Duhr quand le groupe est Γ₀(6)+3. Trois maillons calculés
+    l'établissent : les générateurs exacts de la monodromie, une conjugaison explicite vers Γ₀(6)+3, et le calcul dans le
+    modèle. Au passage, le groupe de monodromie cité par BKV est recalculé. Reste de tier L : que T soit bien U ⊕ ⟨12⟩ (Duhr).
   - **Apéry.** La monodromie est calculée, mais pas dans une base rationnelle : le réseau ne peut pas être lu.
   - **K3 n°1 (4PM).** Non traitée.
 - **χ = 80 et γ** pour le Calabi–Yau : non vérifiés, car il faudrait une continuation analytique.
@@ -64,16 +66,21 @@ Il n'a rien établi sur la physique, et il ne sélectionne rien pour le programm
 
 | Piste | Ce que ça apporterait | Coût | Avis |
 |---|---|---|---|
-| **A. Trancher l'écart de la banane** : revérifier U ⊕ ⟨24⟩ indépendamment, comparer le groupe de monodromie calculé à Γ₁(6)⁺³ et à Γ₀(6)⁺, calculer l'indice du réseau d'orbite dans T | un résultat net, nouveau à notre connaissance, qui donne du fond à la note à Duhr et BKV | moyen | **Recommandé, en premier** |
-| **B. Certifier en Lean la partie entière du calcul de réseau** : les matrices de monodromie reconnues, la forme invariante, le changement de base vers U ⊕ ⟨24⟩ | du tier A sur des identités entières ; peu coûteux | faible | Recommandé avec A |
+| **A. Trancher l'écart de la banane** | **Fait le 9 décembre** : 24 = sous-réseau d'indice 4 de 12 ; groupe Γ₀(6)+3 recalculé ; vérification indépendante lancée | — | Fait |
+| **B. Certifier en Lean la partie entière du calcul de réseau** | 7 énoncés proposés (tour 3), générés depuis les certificats ; à valider par vous | faible | En cours |
 | **C. Réseau d'Apéry** : trouver la base rationnelle, via la paramétrisation modulaire connue | complète le tableau | élevé, de niveau recherche | Après A |
 | **D. Vérifier χ et γ des Calabi–Yau** par continuation numérique certifiée (boules Arb, comme les certificats de monodromie de K3-DarkMatter) | ferme le dernier point des lignes CY3 | moyen | Optionnel |
 | **E. Contact** : relecture, puis Vanhove, puis les autres | premier lien humain | faible pour moi, du temps pour vous | Dès votre relecture |
 | **F. S'arrêter là** | protège votre temps pour le sélecteur | nul | Raisonnable si A n'intéresse pas |
 
-**Ma recommandation :** A, puis B, en deux à trois tours de travail, et contact avec Vanhove en parallèle dès votre relecture.
-Pas de C ni de D avant que A soit tranché. Garder le sélecteur K3-DarkMatter (tag de `SELECTOR.md`) devant le pivot dans
+**Ma recommandation (mise à jour) :** A est fait. Valider les énoncés du tour 3 (B), puis choisir la prochaine cible dans la
+revue de littérature sur les autres K3 en physique (en cours). Contact avec Vanhove, Duhr et BKV dès votre relecture : la note
+sur la banane a maintenant un vrai contenu. Garder le sélecteur K3-DarkMatter (tag de `SELECTOR.md`) devant le pivot dans
 l'ordre de vos décisions.
+
+**Une conséquence pour K3-DarkMatter (à consigner par vous).** Le « 2n dérivé » du pipeline U1 dépend du groupe de monodromie ;
+la règle « réseau d'orbite = T » ne vaut que pour le groupe complet Γ₀(n)⁺ ou son sous-groupe de Fricke. C'est le cas de
+cooper_s7 et de cooper_s10 : rien à retirer. Mais le pipeline ne vérifie pas lui-même cette hypothèse.
 
 # 6. Ce qui vous revient
 
