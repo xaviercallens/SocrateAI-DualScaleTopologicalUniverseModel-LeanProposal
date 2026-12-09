@@ -88,7 +88,8 @@ Integrality depends on the normalisation of the variable. It is an attribute of 
 - **The general result.** `Agora/Sequences/PartnerOperators.lean` proves the θ-form identities `partner_res3` …
   `partner_res0`, which give L₃ = P₂·Sym²(L₂) for every member of the family. Each identity is a polynomial identity over
   ℚ[z].
-- **The statements.** They are frozen in `Statements.lean`; owner-validated on 2026-12-09, with the freeze tag pending.
+- **The statements.** Ten statements, frozen in `Statements.lean` by the annotated tag `k3-astro-statements-freeze-2026-12-09`
+  (owner-validated on 2026-12-09).
 - **The proofs.** They are in `k3_astro/K3AstroProofs.lean`:
 
 | Lean statement | Content |
@@ -132,17 +133,20 @@ Picard–Fuchs operators of the scattering integrals; that is the cited works' r
 - **Transcendental lattices.** Our monodromy-lattice pipeline was written for families with two rational finite singular
   points and a non-MUM point at infinity. After disclosed generalisations (loop routes, a MUM point at infinity, algebraic
   loci), with the original families still giving 2n = 14 and 20:
-  - **banana.** The orbit lattice of the cusp vector is computed: primitive even Gram with explicit splitting U ⊕ ⟨24⟩. This
-    **agrees** with Duhr's T = H ⊕ ⟨12⟩, by three computed links:
-    1. the three Sym² monodromy generators are recognised and checked exactly;
-    2. an explicit rational matrix conjugates them to T, e₁, e₂ acting on U ⊕ ⟨12⟩, with e₁ = [[−3,−2],[6,3]] and
-       e₂ = [[−3,−1],[12,3]] of type W₃, and ⟨T, e₁, e₂⟩ = Γ₀(6)+3 (explicit words for a generating set);
-    3. inside U ⊕ ⟨12⟩, the orbit of the cusp vector under Γ₀(6)+3 spans the sublattice with basis (2,0,1), (0,1,0), (0,0,2),
-       of index 4, with form 2·(U ⊕ ⟨24⟩).
+  - **banana: resolved, by two independent paths.**
+    - Path 1: the order-2 partner, symmetric-squared, recognised at 60 digits.
+    - Path 2: the order-3 operator with certified ball arithmetic (ore_algebra), each rational recognised inside its ball.
 
-    So the monodromy-orbit lattice is a proper sublattice of T whenever the group is a proper subgroup of Γ₀(n)⁺ other than the
-    Fricke one. For n = 6: Γ₀(6) gives U ⊕ ⟨8⟩, +2 gives U ⊕ ⟨4⟩, +3 gives U ⊕ ⟨24⟩, +6 and the full group give U ⊕ ⟨12⟩. This
-    also re-derives BKV's monodromy group Γ₁(6)⁺³ from the operator.
+    Both give the same result:
+    - after an explicit rational conjugation, τ ↦ τ+1 and two W₃-type involutions on U ⊕ ⟨12⟩, generating Γ₀(6)+3. This is
+      BKV's Γ₁(6)⁺³, since (ℤ/6)ˣ = {±1};
+    - at both MUM points, the orbit of the cusp vector spans a sublattice of **index 4** in U ⊕ ⟨12⟩, with form
+      **2·(U ⊕ ⟨24⟩)**, and the two paths give the same sublattice;
+    - W₂ does not preserve it, so Γ₀(6)⁺ is not the monodromy group.
+
+    The operator-side U ⊕ ⟨24⟩ and Duhr's H ⊕ ⟨12⟩ therefore agree. In the same model, the full group and its Fricke subgroup
+    give index 1 (n = 6, 7, 10). Lean 4 statements for the integer part are proposed and not yet validated. T = H ⊕ ⟨12⟩ itself
+    stays quoted.
   - **Apéry.** The monodromy is computed, but its entries in the Frobenius basis are not rational, so the lattice is not
     read off.
   - **4PM K3.** Not treated: it has a single MUM-type finite point.

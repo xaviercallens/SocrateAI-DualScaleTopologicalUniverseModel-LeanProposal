@@ -14,6 +14,10 @@ Full account, in French: [`docs/PIVOT_K3_ASTRO_2026-12.md`](../docs/PIVOT_K3_AST
 | `check_k3_astro_orbit_lattice_model.py` | exact model: orbit lattice of the cusp vector in U ⊕ ⟨2n⟩ under every group between Γ₀(n) and Γ₀(n)⁺ (n = 6, 7, 10); Γ₀(6)+3 gives index 4, form 2·(U ⊕ ⟨24⟩); certificate `K3_ASTRO_ORBIT_LATTICE_MODEL.json` |
 | `check_k3_astro_banana_link.py` | exact link: the computed banana monodromy is conjugate (explicit matrix) to Γ₀(6)+3 acting on U ⊕ ⟨12⟩ (words for a generating set); so the operator-side U ⊕ ⟨24⟩ agrees with Duhr's U ⊕ ⟨12⟩; certificate `K3_ASTRO_BANANA_LINK.json` |
 | `K3AstroValidated.lean` | the three statements the owner validated on 2026-12-09 (2′, 2″, N1), with proofs; axioms: propext, Classical.choice, Quot.sound |
+| `BANANA_LATTICE_AUDIT.md` | piste A verdict (exact): orbit lattice of index 4 in T = U ⊕ ⟨12⟩, form 2·(U ⊕ ⟨24⟩), group Γ₀(6)+3 = BKV's Γ₁(6)⁺³, Γ₀(6)⁺ excluded; two independent paths; section "Ce que ce module ne prouve pas" |
+| `independent/banana_second_path.sage` | second path: certified ball transition matrices (ore_algebra) of the ORDER-3 operator; certificate `K3_ASTRO_BANANA_SECOND_PATH.json` |
+| `check_k3_astro_banana_audit.py` | ties both paths to the model: conjugation, group words, index and content at both MUM points; certificate `K3_ASTRO_BANANA_AUDIT.json` |
+| `gen_proposed_banana_lattice.py`, `PROPOSED_BANANA_LATTICE.lean` | piste B: 6 Lean proposals (`def … : Prop`, NOT validated) generated from the certificates — monodromy relations, invariant form, splitting U ⊕ ⟨24⟩, intertwining, index 4, negative control |
 | `gen_banana_lattice_lean.py`, `PROPOSED_STATEMENTS_ROUND3.lean` | generator and its output: 7 integer-matrix proposals (`def … : Prop`, NOT validated) for the banana sublattice of index 4; `--check` verifies the file is up to date |
 | `PROPOSED_STATEMENTS.lean` | DRAFT statements as `def … : Prop` — no theorem, no `sorry`, no `axiom`; for human validation |
 

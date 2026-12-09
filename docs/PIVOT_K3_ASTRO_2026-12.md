@@ -597,6 +597,19 @@ contient sept propositions `def … : Prop`, sur des matrices entières 3×3 :
 - **Ce que ces énoncés ne contiennent pas**, et qui reste en Python : que ces matrices sont la monodromie de l'opérateur, qu'elles
   engendrent Γ₀(6)+3, et que l'orbite engendre exactement Λ. Lean n'énonce ici que la stabilité, l'indice et la forme.
 
+## 13. Pistes A et B du mémo (9 décembre, après la fusion de la PR #17)
+
+- **Piste A.** Le verdict est dans `k3_astro/BANANA_LATTICE_AUDIT.md`.
+  - Un second chemin indépendant (opérateur d'ordre 3, boules certifiées) confirme U ⊕ ⟨24⟩.
+  - Les deux chemins donnent le même sous-réseau d'indice 4 de T, de forme 2·(U ⊕ ⟨24⟩), aux deux points MUM.
+  - Le groupe calculé est Γ₀(6)+3, c'est-à-dire Γ₁(6)⁺³ de BKV ; Γ₀(6)⁺ est exclu.
+- **Piste B.** `k3_astro/PROPOSED_BANANA_LATTICE.lean` contient six propositions, générées à partir des certificats et non
+  validées.
+  - `lake env lean` sort en 0.
+  - Un essai de preuve hors dépôt les ferme toutes, avec les trois axiomes standards seulement.
+  - `Statements.lean` n'est pas touché.
+- **Hors périmètre.** Pistes C (Apéry) et D (Calabi–Yau en boules Arb) : non touchées.
+
 ---
 Generated-by: Claude Opus 5.5 | Verified-by: `k3_astro/check_k3_astro_symsquare.py` (exact, controls) ; `lake env lean` (typage
 du brouillon) | Reviewed-by: T0 N
