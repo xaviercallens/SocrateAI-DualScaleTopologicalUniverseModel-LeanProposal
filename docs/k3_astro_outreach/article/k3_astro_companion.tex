@@ -112,8 +112,8 @@ identities over $\Q[z]$. They give $L_3=P_2\cdot\Sym(L_2)$ in $\theta$-form for 
 
 \textbf{Our files.}
 \begin{itemize}
-\item \texttt{Statements.lean} holds eight statements and two vocabulary definitions, validated on 9 December 2026. It is a
-  freeze candidate: the statement lock is generated, and the tag is pending.
+\item \texttt{Statements.lean} holds ten statements and two vocabulary definitions, validated on 9 December 2026 and frozen
+  by the annotated tag \texttt{k3-astro-statements-freeze-2026-12-09} (statement lock in \texttt{docs/statement\_lock.json}).
 \item \texttt{k3\_astro/K3AstroProofs.lean} holds one theorem per statement, typed by the statement itself.
 \item \texttt{\#print axioms} reports only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 \end{itemize}
@@ -171,19 +171,18 @@ We checked $L_1^{(4)}=\theta^4-2^8z(\theta+\tfrac12)^4$ (\cite{KNSP} (10) $=$ \c
   non-MUM point at infinity. After disclosed generalisations (loop routes, a MUM point at infinity, algebraic loci), with the
   original families still giving $2n=14$ and $20$:
   \begin{itemize}
-  \item \textbf{banana:} the orbit lattice of the cusp vector has primitive even Gram split explicitly as
-    $U\oplus\langle24\rangle$. This \emph{agrees} with Duhr's $T=H\oplus\langle12\rangle$, by three computed links:
-    (i)~the three $\Sym$ monodromy generators are recognised and checked exactly;
-    (ii)~an explicit rational matrix conjugates them to $T,e_1,e_2$ acting on $U\oplus\langle12\rangle$, with
-    $e_1=\bigl(\begin{smallmatrix}-3&-2\\6&3\end{smallmatrix}\bigr)$,
-    $e_2=\bigl(\begin{smallmatrix}-3&-1\\12&3\end{smallmatrix}\bigr)$ of type $W_3$, and
-    $\langle T,e_1,e_2\rangle=\Gamma_0(6){+}3$ (explicit words for a generating set);
-    (iii)~inside $U\oplus\langle12\rangle$, the orbit of the cusp vector under $\Gamma_0(6){+}3$ spans a sublattice of index~4
-    with form $2\,(U\oplus\langle24\rangle)$.
-    The monodromy-orbit lattice is thus a proper sublattice of $T$ when the group is a proper, non-Fricke subgroup of
-    $\Gamma_0(n)^+$: for $n=6$, $\Gamma_0(6)$ gives $U\oplus\langle8\rangle$, $+2$ gives $U\oplus\langle4\rangle$, $+3$ gives
-    $U\oplus\langle24\rangle$, and $+6$ or the full group give $U\oplus\langle12\rangle$. This also re-derives the monodromy group
-    $\Gamma_1(6)^{+3}$ of~\cite{BKV} from the operator.
+  \item \textbf{banana:} \emph{resolved, by two independent paths} --- the partner of order~2, symmetric-squared, recognised at
+    60 digits; and the order-3 operator itself with certified ball arithmetic (\texttt{ore\_algebra}), each rational recognised
+    inside its ball. Both give, after an explicit rational conjugation, $\tau\mapsto\tau+1$ and two $W_3$-type involutions
+    acting on $U\oplus\langle12\rangle$, generating $\Gamma_0(6){+}3$ (explicit words for a generating set; this is the
+    $\Gamma_1(6)^{+3}$ of~\cite{BKV}, since $(\mathbb Z/6)^\times=\{\pm1\}$). At both MUM points, the orbit of the cusp vector
+    spans a sublattice of \textbf{index 4} in $U\oplus\langle12\rangle$, with form $\mathbf{2\,(U\oplus\langle24\rangle)}$; the two
+    paths give the same sublattice. $W_2$ does not preserve it, so $\Gamma_0(6)^+$ is not the monodromy group. The
+    operator-side $U\oplus\langle24\rangle$ and Duhr's $H\oplus\langle12\rangle$ therefore agree. Duhr's lattice is that of the weighted complete-intersection family with the same periods (his \S5.1); for the toric hypersurface family, \cite{BKV} give $H\oplus\langle6\rangle$, rationally isometric to $(U\oplus\langle12\rangle)$ scaled by $\tfrac12$, and there the same orbit lattice has index~16 in the binary-form model. We checked that Duhr's equal-mass $\Sigma_1$ is exactly the restriction of his $\Sigma_4$. In the same model the full group
+    and its Fricke subgroup give index~1 ($n=6,7,10$), which is why the method returned $T$ itself for the two Cooper families.
+    Lean~4 statements for the integer part (recognised matrices, invariant form, change of basis to $U\oplus\langle24\rangle$,
+    index-4 embedding, and a negative control) are proposed and not yet validated; $T=H\oplus\langle12\rangle$ itself stays
+    quoted.
   \item \textbf{Ap\'ery:} the monodromy is computed, but its entries in the Frobenius basis are not rational, so the lattice is
     not read off.
   \item \textbf{4PM K3:} not treated; it has a single MUM-type finite point.
@@ -204,7 +203,8 @@ page images, and found no disagreement with the transcriptions used here.
 \item \textbf{Negative controls.} Five perturbed inputs were refuted as designed.
 \item \textbf{Not re-checked:} the Riemann schemes, $\chi$ and $\gamma$, and the Lean layer.
 \end{itemize}
-This is a second system and a second agent. It is not an external human review.
+This is a second system and a second agent. It is not an external human review. The banana lattice result of \S5 has its own
+second path (certified ball arithmetic on the order-3 operator), described there.
 
 \textbf{Normalisation remark (from the independent run).} The family is closed under $z\mapsto\lambda z$, which sends
 $(a,b,c,d)$ to $(\lambda a,\lambda b,\lambda^2c,\lambda^2d)$. The parameters $(2,1,4,0)$ of the 4PM K3 therefore reflect a choice

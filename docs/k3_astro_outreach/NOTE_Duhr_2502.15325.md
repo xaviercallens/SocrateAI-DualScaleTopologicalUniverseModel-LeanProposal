@@ -12,17 +12,30 @@ so we took the operator from your ref. [39], Bloch–Kerr–Vanhove eq. (2.2.2),
 - **Integrality.** Unlike the Apéry case, its order-2 partner has integer coefficients, and an integral holomorphic solution
   to order 60.
 
-We also recomputed a lattice from the monodromy of the order-2 partner: the lattice spanned by the orbit of the
-cusp-invariant vector in Sym². For this family it is U ⊕ ⟨24⟩ after an explicit integral splitting. This agrees with your
-H ⊕ ⟨12⟩:
+We also recomputed a lattice from the monodromy, by two independent paths:
+- the order-2 partner, symmetric-squared, continued numerically and recognised at 60 digits;
+- the order-3 operator itself, with certified ball arithmetic (ore_algebra), each rational recognised inside its ball.
 
-- the computed monodromy is conjugate, by an explicit rational matrix, to Γ₀(6)+3 acting on U ⊕ ⟨12⟩;
-- inside U ⊕ ⟨12⟩, the orbit of the cusp vector under Γ₀(6)+3 spans a sublattice of index 4 whose form is 2·(U ⊕ ⟨24⟩);
-- under the full Γ₀(6)⁺, or under Γ₀(6)+6, the orbit spans all of U ⊕ ⟨12⟩.
+**Result.** The two paths agree, at both MUM points (z = 0 and z = ∞):
+- the monodromy group is Γ₀(6)+3, the group BKV call Γ₁(6)⁺³. We show this with an explicit rational conjugation to τ ↦ τ+1
+  and two W₃-type involutions acting on U ⊕ ⟨12⟩, and explicit words for a generating set;
+- in your U ⊕ ⟨12⟩, the lattice spanned by the orbit of the cusp vector has **index 4**, and the form restricted to it is
+  **2·(U ⊕ ⟨24⟩)**. At z = 0 it is the orbit lattice of Y² under Γ₀(6)+3;
+- W₂ does not preserve it, so the full Γ₀(6)⁺ is not the monodromy group.
 
-So a monodromy-orbit computation sees your lattice only up to this index when the group is a proper non-Fricke subgroup of
-Γ₀(n)⁺. It is an instance of your remark below eq. (4.23) that the monodromy group need not equal Γ₀(n)⁺. We thought the
-explicit sublattice might be of use; the scripts and certificates are in the repository.
+A remark on the two lattices in the literature: Bloch–Kerr–Vanhove (and Verrill) give H ⊕ ⟨6⟩ for the toric hypersurface
+family, and your H ⊕ ⟨12⟩ concerns the weighted complete-intersection family with the same periods (§5.1). We checked that
+your Σ₁ is exactly the restriction of Σ₄ to the equal-mass locus, and that U ⊕ ⟨12⟩ ≅ (U ⊕ ⟨6⟩)(2) over ℚ, as expected for two
+families with the same periods. So we read no contradiction between the two. With respect to the toric family's H ⊕ ⟨6⟩, the
+same orbit lattice has index 16. A small point: the Σ₄ printed in (5.5) has signature (2, 4) and determinant +3, while the text
+says det Σ = −3.
+
+This is consistent with your remark below eq. (4.23) that the monodromy group need not equal Γ₀(n)⁺. In the same model, the full
+group, or its Fricke subgroup +6, gives index 1.
+
+**What is quoted and what is checked.** Your T = H ⊕ ⟨12⟩ is quoted, not re-derived. We show compatibility, the index and the
+group. Lean 4 statements for the integer part (the recognised matrices, the invariant form, the change of basis to
+U ⊕ ⟨24⟩, and the index-4 embedding) are proposed and not yet validated.
 
 With best regards,
 [owner]
