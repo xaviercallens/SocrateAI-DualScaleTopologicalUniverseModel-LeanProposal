@@ -4,8 +4,12 @@
 
   DRAFT — NOT FROZEN — SUBMITTED FOR HUMAN VALIDATION (K3-Astro pivot, December 2026).
 
-  Owner's review, 2026-12-09: `Statement_K3n2_operator` (2′), `Statement_K3n2_partner` (2″) and
-  `Statement_negative_control_D3_plus_1` (N1) VALIDATED and proved in `k3_astro/K3AstroValidated.lean`;
+  SUPERSEDED for the first eight (2026-12-09, second answer): the owner validated ALL eight statements and
+  both definitions; they now live verbatim in the root `Statements.lean` (proofs: `k3_astro/K3AstroProofs.lean`).
+  This file keeps the history and, at its end, ROUND 2 proposals (banana), not yet validated.
+
+  Earlier owner's review, 2026-12-09: `Statement_K3n2_operator` (2′), `Statement_K3n2_partner` (2″) and
+  `Statement_negative_control_D3_plus_1` (N1) VALIDATED and proved (first in a file since folded into `k3_astro/K3AstroProofs.lean`);
   the other five proposals and the two vocabulary definitions are left unvalidated (owner's choice).
 
   This file proposes STATEMENTS only. Every proposal is a `def … : Prop`, not a theorem, so the
@@ -148,5 +152,30 @@ def Statement_negative_control_perturbed_Apery : Prop :=
   ¬ ∃ P2 P1 P0 : Polynomial ℚ,
     ThetaResiduals (cooperC3 k3n2_params) (cooperC2 k3n2_params)
       (cooperC1 k3n2_params + X) (cooperC0 k3n2_params) P2 P1 P0
+
+/-! ## ROUND 2 PROPOSALS (2026-12-09) — the banana K3 (T = U ⊕ ⟨12⟩ per Duhr eq. (5.7), Tier L). NOT validated. -/
+
+/-- Template parameters of the banana operator: `(a, b, c, d) = (10, 4, 64, 0)`.
+    -- Source: computed by `k3_astro/check_k3_astro_symsquare.py` from Bloch–Kerr–Vanhove
+    arXiv:1406.2664 eq. (2.2.2), p. 9, after t = 1/z and the gauge y = z·F (SymPy only);
+    Gorodetsky arXiv:2102.11839 v2 p. 2, entry "(α) Domb numbers" (10, 4, 64). -/
+def banana_params : CooperRecurrenceParams := ⟨10, 4, 64, 0⟩
+
+/-- PROPOSED STATEMENT 3′ (banana, the template instance θ by θ):
+    θ³: `1 − 20z + 64z²`; θ²: `−30z + 192z²`; θ¹: `−18z + 192z²`; θ⁰: `−4z + 64z²`. -/
+def Statement_banana_operator : Prop :=
+  cooperC3 banana_params = 1 - 20 * X + 64 * X ^ 2 ∧
+  cooperC2 banana_params = -30 * X + 192 * X ^ 2 ∧
+  cooperC1 banana_params = -18 * X + 192 * X ^ 2 ∧
+  cooperC0 banana_params = -4 * X + 64 * X ^ 2
+
+/-- PROPOSED STATEMENT 3″ (banana, symmetric square in θ-form, with its partner explicitly):
+    `P2 = 1 − 20z + 64z²`, `P1 = −10z + 64z²`, `P0 = −2z + 16z²` — the partner has INTEGER coefficients
+    (unlike Apéry's), matching the integral partner series of `check_k3_astro_integrality.py` (PASS(60)). -/
+def Statement_banana_symSquare : Prop :=
+  ThetaSymSquareInstance banana_params ∧
+  partnerP2 banana_params = 1 - 20 * X + 64 * X ^ 2 ∧
+  partnerP1 banana_params = -10 * X + 64 * X ^ 2 ∧
+  partnerP0 banana_params = -2 * X + 16 * X ^ 2
 
 end K3Astro.Proposed

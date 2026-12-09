@@ -388,6 +388,48 @@ pour les K3 n°1 et n°2.
 Ce résultat est négatif, mais il nous apprend quelque chose : la chaîne de réseau du programme n'a été écrite et contrôlée que
 pour la forme des singularités de s7 et s10.
 
+## 8. Décisions du 9 décembre (second tour) et proposition de gel
+
+**Vos décisions, textuellement.**
+- « Ok on garde le pivot et la s10 en backup » : le pivot K3-Astro continue, et cooper_s10 est gardé en réserve.
+- « Je valide les 8 énoncés et définitions nouvelles » : les huit énoncés, ainsi que `ThetaResiduals` et
+  `ThetaSymSquareInstance`, sont validés.
+- « Crée le statements.lean et propose les gels des énoncés » : fait ; voir ci-dessous.
+- « Accepte tier X sans pré-enregistrement » : l'étiquette tier X vaut pour les calculs exacts de ce module, et l'absence de
+  tag de pré-enregistrement est acceptée. Cela remplace les réserves des §0 et §6.
+- « Prépare pour chaque travaux d'autres chercheurs notre contribution … et un article » : brouillons dans
+  `docs/k3_astro_outreach/`, non envoyés.
+
+**`Statements.lean` (racine du dépôt), créé.**
+- Il contient les douze déclarations validées, recopiées à l'identique de `k3_astro/PROPOSED_STATEMENTS.lean` : deux définitions
+  de vocabulaire, deux jeux de paramètres et huit énoncés. Seuls l'espace de noms et les docstrings changent.
+- Aucun théorème, ni `sorry` ni `axiom`.
+- Les preuves sont dans `k3_astro/K3AstroProofs.lean`. Chaque théorème y a pour type exactement un `Statement_*`, de sorte qu'on
+  ne peut pas affaiblir un énoncé du côté des preuves.
+- Construction : `k3_astro/build_k3_astro.sh`, sans modifier le lakefile. Elle sort en 0, et `#print axioms` donne, pour chacun
+  des huit théorèmes : `propext`, `Classical.choice`, `Quot.sound`.
+- `k3_astro/K3AstroValidated.lean` (2′, 2″, N1) est retiré : son contenu est intégré à `K3AstroProofs.lean`.
+
+**Proposition de gel (votre acte ; je ne pose pas de tag).**
+1. **Le verrou proposé.** C'est `k3_astro/STATEMENTS_LOCK_PROPOSED.json`, produit par l'outil `tools/statement_lock.py` de
+   LeanMaster. Il porte sur les 12 déclarations, corps compris, commentaires exclus.
+   - Le dépôt a déjà un `docs/statement_lock.json`, pour d'autres déclarations ; je ne l'ai pas modifié.
+   - L'outil a été testé sur une copie : `--check` sort en 0 sur le fichier intact. Après un changement de `k3n2_params` en
+     (17, 5, 2, 0), il signale `CHANGED` et sort en 1.
+2. **Le tag.** Je propose un tag annoté `k3-astro-statements-freeze-2026-12-09`. Options :
+   - **(a) Recommandée.** Fusionner la PR #15, puis poser le tag sur le commit de fusion dans `main`.
+   - **(b)** Poser le tag sur la tête de la branche avant la fusion.
+3. **Le contrôle permanent du verrou.** Options :
+   - **(a) Recommandée.** Fusionner le verrou proposé dans `docs/statement_lock.json`, qui est le verrou du dépôt.
+   - **(b)** Le garder séparé dans `k3_astro/`.
+
+**La suite du pivot (round 2, non validé).** Deux énoncés sur la banane sont proposés à la fin de
+`k3_astro/PROPOSED_STATEMENTS.lean` :
+- 3′ : l'instance (10, 4, 64, 0), θ par θ ;
+- 3″ : son carré symétrique, avec son partenaire explicite, à coefficients entiers.
+
+Ils compilent, et un essai de preuve hors dépôt les ferme.
+
 ---
 Generated-by: Claude Opus 5.5 | Verified-by: `k3_astro/check_k3_astro_symsquare.py` (exact, controls) ; `lake env lean` (typage
 du brouillon) | Reviewed-by: T0 N
