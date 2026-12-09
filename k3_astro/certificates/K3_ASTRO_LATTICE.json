@@ -1,0 +1,252 @@
+{
+  "certificate": "K3_ASTRO_LATTICE",
+  "checker": "k3_astro/check_k3_astro_lattice.py",
+  "families": {
+    "k3astro_banana_domb": {
+      "mu": 1,
+      "pipeline_params": [
+        10,
+        4,
+        64,
+        0
+      ],
+      "source": "BKV (2.2.2) after t = 1/z, y = z F",
+      "template_params": [
+        10,
+        4,
+        64,
+        0
+      ]
+    },
+    "k3astro_no1_4PM": {
+      "mu": 2,
+      "pipeline_params": [
+        4,
+        2,
+        16,
+        0
+      ],
+      "source": "KNSP (8) after y = z^(1/2) F, z = 2w; then w -> 2w'",
+      "template_params": [
+        2,
+        1,
+        4,
+        0
+      ]
+    },
+    "k3astro_no2_apery": {
+      "mu": 4,
+      "pipeline_params": [
+        68,
+        20,
+        16,
+        0
+      ],
+      "source": "Apéry, KNSP (14) / Vanhove (68); then z -> 4z'",
+      "template_params": [
+        17,
+        5,
+        1,
+        0
+      ]
+    }
+  },
+  "pipeline": {
+    "file": "K3-DarkMatter checkers/check_U1_lattice.py (unmodified)",
+    "sha256": "d75bbb7719f37d85ef19df3f99fd635992ae8dc20ebb6c66044518e08de3583f"
+  },
+  "results": {
+    "cooper_s10": {
+      "loop_routes": {
+        "-1/4": "original",
+        "1/16": "original"
+      },
+      "stage3": {
+        "derived_2n": 20,
+        "det": -20,
+        "disc_group_elementary_divisors": [
+          20
+        ],
+        "gram_primitive_even": [
+          [
+            0,
+            0,
+            -1
+          ],
+          [
+            0,
+            20,
+            0
+          ],
+          [
+            -1,
+            0,
+            0
+          ]
+        ],
+        "loci": [
+          "-1/4",
+          "1/16"
+        ],
+        "proper_even_invariant_overlattices": 0,
+        "signature": [
+          2,
+          1
+        ],
+        "u_splitting": {
+          "basis_change_det": 1,
+          "basis_change_matrix": [
+            [
+              1,
+              -360,
+              120
+            ],
+            [
+              0,
+              -6,
+              1
+            ],
+            [
+              0,
+              -1,
+              0
+            ]
+          ],
+          "d": 20,
+          "gram_after": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              20
+            ]
+          ]
+        }
+      },
+      "status": "COMPLETED"
+    },
+    "cooper_s7": {
+      "loop_routes": {
+        "-1": "original",
+        "1/27": "original"
+      },
+      "stage3": {
+        "derived_2n": 14,
+        "det": -14,
+        "disc_group_elementary_divisors": [
+          14
+        ],
+        "gram_primitive_even": [
+          [
+            0,
+            0,
+            -1
+          ],
+          [
+            0,
+            14,
+            0
+          ],
+          [
+            -1,
+            0,
+            0
+          ]
+        ],
+        "loci": [
+          "-1",
+          "1/27"
+        ],
+        "proper_even_invariant_overlattices": 0,
+        "signature": [
+          2,
+          1
+        ],
+        "u_splitting": {
+          "basis_change_det": 1,
+          "basis_change_matrix": [
+            [
+              1,
+              -252,
+              84
+            ],
+            [
+              0,
+              -6,
+              1
+            ],
+            [
+              0,
+              -1,
+              0
+            ]
+          ],
+          "d": 14,
+          "gram_after": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              14
+            ]
+          ]
+        }
+      },
+      "status": "COMPLETED"
+    },
+    "k3astro_banana_domb": {
+      "log_tail": [
+        "             [0, 0, -1/12]",
+        "             [0, 1, 0]",
+        "             [-12, 0, 0]",
+        "  [stage2] Sym^2 monodromy at z=1/4 recognized exactly:",
+        "             [-3, -1, -1/3]",
+        "             [24, 7, 2]",
+        "             [-48, -12, -3]",
+        "  [stage2] denominators appearing: [1, 3, 12]"
+      ],
+      "reason": "k3astro_banana_domb: infinity indicial equation not order 2: [1/2]",
+      "status": "PIPELINE_REFUSED"
+    },
+    "k3astro_no1_4PM": {
+      "log_tail": [
+        "=== U1 pipeline: k3astro_no1_4PM ===",
+        "  [ops] L2/L3 derived from refs recurrences; L3 cross-checked against the Lean-provenance table in scripts/compute_L3_monodromy.py",
+        "  [stage1] k3astro_no1_4PM: mirror maps L2==L3 agree exactly to q^35",
+        "  [stage1] Yukawa exponents (derived): [('0', -2), ('1/4', -2)]",
+        "  [stage1] Y_tt(q) constant to q^31: True; constant = 1 (in the C=1 normalization)",
+        "  [stage1] FINDING: the constancy is the checkable content; the VALUE is a normalization convention here and is fixed only by the stage-3 integral lattice (see brief)."
+      ],
+      "reason": "k3astro_no1_4PM: expected 2 finite loci, got [1/4]",
+      "status": "PIPELINE_REFUSED"
+    },
+    "k3astro_no2_apery": {
+      "log_tail": [
+        "=== U1 pipeline: k3astro_no2_apery ===",
+        "  [ops] L2/L3 derived from refs recurrences; L3 cross-checked against the Lean-provenance table in scripts/compute_L3_monodromy.py"
+      ],
+      "reason": "TypeError: invalid input: 17/4 - 3*sqrt(2)",
+      "status": "PIPELINE_ERROR"
+    }
+  },
+  "tier": "joint monodromy-invariant lattice: computed; its identification with T: Tier B framework (Dolgachev sec. 7, Doran Thm 5.13), not re-proved; stage 2 numerical recognition + exact checks; producer = verifier",
+  "verdict": "CONTROLS_MET"
+}
