@@ -10,7 +10,7 @@ Full account, in French: [`docs/PIVOT_K3_ASTRO_2026-12.md`](../docs/PIVOT_K3_AST
 | `certificates/K3_ASTRO_SYMSQUARE.json` | its certificate (deterministic) |
 | `check_k3_astro_integrality.py` | exact: integrality of the order-3 and partner series (PASS(N) or first non-integral index), Apéry/Domb identification against Gorodetsky p. 2, post-hoc rescaling block; certificate `certificates/K3_ASTRO_INTEGRALITY.json` |
 | `check_k3_astro_cy3.py` | exact: the CY3 rows of Vanhove Table 2 (Hadamard claim, MUM, Riemann schemes vs KNSP (A1)/(A2), self-adjointness incl. the printed-c convention mismatch, integrality PASS(50)); certificate `certificates/K3_ASTRO_CY3.json`. Written by a sub-agent, re-run by the coordinator |
-| `check_k3_astro_lattice.py` | runs K3-DarkMatter's U1 lattice pipeline unmodified on the three families (one disclosed runtime replacement of `build_loops`); all three are REFUSED by the pipeline, reasons recorded; certificate `certificates/K3_ASTRO_LATTICE.json`, recurrences `data/k3_astro_recurrences.json` |
+| `check_k3_astro_lattice.py` | runs K3-DarkMatter's U1 lattice pipeline (file unmodified; five disclosed runtime generalisations, each recorded in the certificate; s7/s10 controls still 14/20); banana COMPLETED (U ⊕ ⟨24⟩, not Duhr's H ⊕ ⟨12⟩, recorded), Apéry stops (non-rational Frobenius monodromy), K3 no. 1 not treated; certificate `certificates/K3_ASTRO_LATTICE.json`, recurrences `data/k3_astro_recurrences.json` |
 | `K3AstroValidated.lean` | the three statements the owner validated on 2026-12-09 (2′, 2″, N1), with proofs; axioms: propext, Classical.choice, Quot.sound |
 | `PROPOSED_STATEMENTS.lean` | DRAFT statements as `def … : Prop` — no theorem, no `sorry`, no `axiom`; for human validation |
 

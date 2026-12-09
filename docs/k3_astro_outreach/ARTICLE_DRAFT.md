@@ -129,10 +129,16 @@ Picard–Fuchs operators of the scattering integrals; that is the cited works' r
 
 ## 5. Not done
 
-- **The transcendental lattices were not recomputed.** Our monodromy-lattice pipeline was written for families with two
-  rational finite singular points and a non-MUM point at infinity. It refuses all three families, which have respectively a
-  double point, irrational points (Apéry) and a second MUM point (banana). Duhr's H ⊕ ⟨12⟩ is therefore quoted, not
-  cross-checked.
+- **Transcendental lattices.** Our monodromy-lattice pipeline was written for families with two rational finite singular
+  points and a non-MUM point at infinity. After disclosed generalisations (loop routes, a MUM point at infinity, algebraic
+  loci), with the original families still giving 2n = 14 and 20:
+  - **banana.** The orbit lattice of the cusp vector is computed: primitive even Gram, explicit splitting **U ⊕ ⟨24⟩**, and
+    one proper even invariant overlattice. This is **not** Duhr's H ⊕ ⟨12⟩. The two are compatible if the orbit lattice is an
+    index-4 sublattice of H ⊕ ⟨12⟩ whose form is divisible by 2 (e.g. U(2) ⊕ ⟨48⟩). Identifying the orbit lattice with T relies
+    on a Γ₀(n)⁺ framework, which does not apply as is to the Γ₁(6)⁺³ monodromy quoted by BKV. Recorded, not resolved.
+  - **Apéry.** The monodromy is computed, but its entries in the Frobenius basis are not rational, so the lattice is not
+    read off.
+  - **4PM K3.** Not treated: it has a single MUM-type finite point.
 - **No monodromy group is computed.**
 - **Nothing about observables.**
 

@@ -469,6 +469,48 @@ Ils compilent, et un essai de preuve hors dépôt les ferme.
 - **Remarque de normalisation (de l'agent).** Le gabarit est fermé sous z ↦ λz, et (2, 1, 4, 0) correspond au choix z = 2w ; en
   z = w, on a (1, ½, 1, 0). Ce choix est figé dans `k3n1_params` : c'est un choix d'échelle, sans contenu propre.
 
+## 11. Réseau transcendant, option 3(b) (9 décembre) : la banane aboutit, et ne redonne pas Duhr
+
+Vous avez choisi l'option 3(b) : adapter maintenant le pipeline, en commençant par la banane. Le pilote
+`k3_astro/check_k3_astro_lattice.py` exécute toujours le fichier U1 épinglé de K3-DarkMatter, non modifié (sha256 au certificat).
+Il remplace à l'exécution cinq morceaux, chacun déclaré et consigné dans `k3_astro/certificates/K3_ASTRO_LATTICE.json` :
+
+| Morceau | Changement | Pourquoi |
+|---|---|---|
+| `build_loops` | rejoint un point positif par le demi-plan supérieur si un autre point singulier est sur le segment réel | banane : 1/16 et 1/4 sont tous deux positifs |
+| `stage3_lattice`, contrôle à l'infini seulement | si l'exposant à l'infini est double, exige un produit maximalement unipotent (au lieu d'ordre fini) | banane : l'infini est un point MUM |
+| `stage2_monodromy`, `Continuator` | évaluation à 80 chiffres d'un point algébrique au lieu de p/q | Apéry : points en 17/4 ± 3√2 |
+| `stage1_yukawa` | regroupe les points conjugués irrationnels (produit rationnel) et simplifie exactement le résidu | Apéry |
+
+**Contrôle, fixé d'avance.**
+- s7 redonne 2n = 14 et s10 redonne 2n = 20, avec les morceaux remplacés.
+- Pour des points rationnels, les nouveaux chemins sont vérifiés identiques à ceux d'origine.
+
+**Résultats (calculés).**
+- **Banane : le calcul aboutit.**
+  - Réseau d'orbite du vecteur du cusp, forme primitive paire : det = −24, 2n = 24, signature (2, 1).
+  - Découpage explicite **U ⊕ ⟨24⟩**, par un changement de base entier de déterminant 1.
+  - Un sur-réseau pair propre est invariant par la monodromie.
+- **Apéry : l'étape 2 tourne mais s'arrête.** Les coefficients de monodromie dans la base de Frobenius en 0 ne sont pas
+  reconnus comme rationnels. Par exemple 0.29208040832…, que `findpoly` ne reconnaît pas comme algébrique de degré au plus 4.
+  Cette base n'est donc pas rationnelle pour cette famille, dans cette normalisation. Il faudrait la conjuguer par des constantes
+  transcendantes ; ce n'est pas fait.
+- **K3 n°1 : non traitée.** Elle n'a qu'un point singulier fini, de type MUM et non elliptique. Il faudrait généraliser aussi
+  les tests d'involution des étapes 2 et 3.
+
+**Comparaison avec Duhr (enregistrée, non tranchée).**
+- Duhr imprime T = H ⊕ ⟨12⟩ (éq. (5.7)), et nous obtenons U ⊕ ⟨24⟩.
+- Le rapport 24/12 = 2 n'est pas un carré : les deux formes ne sont donc pas reliées par un sur-réseau ou un sous-réseau à
+  forme inchangée. L'unique sur-réseau pair invariant trouvé aurait pour déterminant 24/4 = 6.
+- Elles sont en revanche compatibles si le réseau d'orbite est un sous-réseau **d'indice 4, à forme divisible par 2**, de
+  H ⊕ ⟨12⟩. Par exemple U(2) ⊕ ⟨48⟩ ⊂ U ⊕ ⟨12⟩ se réduit, après division par 2, à U ⊕ ⟨24⟩. C'est une possibilité arithmétique,
+  pas une démonstration (tier C).
+- Deux raisons de ne pas lire 24 comme T :
+  - l'identification « réseau d'orbite = T » vient, dans K3-DarkMatter, du cadre de Dolgachev pour des familles de monodromie
+    Γ₀(n)⁺. BKV donnent Γ₁(6)⁺³ pour cette famille (p. 27, tier L) : ce cadre ne s'applique pas tel quel ;
+  - le lien entre la famille de BKV et le cas à masses égales de Duhr reste de tier C.
+- La question est posée à Duhr et à BKV dans les notes de `docs/k3_astro_outreach/`.
+
 ---
 Generated-by: Claude Opus 5.5 | Verified-by: `k3_astro/check_k3_astro_symsquare.py` (exact, controls) ; `lake env lean` (typage
 du brouillon) | Reviewed-by: T0 N

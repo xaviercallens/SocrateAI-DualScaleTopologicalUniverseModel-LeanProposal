@@ -167,10 +167,19 @@ We checked $L_1^{(4)}=\theta^4-2^8z(\theta+\tfrac12)^4$ (\cite{KNSP} (10) $=$ \c
 
 \section{What was not done}
 \begin{itemize}
-\item \textbf{The transcendental lattices were not recomputed.} Our monodromy-lattice pipeline was written for two rational
-  finite singular points and a non-MUM point at infinity. It refuses all three families, which have respectively a double point,
-  irrational points (Ap\'ery) and a second MUM point (banana). Duhr's $H\oplus\langle12\rangle$ is therefore quoted, not
-  cross-checked.
+\item \textbf{Transcendental lattices.} Our monodromy-lattice pipeline was written for two rational finite singular points and a
+  non-MUM point at infinity. After disclosed generalisations (loop routes, a MUM point at infinity, algebraic loci), with the
+  original families still giving $2n=14$ and $20$:
+  \begin{itemize}
+  \item \textbf{banana:} the orbit lattice of the cusp vector has primitive even Gram split explicitly as $U\oplus\langle24\rangle$,
+    with one proper even invariant overlattice. This is \emph{not} Duhr's $H\oplus\langle12\rangle$. The two are compatible if the
+    orbit lattice is an index-4 sublattice of $H\oplus\langle12\rangle$ with form divisible by~2 (e.g.\
+    $U(2)\oplus\langle48\rangle$). The identification of the orbit lattice with $T$ uses a $\Gamma_0(n)^+$ framework, which does
+    not apply as is to the $\Gamma_1(6)^{+3}$ monodromy quoted in~\cite{BKV}. Recorded, not resolved.
+  \item \textbf{Ap\'ery:} the monodromy is computed, but its entries in the Frobenius basis are not rational, so the lattice is
+    not read off.
+  \item \textbf{4PM K3:} not treated; it has a single MUM-type finite point.
+  \end{itemize}
 \item \textbf{No monodromy group is computed.}
 \item \textbf{Nothing is said about observables.}
 \end{itemize}

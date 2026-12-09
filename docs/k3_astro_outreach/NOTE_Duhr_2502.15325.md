@@ -12,12 +12,15 @@ so we took the operator from your ref. [39], Bloch–Kerr–Vanhove eq. (2.2.2),
 - **Integrality.** Unlike the Apéry case, its order-2 partner has integer coefficients, and an integral holomorphic solution
   to order 60.
 
-We tried to recompute the lattice from the monodromy, to cross-check H ⊕ ⟨12⟩ rather than quote it. Our pipeline, written for
-families with two rational finite singular points and a non-MUM point at infinity, refused this family because ∞ is a second
-MUM point. Your value is therefore quoted, not cross-checked, in our note (ARTICLE_DRAFT).
+We also recomputed a lattice from the monodromy of the order-2 partner: the orbit lattice of the cusp-invariant vector in
+Sym², in a pipeline that reproduces U ⊕ ⟨14⟩ and U ⊕ ⟨20⟩ for two Cooper families. For this family we find, after an explicit
+integral splitting, **U ⊕ ⟨24⟩**, not your H ⊕ ⟨12⟩.
 
-If you have a preferred route to the lattice from the operator in this two-MUM-point situation, we would be glad to
-implement it, with its controls, in the open repository.
+The two are compatible if the orbit lattice is an index-4 sublattice of H ⊕ ⟨12⟩ whose form is divisible by 2 (for example
+U(2) ⊕ ⟨48⟩). Our identification of the orbit lattice with T relies on a Γ₀(n)⁺ framework, whereas Bloch–Kerr–Vanhove quote
+Γ₁(6)⁺³. We have not resolved this, and our note records it as open.
+
+Would you expect the monodromy-orbit lattice to be a proper sublattice of T here? Or do you see an error in our reading?
 
 With best regards,
 [owner]
