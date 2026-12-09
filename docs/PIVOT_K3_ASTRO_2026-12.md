@@ -1,0 +1,217 @@
+# Pivot K3-Astro — décembre 2026 : surfaces K3 des intégrales de Feynman de la diffusion de trous noirs
+
+**Statut : brouillon soumis au propriétaire.**
+- Rien n'est gelé.
+- Aucun module existant n'est modifié.
+- Les énoncés Lean sont des propositions, sans preuve.
+
+Chaque affirmation porte son tier :
+- **L** : littérature épinglée, avec fichier et page ;
+- **X** : calcul exact SymPy, sans aucun flottant ; producteur = vérificateur ;
+- **C** : raisonnement de l'agent.
+
+Rien ici n'est de tier A.
+
+Le socle est conservé tel quel : les opérateurs du gabarit de Stream 1 (`Agora/Sequences/PartnerOperators.lean`,
+`Agora/SymSquare.lean`, à `origin/main` `3cddac4`), cooper_s7, cooper_s10 et c_10(d). Le document de directive cite un
+« Stream 1 v5 » ; ce libellé n'a été trouvé dans aucun dépôt. Le gabarit est donc désigné ici par les noms de ses déclarations.
+
+Fichiers du module :
+
+| Fichier | Rôle |
+|---|---|
+| `papers/foundations/k3_astro_pf_extracts.md` | étape 1 : extraits, pages, empreintes sha256, licences |
+| `k3_astro/check_k3_astro_symsquare.py` | étape 2 : vérificateur exact, avec contrôles positifs et négatifs |
+| `k3_astro/certificates/K3_ASTRO_SYMSQUARE.json` | étape 2 : certificat écrit par le vérificateur |
+| `k3_astro/PROPOSED_STATEMENTS.lean` | étape 3 : brouillon d'énoncés (`def … : Prop`), non gelé |
+| `k3_astro/README.md` | pointeur et limites |
+
+Commande de vérification : `python3 k3_astro/check_k3_astro_symsquare.py`. Elle sort en 0 si et seulement si tous les attendus
+sont tenus ; `--no-write` n'écrit pas le certificat.
+
+## 1. Épinglage (tier L) : ce que les sources contiennent vraiment
+
+La directive demandait les opérateurs d'ordre 3 de deux sources ; aucune ne les imprime.
+
+**arXiv:2505.10274 (Brammer et al.), §3.2.1 p. 24 et §3.2.2 p. 28.**
+- Ce qui y est imprimé : des intégrales de singularité dominante, éq. (3.15) et (3.26). Ce sont des racines carrées de
+  polynômes de degré 6 en deux variables.
+- Pour les opérateurs, l'article renvoie à ses références [77, 78, 82] et [81].
+- La recherche de notation d'opérateur (θ, d/dx) dans tout le texte ne trouve qu'un système d'ordre 1, ∂ₓI = A I (p. 7).
+
+**arXiv:2502.15325 (Duhr).**
+- Ce qui y est imprimé : le réseau transcendant T = H ⊕ ⟨12⟩ du cas banane à trois boucles et masses égales (éq. (5.7)).
+- Aucun opérateur n'y figure.
+
+Les opérateurs sont donc pris dans deux sources supplémentaires, épinglées à côté des trois demandées :
+
+| Opérateur | Source imprimée | Recoupement |
+|---|---|---|
+| K3 n°1 (4PM ; 5PM 1SF diagrammes 4, 5, 6 ; 2SF diagrammes 38, 39) | KNSP arXiv:2401.07899 éq. (8), p. 4 — la réf. [81] de Brammer | Vanhove arXiv:2612.06116 éq. (54), p. 34, en variable x |
+| K3 n°2 (5PM 2SF, diagramme 40, parité paire) : l'opérateur d'Apéry | KNSP éq. (14), p. 5 | Vanhove éq. (68), p. 38 ; partenaire (69) |
+| K3 de réseau U ⊕ ⟨12⟩ (banane à masses égales) | Bloch–Kerr–Vanhove arXiv:1406.2664 éq. (2.2.2), p. 9 — la réf. [39] de Duhr | aucune seconde source |
+
+- **Transcription.** Les formules sont relevées sur des images de pages, pas sur la sortie de `pdftotext`, qui perd les
+  exposants.
+- **Correction des attributions.** Elle est écrite en tête du fichier d'extraits ; rien n'est remplacé en silence.
+- **Références de revue.** Elles ne sont pas vérifiées : les pages arXiv de Brammer et de Duhr ne donnent pas la référence
+  « JHEP 2025 ».
+- **PDF dans le dépôt public.** Seuls les deux PDF sous licence CC BY y sont : Vanhove et KNSP.
+- **Les trois autres PDF.** Brammer, Duhr et BKV sont diffusés par arXiv sous licence non exclusive. Ils sont gardés sur le
+  disque de données (`/mnt/disks/disk-socrateai-local-1/k3_astro_sources_2026-12/`), avec leur empreinte. Les verser au dépôt
+  est votre décision.
+
+## 2. Test de factorisation (tier X, exact)
+
+Le critère d'Almkvist–van Straten (arXiv:2103.08651, pp. 4-5) est appliqué à chaque opérateur, sous forme unitaire
+D³ + a₂D² + a₁D + a₀ :
+
+  W = (1/3)a₂″ + (2/3)a₂a₂′ + (4/27)a₂³ + 2a₀ − (2/3)a₁a₂ − a₁′.
+
+C'est la formule de `scripts/check_C3_symsquare.py`, qui n'est pas modifié.
+
+Le partenaire L₂ = D² + pD + q est **forcé** : p = a₂/3, puis q = (a₁ − 2p² − p′)/4. La condition W ≡ 0 est exactement
+l'équation restante a₀ = 4pq + 2q′. On a donc L₃ = P·Sym²(L₂), où P est le coefficient dominant de L₃.
+
+### 2a. Résultats
+
+Les valeurs du tableau sont lues dans `k3_astro/certificates/K3_ASTRO_SYMSQUARE.json`.
+
+| Opérateur | W | L₂ forcé, comparé à l'imprimé | Instance du gabarit de Stream 1 (a, b, c, d) |
+|---|---|---|---|
+| K3 n°1, KNSP (8), variable z = x² | 0 | égal à l'opérateur de Legendre θ² − z(θ+½)² **seulement après la jauge y ↦ z^{1/4}·y** ; pas égal tel qu'imprimé | (2, 1, 4, 0), après la jauge y = z^{1/2}·F et z = 2w |
+| K3 n°1, Vanhove (54), variable x | 0 | **égal** à Vanhove (55) | — (même opérateur : (54) est le tiré en arrière de KNSP (8) par z = x², avec y_KNSP = x·y₍₅₄₎) |
+| K3 n°2, Apéry, KNSP (14) = Vanhove (68) | 0 | **égal** à Vanhove (69) | (17, 5, 1, 0), sans jauge ni changement de variable |
+| K3 U ⊕ ⟨12⟩, BKV (2.2.2), variable t | 0 | rien à comparer : aucun L₂ imprimé en t | (10, 4, 64, 0), après t = 1/z et la jauge y = z·F |
+
+Quatre recoupements de transcription :
+- les deux écritures de la K3 n°1 sont cohérentes entre elles ;
+- les deux écritures d'Apéry sont identiques ;
+- les fonctions `partnerP2/P1/P0` de `PartnerOperators.lean`, évaluées en (17, 5, 1, 0), redonnent Vanhove (69) ;
+- la formule de Sym² de la note b de Vanhove (p. 35) est celle de `symSquare` dans `Agora/SymSquare.lean`. Ce dernier point
+  est un accord entre une source et notre codage (tier L), pas une preuve.
+
+### 2b. Contrôles
+
+| Contrôle | Attendu | Obtenu |
+|---|---|---|
+| Sym²(D²+1), Sym²(D²+D) (les tests de référence de `SymSquare.lean`) | D³+4D, D³+3D²+2D | identique |
+| gabarit de Stream 1 avec (a, b, c, d) symboliques | W ≡ 0 (E-004) | W ≡ 0 |
+| D³ + 1 | W ≠ 0 | W = 2 |
+| Apéry + z·θ | W ≠ 0 | W ≠ 0 |
+| banane avec t − 4 mal recopié en t − 5 | W ≠ 0, et pas une instance du gabarit | les deux |
+
+Les deux derniers contrôles montrent qu'une erreur de recopie ou une perturbation est détectée.
+
+### 2c. Singularités, comparées au gabarit de Stream 1
+
+Les schémas de Riemann sont calculés exactement, dans la variable du gabarit. Les exposants sont **rapportés, pas lus** : ni ici
+ni ailleurs on n'en tire de type de Kodaira (point 3 du registre de K3-DarkMatter).
+
+| Opérateur | Points finis hors 0, exposants | Exposants en 0 | Exposants en ∞ |
+|---|---|---|---|
+| cooper_s7 (13, 4, −27, 3) | −1 et 1/27 : (0, ½, 1) | (0, 0, 0) | (1, 2/3, 4/3) |
+| cooper_s10 (6, 2, −64, 4) | −1/4 et 1/16 : (0, ½, 1) | (0, 0, 0) | (1, 3/4, 5/4) |
+| s18 (14, 6, 192, −12) | 1/12 et 1/16 : (0, ½, 1) | (0, 0, 0) | (1, 3/4, 5/4) |
+| K3 n°2, Apéry (17, 5, 1, 0) | 17 ± 12√2 : (0, ½, 1) | (0, 0, 0) | (1, 1, 1) |
+| banane (10, 4, 64, 0), en t | 4 et 16 : (0, ½, 1) | (0, 0, 0) | (1, 1, 1) |
+| K3 n°1, KNSP (8), en z | 1 seul : (0, 0, 0) | (½, ½, ½) | (½, ½, ½) |
+| K3 n°1, Vanhove (54), en x | −1 et 1 : (0, 0, 0) | (0, 0, 0) | (2, 2, 2) |
+
+Ce que montre la comparaison (tier X pour les exposants, tier C pour la lecture structurelle) :
+- **Même forme pour les trois opérateurs de Stream 1.** Deux points finis d'exposants (0, ½, 1), un point d'exposants égaux
+  en 0, et des exposants distincts en ∞.
+- **Apéry et la banane.** Même forme en 0 et aux points finis, mais exposants égaux (1, 1, 1) en ∞.
+- **K3 n°1.** C'est le cas dégénéré du gabarit, c = a². Son coefficient en θ³ a une racine double, donc un seul point fini
+  hors 0, et ses trois exposants sont égaux en chacun de ses trois points singuliers.
+
+Le vérificateur calcule aussi c − a², qui vaut −¼ du discriminant du coefficient en θ³ (1 − 2az + cz²). Cette quantité dépend de
+l'échelle de z : **ce n'est pas un discriminant de réseau**, et aucune lecture n'en est faite.
+
+### 2d. Groupes de monodromie (tier L seulement ; non calculés, non réconciliés)
+
+| Objet | Groupe cité | Source |
+|---|---|---|
+| partenaire de la K3 n°1 (pinceau de Legendre) | Γ₀(4) | KNSP p. 4 ; Vanhove, légende du tableau 2, p. 38 |
+| partenaire de la K3 n°2 | aucun cité dans les sources épinglées | — |
+| famille banane de BKV (H²_var) | Γ₁(6)⁺³ | BKV pp. 4 et 27 |
+| familles de réseau T = U ⊕ ⟨2n⟩ (n = 6 pour U ⊕ ⟨12⟩) | contenu dans Γ₀(n)⁺, « not necessarily » égal | Duhr, p. imprimée 21 |
+| cooper_s7, cooper_s10 (gabarit de Stream 1) | points elliptiques de X₀(7)⁺, X₀(10)⁺ | registre K3-DarkMatter, point 3 (Dolgachev, Doran) |
+
+Les quatre groupes cités ne sont pas comparés entre eux : il faudrait les calculer, et ce n'est pas fait ici. On ne réconcilie pas
+non plus BKV (Γ₁(6)⁺³) et Duhr (Γ₀(6)⁺, sans garantie d'égalité).
+
+## 3. Préparation Lean 4 (tier A visé, rien d'acquis)
+
+`k3_astro/PROPOSED_STATEMENTS.lean` propose des énoncés pour validation humaine. Ce sont des `def … : Prop`, pas des théorèmes :
+le fichier n'affirme rien et ne contient ni `sorry` ni `axiom`.
+
+**Le théorème appliqué** est la forme θ de `PartnerOperators.lean` : `partner_res3`, `partner_res2`, `partner_res1` et
+`partner_res0`, valables pour tout `CooperRecurrenceParams`. L'API en D de `SymSquare.lean` (`IsSymSquareOf`) ne convient pas :
+elle exige des coefficients polynomiaux, or les formes unitaires des deux opérateurs ont des coefficients rationnels (le piège
+E-006). Elle ne sert qu'au contrôle négatif N1.
+
+| Énoncé proposé | Contenu | Lien à l'opérateur imprimé |
+|---|---|---|
+| `Statement_K3n1_symSquare` | les quatre identités θ pour (2, 1, 4, 0) | via la jauge z^{1/2} et z = 2w : **SymPy seulement** |
+| `Statement_K3n1_operator`, `…_partner` | coefficients explicites de l'instance et de son partenaire, P₂ = (1 − 2w)² | idem |
+| `Statement_K3n2_symSquare` | les quatre identités θ pour (17, 5, 1, 0) | direct |
+| `Statement_K3n2_operator` | coefficients θ par θ = développement de KNSP (14) / Vanhove (68) | entièrement en Lean |
+| `Statement_K3n2_partner` | partenaire = Vanhove (69), coefficient par coefficient | entièrement en Lean |
+| `Statement_negative_control_D3_plus_1` (N1) | `¬ ∃ L2, IsSymSquareOf ⟨0,0,1⟩ L2` : D³ + 1, de W = 2, n'est le Sym² d'aucun opérateur unitaire | contrepartie exacte du contrôle W ≠ 0 |
+| `Statement_negative_control_perturbed_Apery` (N2) | Apéry + z·θ n'a aucun partenaire satisfaisant les quatre identités θ | contrôle du codage θ ; plus faible que N1, c'est écrit dans sa docstring |
+
+Deux définitions nouvelles sont proposées : `ThetaResiduals` et `ThetaSymSquareInstance`. Elles ne font que nommer la conjonction
+déjà prouvée dans `PartnerOperators.lean` ; ce sont néanmoins de nouvelles définitions, soumises à validation au même titre que
+les énoncés.
+
+**Observation, pour votre décision.** Les énoncés 1 et 2 sont des instances de théorèmes génériques déjà prouvés. Une fois
+validés, leur preuve devrait être l'instanciation `partner_res* k3n*_params`. Le résultat de la compilation et de cet essai de
+preuve hors dépôt est consigné au §5.
+
+## 4. Ce que ce module ne prouve pas
+
+1. **Rien sur la physique.** Ni amplitude, ni observable d'onde gravitationnelle, ni lien avec la matière noire ou le programme
+   K3-DarkMatter. Que ces K3 apparaissent dans des intégrales de Feynman relève de la littérature (tier L). Que leurs périodes
+   survivent dans un observable n'est pas établi par les sources elles-mêmes : Vanhove, §8, p. 40, distingue explicitement
+   « integral geometry » et « observable geometry ».
+2. **Aucune sélection.** W ≡ 0 vaut identiquement sur tout le gabarit (E-004). Que les trois opérateurs en soient des instances
+   ne distingue aucune surface. Ce n'est pas non plus un lien nouveau entre trous noirs et suites de Cooper : le gabarit est une
+   famille à quatre paramètres d'opérateurs carrés symétriques, et l'opérateur d'Apéry y figure de façon classique.
+3. **Aucune preuve Lean.** Les énoncés sont des brouillons, et rien n'est de tier A.
+   - Même prouvés, les énoncés n°1 porteraient sur l'instance du gabarit. Le passage à l'opérateur imprimé (jauge, changement
+     de variable) resterait vérifié par SymPy seulement.
+   - Le critère W ≡ 0 sur les opérateurs imprimés n'est pas formalisé.
+4. **Aucun groupe de monodromie n'est calculé.** Ceux du §2d sont cités, non comparés.
+5. **Aucun lien avec X₃, X₄, cooper_s7, cooper_s10 ou c_10(d).** Aucun réseau n'est calculé pour les K3 n°1 et n°2. Le rang de
+   Picard 19 est cité (tier L : KNSP p. 5, Vanhove p. 38, BKV p. 27). L'identification de la famille de BKV avec le cas à masses
+   égales de Duhr repose sur la citation de Duhr (tier C) ; les variables n'ont pas été comparées.
+6. **Aucune lecture de Kodaira**, pour aucun exposant, à aucun point.
+7. **c − a² n'est pas un invariant de réseau.** Les valeurs du certificat ne se lisent pas comme des discriminants.
+8. **Transcriptions.** Celles des K3 n°1 et n°2 sont recoupées par deux sources. Celle de la banane n'a qu'une source, et son
+   contrôle par faute de frappe montre seulement qu'une erreur de ce type serait détectée.
+9. **Producteur = vérificateur** pour tout le calcul. Un seul système (SymPy) ; aucune relecture tierce.
+10. **Bibliographie.** Les références de revue (JHEP) et les droits de redistribution ne sont pas vérifiés ; voir §1.
+
+## 5. Compilation du brouillon, et essai de preuve hors dépôt
+
+**Compilation du brouillon.** Commande : `lake env lean -DmaxHeartbeats=1000000 k3_astro/PROPOSED_STATEMENTS.lean`, avec `.lake`
+lié au cache du dépôt principal. Les trois fichiers importés sont identiques à `origin/main` (vérifié par `cmp`).
+- `lean` sort en 0, sans aucun message.
+- La porte G2 (`tools/sorry_grep.py` de LeanMaster, qui ignore commentaires et chaînes) sort en 0 sur `k3_astro/`.
+- Sur une copie du dossier où j'ai ajouté un `sorry`, G2 sort en 1 : la porte sait passer au rouge.
+- Le brouillon ne contient aucun théorème : l'audit des axiomes (G3) n'a donc rien à examiner et n'a pas été lancé.
+
+**Essai de preuve, dans un fichier temporaire hors dépôt.** Il ne vaut pas preuve, et rien n'est versé : les énoncés ne sont pas
+validés, et c'est vous qui les validez.
+- Les six énoncés positifs se ferment :
+  - `Statement_K3n1_symSquare` et `Statement_K3n2_symSquare` par `⟨partner_res3 _, partner_res2 _, partner_res1 _, partner_res0 _⟩` ;
+  - les quatre énoncés de coefficients par `simp` puis `ring`.
+- N1 (D³ + 1) se ferme à partir de la définition de `symSquare`.
+- N2 (Apéry perturbé) se ferme au second essai : on dérive l'identité sur 4·P₀ et l'on obtient X = 0. Le premier essai avait
+  échoué sur une manipulation de constantes `C`, sans rapport avec l'énoncé.
+- Producteur = vérificateur ; aucune relecture tierce.
+
+---
+Generated-by: Claude Opus 5.5 | Verified-by: `k3_astro/check_k3_astro_symsquare.py` (exact, controls) ; `lake env lean` (typage
+du brouillon) | Reviewed-by: T0 N
