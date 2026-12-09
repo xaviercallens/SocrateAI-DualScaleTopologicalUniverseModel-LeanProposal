@@ -246,7 +246,7 @@ def instantons(TF, kappa, N):
         rest = kappa*Kq[m] - sum(d**3*nd[d] for d in divisors(m) if d < m)
         nd[m] = rest/m**3
     return nd, list(f[0])[:4], integral_mirror
-N7 = 30
+N7 = 50
 nd2, p2, im2 = instantons(L2_4, 4, N7)
 nd1, p1, im1 = instantons(L1_4, 16, N7)
 int2 = all(v in ZZ for v in nd2.values()); int1 = all(v in ZZ for v in nd1.values())
@@ -271,10 +271,9 @@ ctrl = {"NC1_Apery_17theta2->18theta2_is_sym2": okbad, "NC2_Apery_plus_z*theta_i
         "NC3_(10,4,63,0)_series_eq_Domb": uDbad == domb,
         "NC4_L1_4_plus_z*theta_instantons_integral_to_8": intbad,
         "NC5_L1_4_with_c=z^3(1-2^9z)_selfadjoint": sabad}
-rec("NEG_controls", "perturbed inputs must fail", "same code paths with perturbed data",
-    "CONFIRMED" if not any(ctrl.values()) else "REFUTED", details=ctrl,
-    note="CONFIRMED here means every control failed as it should")
-
+for k, v in sorted(ctrl.items()):
+    rec(k, "negative control (perturbed input): " + k, "same code path as the corresponding claim, perturbed data",
+        "REFUTED" if not v else "CONFIRMED", expected_verdict="REFUTED", control_passed=(not v))
 path = os.path.join(os.path.dirname(os.path.abspath(sys.argv[0])) if sys.argv and sys.argv[0] else '.', "INDEPENDENT_VERIFICATION.json")
 with open(path, "w") as fh:
     json.dump(out, fh, indent=1, sort_keys=True, default=lambda o: int(o) if o in ZZ else str(o)); fh.write("\n")

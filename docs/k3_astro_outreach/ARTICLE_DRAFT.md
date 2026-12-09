@@ -136,7 +136,23 @@ Picard–Fuchs operators of the scattering integrals; that is the cited works' r
 - **No monodromy group is computed.**
 - **Nothing about observables.**
 
-## 6. Reproducing
+## 6. Independent re-derivation
+
+A second agent, given only this note and the source PDFs, re-derived the claims of §§1–4 in SageMath, without access to the
+first checkers (`k3_astro/independent/verify_k3_astro.sage`, `INDEPENDENT_VERIFICATION.json`).
+
+- **Confirmed:** C0 to C7. This covers the (54)/(8) pull-back, Sym² for the four K3 operators, the forced partners, the family
+  memberships with the parameters derived, the Apéry and Domb series to order 60, the Hadamard period to order 50, the
+  self-adjointness reading including the reciprocal-c observation, and the first instanton numbers (integral to order 50).
+- **Negative controls:** five, all refuted as designed.
+- **Not re-checked:** the Riemann schemes, χ and γ, and the Lean layer.
+
+This is a second system and a second agent, not an external human review.
+
+**Normalisation remark.** The family is closed under z ↦ λz, which sends (a, b, c, d) to (λa, λb, λ²c, λ²d). The parameters
+(2, 1, 4, 0) of the 4PM K3 therefore reflect the choice z = 2w; at z = w they are (1, 1/2, 1, 0).
+
+## 7. Reproducing
 
 ```
 python3 k3_astro/check_k3_astro_symsquare.py      # exit 0

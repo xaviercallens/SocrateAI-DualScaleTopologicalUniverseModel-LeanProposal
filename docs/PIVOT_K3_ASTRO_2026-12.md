@@ -449,6 +449,26 @@ Ils compilent, et un essai de preuve hors dépôt les ferme.
 **Ce qui reste après la fusion.** Poser le tag annoté `k3-astro-statements-freeze-2026-12-09` sur le commit de fusion dans
 `main`. C'est votre acte, ou le mien sur votre « oui » explicite.
 
+## 10. Fusion, gel, vérification indépendante (9 décembre)
+
+- **Fusion de la PR #15**, sur votre « oui » explicite et unique (« Oui : fusion + tag »).
+  - Fusion en squash : commit `a12e877` sur `main`, après une CI verte sur la tête approuvée, `2432e8e`.
+  - Les échecs `pull_request` précédents venaient d'un 403 de l'API GitHub dans l'étape « Fetch ». La vérification n'avait pas
+    tourné ; la relance est passée.
+- **Gel.** Le tag annoté `k3-astro-statements-freeze-2026-12-09` est posé sur `a12e877` et poussé. Les 15 déclarations de
+  `Statements.lean` sont gelées, et verrouillées dans `docs/statement_lock.json`.
+- **Erreur de ma part.** Le commit `2432e8e` contenait des versions intermédiaires de `k3_astro/independent/` : mon
+  `git add -A k3_astro` les a prises pendant que l'agent de vérification travaillait encore. Elles sont donc dans `main`. Cette PR
+  de suite les remplace par les versions finales, et retire le fichier généré `verify_k3_astro.sage.py`. Rien de ce qui est gelé
+  n'est touché.
+- **Vérification indépendante (second agent, second système, SageMath ; sans accès à nos vérificateurs).**
+  - `sage verify_k3_astro.sage` sort en 0, et je l'ai relancé moi-même. Le JSON est identique d'une exécution à l'autre.
+  - C0 à C7 sont confirmés, et les contrôles NC1 à NC5 réfutés comme prévu.
+  - Ne sont pas revérifiés : les schémas de Riemann, χ et γ, et la couche Lean.
+  - Ce n'est pas une relecture humaine externe.
+- **Remarque de normalisation (de l'agent).** Le gabarit est fermé sous z ↦ λz, et (2, 1, 4, 0) correspond au choix z = 2w ; en
+  z = w, on a (1, ½, 1, 0). Ce choix est figé dans `k3n1_params` : c'est un choix d'échelle, sans contenu propre.
+
 ---
 Generated-by: Claude Opus 5.5 | Verified-by: `k3_astro/check_k3_astro_symsquare.py` (exact, controls) ; `lake env lean` (typage
 du brouillon) | Reviewed-by: T0 N
