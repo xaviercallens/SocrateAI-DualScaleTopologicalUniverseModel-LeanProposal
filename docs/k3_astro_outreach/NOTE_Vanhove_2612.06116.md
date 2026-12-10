@@ -42,5 +42,14 @@ The companion note (ARTICLE_DRAFT) lists everything that was not done.
 
 Would a Lean 4 file of these operator identities be useful as a supplementary artifact for the lecture notes?
 
+**Added 2026-12-10, an open-source toolbox.** The pipeline used for these checks is now a reusable, MIT-licensed
+toolbox: [TOOLBOX_REPO_URL]. From a Picard–Fuchs operator written in a small spec file, it computes the Riemann scheme,
+integrality of the series, the certified monodromy (ore_algebra balls, then exact recognition), the orbit lattice, its genus
+and its invariant overlattices, and optional Lean 4 statements for the integer arithmetic. Before release it reproduces, with
+no mismatch, our earlier certificates for five families: four with a published transcendental lattice, including the
+equal-mass banana, and one cosmological operator. Its outputs are byte-identical across runs. It does not
+identify a transcendental lattice on its own: it checks hypotheses supplied in the spec, and its recognition step is
+certified numerics, not a theorem. If you have operators you would like run through it, we would be glad to do so.
+
 With best regards,
 [owner]
