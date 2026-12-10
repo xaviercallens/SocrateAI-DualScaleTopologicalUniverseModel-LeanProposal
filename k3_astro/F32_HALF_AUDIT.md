@@ -36,3 +36,53 @@ imprimé est Γ₀(4)+, avec l'involution de Fricke W₄. Γ₀(4)+ est conjugu�
 - Côté opérateur, la forme primitive invariante du réseau d'orbite a déterminant **−8**.
 - La monodromie se conjugue à τ ↦ τ±1 et à une involution **de type W₄** sur T₄, et le réseau d'orbite est T₄ entier (indice 1).
 - Contrôles négatifs : aucune conjugaison avec une involution de type W₂ du niveau 2 (qui donnerait U ⊕ ⟨4⟩), ni au niveau 1.
+
+## Résultat (10 décembre 2026, après le calcul)
+
+**Verdict.** La prédiction est **confirmée** sur le groupe, l'indice et le déterminant.
+- Le groupe de monodromie est **Γ₀(4)+**.
+- Le réseau engendré par l'orbite du vecteur du cusp est **T₄ = U ⊕ ⟨8⟩ tout entier** (indice 1, contenu 1), avec un découpage
+  explicite.
+- La forme primitive invariante, côté opérateur, a déterminant **−8**, comme prévu.
+
+Un écart au protocole est documenté plus bas : un contrôle négatif prévu était invalide.
+
+| | |
+|---|---|
+| Série | Σ C(2n,n)³ xⁿ est annulée par l'opérateur jusqu'à l'ordre 60 (exact), PASS(60) |
+| Monodromie | `independent/f32_half_monodromy.sage` : matrices certifiées en boules (`ore_algebra`), point de base x = 1/128, base d'orbite ; 18 coefficients sur 18 reconnus comme rationnels dans leurs boules, rayon maximal 4,6·10⁻⁶² ; lacet en 1/64 : réflexion ; lacet en 0 : maximalement unipotent ; lacet en ∞ : −(maximalement unipotent), ce qui correspond aux exposants ½, ½, ½ |
+| Forme et réseau d'orbite | forme invariante unique, signature (2,1) ; réseau d'orbite = ℤ³ ; Gram primitif [[0,1,1],[1,0,−4],[1,−4,0]], det −8, Smith [8] |
+| Contrôle négatif de la reconnaissance | un facteur (2θ+1) remplacé par (3θ+1) : la reconnaissance échoue sur 5 coefficients sur 18 |
+| Liaison au modèle | `check_k3_astro_f32_half_lattice.py` (exact) : P = [[0,1,1],[−1,0,4],[0,0,1]], entière, de déterminant 1, envoie le lacet en 0 sur τ ↦ τ+1 et la réflexion sur −W₄, avec W₄ = [[0,1],[−4,0]] (Fricke) ; les 5 générateurs projectifs de Γ₀(4)+ s'écrivent comme mots explicites |
+| Réseau | orbite du cusp = T₄ entier (indice 1) ; découpage unimodulaire U ⊕ ⟨8⟩, avec Y² comme vecteur isotrope |
+| Contrôles négatifs du groupe | aucune conjugaison avec les involutions de Fricke W₂ du niveau 2 (102 candidates entières), ni avec les W₈ du niveau 8 sur U ⊕ ⟨16⟩ (102 candidates) ; un contrôle « mauvais type » au niveau 4 est vide, car Γ₀(4) n'a pas d'involution elliptique (0 candidate) |
+| Vérification croisée (τ ↦ 2τ) | Γ₀(2) agissant sur T₂ = U ⊕ ⟨4⟩, avec une involution elliptique de Γ₀(2), convient aussi : 48 conjugaisons ; l'indice y vaut 4, le contenu 2 et le det primitif −8, donc même réseau abstrait U ⊕ ⟨8⟩ |
+| Déterminisme | les deux certificats sont identiques octet pour octet sur deux exécutions (`cmp`) |
+
+**Écart au protocole (documenté, non effacé).** La prédiction (commit `d75c2b8`) prévoyait un contrôle négatif « au niveau 1 ».
+Ce contrôle est invalide pour ce groupe : Γ₀(4)+ est conjugué à Γ₀(2), qui est un sous-groupe de SL₂(ℤ), donc des conjugaisons
+au niveau 1 existent (48). Le vérificateur montre qu'elles utilisent toutes une involution elliptique de Γ₀(2) (coefficient
+inférieur gauche ±2), et qu'elles donnent le même det primitif −8 (indice 16 dans T₁ = U ⊕ ⟨2⟩, contenu 4). C'est donc une
+troisième vue du même réseau, pas un contre-exemple. Pour la quartique (Γ₀(2)+), ce contrôle était valide, parce que Γ₀(2)+
+n'est pas contenu dans SL₂(ℤ).
+
+**Seul l'invariant abstrait compte.** Selon le modèle choisi, l'indice vaut 1 (T₄, niveau 4), 4 (T₂) ou 16 (T₁). Le réseau
+primitif abstrait, U ⊕ ⟨8⟩ de déterminant −8, est le même dans les trois. Le choix du niveau 4 suit le groupe imprimé (Γ₀(4)+
+chez KLM et DHNT15).
+
+## Ce que ce module ne prouve pas
+
+- **Que T = H ⊕ ⟨8⟩ soit le réseau transcendant de la famille.** C'est l'énoncé de DHNT15 (M₄-polarisation, tier L). Nous
+  montrons que la monodromie de l'opérateur engendre exactement ce réseau dans le modèle.
+- **Que la famille 𝒳₄ de DHNT15 ait l'opérateur de KLM.** DHNT n'imprime pas d'opérateur. L'identification passe par le miroir
+  de la (2,2,2), les points singuliers 0, 1/64, ∞ et le groupe : c'est une lecture, non une citation.
+- **Le lien avec le réseau cubique centré et le fishnet 2D.** La revue relève une identité de séries (PASS(5)), qui n'est pas
+  reprise ici ; aucune affirmation physique.
+- **Une monodromie prouvée symboliquement.** C'est une reconnaissance dans des boules certifiées.
+- **Rien en Lean.** Des énoncés entiers sont proposables, sur le modèle de `PROPOSED_QUARTIC_LATTICE.lean`.
+- **Rien sur la physique** ; aucun lien avec le programme K3-DarkMatter.
+- **Producteur = vérificateur**, et aucune relecture humaine.
+
+---
+Generated-by: Claude Opus 5.5 | Verified-by: `independent/f32_half_monodromy.sage` (exit 0), `check_k3_astro_f32_half_lattice.py`
+(exit 0), both deterministic | Reviewed-by: T0 N
