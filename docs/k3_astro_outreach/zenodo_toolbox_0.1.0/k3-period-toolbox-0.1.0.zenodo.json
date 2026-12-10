@@ -1,0 +1,38 @@
+{
+ "title": "k3-period-toolbox: certified monodromy and lattice tools for K3 Picard–Fuchs operators",
+ "upload_type": "software",
+ "version": "0.1.0",
+ "license": "MIT",
+ "access_right": "open",
+ "language": "eng",
+ "creators": [
+  {
+   "name": "Callens, Xavier",
+   "affiliation": "SocrateAI Lab | SymbioticFactory Research"
+  }
+ ],
+ "description": "<p>Exploratory toolbox for the K3 surfaces that appear in Feynman integrals and cosmological correlators. Given a Picard–Fuchs operator in a JSON spec, it computes the Riemann scheme and series integrality checks (exact arithmetic, sympy), the monodromy with certified ball arithmetic (SageMath + ore_algebra) with each entry recognised as an exact rational strictly inside its ball, the orbit lattice of the point of maximal unipotent monodromy, its genus and its monodromy-invariant even overlattices, and optional Lean 4 statements for the integer arithmetic.</p><p>Its regression runs six reference specs (the equal-mass banana, the Apéry–Fermi family, the quartic mirror, 3F2(1/2,1/2,1/2), and the order-5 operator of the one-loop cosmological box of arXiv:2610.38725 in the variables Σ and s = Σ²) against certificates produced by separate scripts, and meets every recorded expectation with no mismatch. Five certificate entries (prose or pre-registration records, and checks outside the pipeline) are declared in advance as not reproduced, each with its reason in the spec.</p><p>Limits: the outputs are computations and recognitions, not theorems about the geometry; the toolbox does not identify a transcendental lattice by itself. The tools and the reference certificates were written and checked by the same author and have not been reviewed externally. The optional Lean scratch proofs have not been audited with #print axioms.</p><p>This archive is commit 478507a62c779c0df0a4112667586727bbefa5b9 of https://github.com/xaviercallens/k3-period-toolbox (git archive, zip).</p>",
+ "keywords": [
+  "K3 surfaces",
+  "Picard–Fuchs operators",
+  "monodromy",
+  "transcendental lattice",
+  "Feynman integrals",
+  "cosmological correlators",
+  "ball arithmetic",
+  "Lean 4"
+ ],
+ "notes": "Source: commit 478507a62c779c0df0a4112667586727bbefa5b9 of https://github.com/xaviercallens/k3-period-toolbox. Archive SHA-256 b31a0fd5567352bf8c0aa2be09df604b949fc63c73ebb22751161a700af2309a. Before the deposit (2026-12-10) the unpacked archive was tested without a Lean project: the seven module self-tests exit 0 except leangen, which exits 3 (SKIP: its Python checks passed, the Lean half was not run); the cosmological-box spec exits 0; run_target.py --regression --no-lean-scratch exits 0 with verdict ALL_EXPECTATIONS_MET and no mismatch (pass counts: Apéry 16, banana 29, box in s 18, box in Σ 23, 3F2 14, quartic 11; 5 entries declared not reproduced). These tests were run by the author, not by an independent party.",
+ "related_identifiers": [
+  {
+   "identifier": "https://github.com/xaviercallens/k3-period-toolbox",
+   "relation": "isSupplementTo",
+   "scheme": "url"
+  },
+  {
+   "identifier": "arXiv:2610.38725",
+   "relation": "references",
+   "scheme": "arxiv"
+  }
+ ]
+}

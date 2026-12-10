@@ -1,0 +1,10 @@
+common 0
+pfop 0
+lattice 0
+genus 0
+monodromy 0
+leangen 3
+run_target 0
+cosmo_sigma 0
+regression 0
+DONE
