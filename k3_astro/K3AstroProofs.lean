@@ -1,5 +1,5 @@
 /-
-  k3_astro/K3AstroProofs.lean — proofs of the K3-Astro statements (ten polynomial, twelve lattice) of `Statements.lean`.
+  k3_astro/K3AstroProofs.lean — proofs of the K3-Astro statements (ten polynomial, eighteen lattice) of `Statements.lean`.
 
   Each theorem's type is exactly a `Statement_*` of `K3Astro.Statements`, so a statement cannot be
   weakened here: changing one means changing `Statements.lean`, which the statement lock detects.
@@ -138,6 +138,32 @@ theorem paN_negative_form : Statements.AperyLattice.Statement_PA_negative_form :
   unfold Statements.AperyLattice.Statement_PA_negative_form Statements.AperyLattice.PA_formQ Statements.AperyLattice.PA_Ambad
   decide
 
+/-! Round 5 (2026-12-10): quartic-mirror statements PQ; finite integer computations, `decide`. -/
+
+theorem pq_monodromy_relations : Statements.QuarticLattice.Statement_PQ_monodromy_relations := by
+  unfold Statements.QuarticLattice.Statement_PQ_monodromy_relations Statements.QuarticLattice.PQ_R0 Statements.QuarticLattice.PQ_R1 Statements.QuarticLattice.PQ_Rinf
+  decide
+
+theorem pq_form_invariant : Statements.QuarticLattice.Statement_PQ_form_invariant := by
+  unfold Statements.QuarticLattice.Statement_PQ_form_invariant Statements.QuarticLattice.PQ_R0 Statements.QuarticLattice.PQ_R1 Statements.QuarticLattice.PQ_formQ
+  decide
+
+theorem pq_intertwining : Statements.QuarticLattice.Statement_PQ_intertwining := by
+  unfold Statements.QuarticLattice.Statement_PQ_intertwining Statements.QuarticLattice.PQ_R0 Statements.QuarticLattice.PQ_R1 Statements.QuarticLattice.PQ_gramT Statements.QuarticLattice.PQ_actCusp Statements.QuarticLattice.PQ_actW2 Statements.QuarticLattice.PQ_interP
+  decide
+
+theorem pq_index_one : Statements.QuarticLattice.Statement_PQ_index_one := by
+  unfold Statements.QuarticLattice.Statement_PQ_index_one Statements.QuarticLattice.PQ_formQ Statements.QuarticLattice.PQ_gramT Statements.QuarticLattice.PQ_interP
+  decide
+
+theorem pq_split_U4 : Statements.QuarticLattice.Statement_PQ_split_U4 := by
+  unfold Statements.QuarticLattice.Statement_PQ_split_U4 Statements.QuarticLattice.PQ_gramT Statements.QuarticLattice.PQ_splitT
+  decide
+
+theorem pq_negative_form : Statements.QuarticLattice.Statement_PQ_negative_form := by
+  unfold Statements.QuarticLattice.Statement_PQ_negative_form Statements.QuarticLattice.PQ_formQ Statements.QuarticLattice.PQ_R1bad
+  decide
+
 end K3Astro.Proofs
 
 #print axioms K3Astro.Proofs.K3n1_symSquare
@@ -162,3 +188,9 @@ end K3Astro.Proofs
 #print axioms K3Astro.Proofs.pa4_index_one
 #print axioms K3Astro.Proofs.pa5_split_U12
 #print axioms K3Astro.Proofs.paN_negative_form
+#print axioms K3Astro.Proofs.pq_monodromy_relations
+#print axioms K3Astro.Proofs.pq_form_invariant
+#print axioms K3Astro.Proofs.pq_intertwining
+#print axioms K3Astro.Proofs.pq_index_one
+#print axioms K3Astro.Proofs.pq_split_U4
+#print axioms K3Astro.Proofs.pq_negative_form
