@@ -33,6 +33,27 @@
 
 Aucun écart à la prédiction.
 
+## Énoncés Lean proposés (10 décembre 2026)
+
+`gen_proposed_quartic_lattice.py` écrit `PROPOSED_QUARTIC_LATTICE.lean` à partir des deux certificats. Il vérifie chaque identité
+en arithmétique exacte, et `--check` contrôle que le fichier est à jour. Tous les noms portent le préfixe `PQ_`.
+
+| Id | Énoncé |
+|---|---|
+| PQ-1 | R1 (lacet autour de 1/256) est une involution de déterminant −1 ; R0 est maximalement unipotent ; Rinf = R1·R0 est d'ordre exactement 4 |
+| PQ-2 | la forme primitive (det −4) est invariante par R0 et R1 |
+| PQ-3 | l'entrelaceur conjugue R0 à τ ↦ τ+1 et R1 à −W₂ (l'involution de Fricke) sur T = U ⊕ ⟨4⟩ |
+| PQ-4 | **indice 1** : l'entrelaceur est de déterminant 1 et est une isométrie (facteur 1) du réseau d'orbite sur T |
+| PQ-5 | découpage explicite de T en U ⊕ ⟨4⟩ |
+| PQ-N | contrôle négatif : R1 avec un coefficient modifié ne préserve pas la forme |
+
+**Vérifications faites (producteur = vérificateur).**
+- Le fichier se type-vérifie : `lake env lean`, exit 0.
+- Dans un fichier brouillon, non versé, les six énoncés se ferment par `decide`, avec uniquement propext, Classical.choice et
+  Quot.sound.
+- La variante fausse `det = 2` échoue (exit 1).
+- Ce sont des propositions : elles n'entrent dans `Statements.lean` qu'après validation par le propriétaire.
+
 ## Ce que ce module ne prouve pas
 
 - **Que T = U ⊕ ⟨4⟩ soit le réseau transcendant de la famille.** C'est l'énoncé de Smith (tier L), qui renvoie lui-même à la
@@ -45,7 +66,8 @@ Aucun écart à la prédiction.
   reconnaissance.
 - **Rien sur les couplages de la dualité hétérotique–type II** relevés par la revue chez Klemm–Lerche–Mayr, ni sur aucune autre
   quantité physique. Rien sur le programme K3-DarkMatter.
-- **Rien en Lean.** Des énoncés entiers, sur le modèle de `PROPOSED_APERY_LATTICE.lean`, sont proposables.
+- **Rien de validé ni de gelé en Lean.** Les énoncés PQ ci-dessus sont des propositions. Même prouvés, ils certifieraient
+  l'arithmétique des matrices, et non le fait qu'elles soient la monodromie de l'opérateur.
 - **Producteur = vérificateur**, et aucune relecture humaine.
 
 ---
