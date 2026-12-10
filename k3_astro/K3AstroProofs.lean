@@ -1,5 +1,5 @@
 /-
-  k3_astro/K3AstroProofs.lean — proofs of the ten K3-Astro statements of `Statements.lean`.
+  k3_astro/K3AstroProofs.lean — proofs of the K3-Astro statements (ten polynomial, twelve lattice) of `Statements.lean`.
 
   Each theorem's type is exactly a `Statement_*` of `K3Astro.Statements`, so a statement cannot be
   weakened here: changing one means changing `Statements.lean`, which the statement lock detects.
@@ -10,6 +10,7 @@
 -/
 
 import Statements
+import Mathlib.Tactic
 
 namespace K3Astro.Proofs
 
@@ -86,6 +87,57 @@ theorem banana_symSquare : Statement_banana_symSquare := by
     simp only [Int.cast_ofNat, Int.cast_zero, add_zero]
     rw [show ((4 : ℚ) / 2) = 2 by norm_num, show ((64 : ℚ) / 4) = 16 by norm_num, map_ofNat C 2, map_ofNat C 16]
 
+/-! Round 4 (2026-12-10): integer lattice statements PB (banana) and PA (Apéry). Every goal is a finite computation
+    with explicit integer 3×3 matrices; `decide` evaluates it in the kernel. -/
+
+theorem pb1_monodromy_relations : Statements.BananaLattice.Statement_PB_monodromy_relations := by
+  unfold Statements.BananaLattice.Statement_PB_monodromy_relations Statements.BananaLattice.PB_R0 Statements.BananaLattice.PB_R4 Statements.BananaLattice.PB_R16 Statements.BananaLattice.PB_Rinf
+  decide
+
+theorem pb2_form_invariant : Statements.BananaLattice.Statement_PB_form_invariant := by
+  unfold Statements.BananaLattice.Statement_PB_form_invariant Statements.BananaLattice.PB_R0 Statements.BananaLattice.PB_R4 Statements.BananaLattice.PB_R16 Statements.BananaLattice.PB_formQ
+  decide
+
+theorem pb3_split_U24 : Statements.BananaLattice.Statement_PB_split_U24 := by
+  unfold Statements.BananaLattice.Statement_PB_split_U24 Statements.BananaLattice.PB_formQ Statements.BananaLattice.PB_splitQ
+  decide
+
+theorem pb4_intertwining : Statements.BananaLattice.Statement_PB_intertwining := by
+  unfold Statements.BananaLattice.Statement_PB_intertwining Statements.BananaLattice.PB_R4 Statements.BananaLattice.PB_R16 Statements.BananaLattice.PB_Rinf Statements.BananaLattice.PB_gramT Statements.BananaLattice.PB_actCusp Statements.BananaLattice.PB_actE1 Statements.BananaLattice.PB_actE2 Statements.BananaLattice.PB_interP
+  decide
+
+theorem pb5_index_four : Statements.BananaLattice.Statement_PB_index_four := by
+  unfold Statements.BananaLattice.Statement_PB_index_four Statements.BananaLattice.PB_gramT Statements.BananaLattice.PB_interP Statements.BananaLattice.PB_subL Statements.BananaLattice.PB_interInSub Statements.BananaLattice.PB_gramSub
+  decide
+
+theorem pbN_negative_form : Statements.BananaLattice.Statement_PB_negative_form := by
+  unfold Statements.BananaLattice.Statement_PB_negative_form Statements.BananaLattice.PB_formQ Statements.BananaLattice.PB_R4bad
+  decide
+
+theorem pa1_monodromy_relations : Statements.AperyLattice.Statement_PA_monodromy_relations := by
+  unfold Statements.AperyLattice.Statement_PA_monodromy_relations Statements.AperyLattice.PA_A0 Statements.AperyLattice.PA_Am Statements.AperyLattice.PA_Ap Statements.AperyLattice.PA_Ainf
+  decide
+
+theorem pa2_form_invariant : Statements.AperyLattice.Statement_PA_form_invariant := by
+  unfold Statements.AperyLattice.Statement_PA_form_invariant Statements.AperyLattice.PA_A0 Statements.AperyLattice.PA_Am Statements.AperyLattice.PA_Ap Statements.AperyLattice.PA_formQ
+  decide
+
+theorem pa3_intertwining : Statements.AperyLattice.Statement_PA_intertwining := by
+  unfold Statements.AperyLattice.Statement_PA_intertwining Statements.AperyLattice.PA_A0 Statements.AperyLattice.PA_Am Statements.AperyLattice.PA_Ap Statements.AperyLattice.PA_gramT Statements.AperyLattice.PA_actCusp Statements.AperyLattice.PA_actE1 Statements.AperyLattice.PA_actE2 Statements.AperyLattice.PA_interP
+  decide
+
+theorem pa4_index_one : Statements.AperyLattice.Statement_PA_index_one := by
+  unfold Statements.AperyLattice.Statement_PA_index_one Statements.AperyLattice.PA_formQ Statements.AperyLattice.PA_gramT Statements.AperyLattice.PA_interP
+  decide
+
+theorem pa5_split_U12 : Statements.AperyLattice.Statement_PA_split_U12 := by
+  unfold Statements.AperyLattice.Statement_PA_split_U12 Statements.AperyLattice.PA_gramT Statements.AperyLattice.PA_splitT
+  decide
+
+theorem paN_negative_form : Statements.AperyLattice.Statement_PA_negative_form := by
+  unfold Statements.AperyLattice.Statement_PA_negative_form Statements.AperyLattice.PA_formQ Statements.AperyLattice.PA_Ambad
+  decide
+
 end K3Astro.Proofs
 
 #print axioms K3Astro.Proofs.K3n1_symSquare
@@ -98,3 +150,15 @@ end K3Astro.Proofs
 #print axioms K3Astro.Proofs.negative_control_perturbed_Apery
 #print axioms K3Astro.Proofs.banana_operator
 #print axioms K3Astro.Proofs.banana_symSquare
+#print axioms K3Astro.Proofs.pb1_monodromy_relations
+#print axioms K3Astro.Proofs.pb2_form_invariant
+#print axioms K3Astro.Proofs.pb3_split_U24
+#print axioms K3Astro.Proofs.pb4_intertwining
+#print axioms K3Astro.Proofs.pb5_index_four
+#print axioms K3Astro.Proofs.pbN_negative_form
+#print axioms K3Astro.Proofs.pa1_monodromy_relations
+#print axioms K3Astro.Proofs.pa2_form_invariant
+#print axioms K3Astro.Proofs.pa3_intertwining
+#print axioms K3Astro.Proofs.pa4_index_one
+#print axioms K3Astro.Proofs.pa5_split_U12
+#print axioms K3Astro.Proofs.paN_negative_form

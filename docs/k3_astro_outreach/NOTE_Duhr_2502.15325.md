@@ -30,12 +30,26 @@ families with the same periods. So we read no contradiction between the two. Wit
 same orbit lattice has index 16. A small point: the Σ₄ printed in (5.5) has signature (2, 4) and determinant +3, while the text
 says det Σ = −3.
 
+**Unequal masses (your §§5.3–5.6 and Table 3).** We also checked the printed Gram matrices of the unequal-mass cases in exact
+integer arithmetic:
+- **Four different masses.** Your R₄ is in GL(6, ℤ) with det 1, and R₄ᵀΣ₄R₄ is exactly the printed Gram matrix of
+  H ⊕ H ⊕ A₂(−1), as your text says. The intersection matrix of arXiv:2507.23061, eq. (3.13), is Σ₄(−1), so only the overall
+  sign differs.
+- **Table 3.** The entry for "all different" in Table 3 reads **H ⊕ H ⊕ A₂(−3)**. That lattice has |det| 27 and discriminant
+  group ℤ/3 ⊕ ℤ/9, whereas Σ₄ has |det| 3 and ℤ/3. We read this as a typo in the table, and your text's A₂(−1) as the intended
+  lattice.
+- **Three equal masses.** H ⊕ H(3) is confirmed: R₂ₐᵀΣ₂ₐR₂ₐ is exactly as printed. A small point: det R₂ₐ = −1, not 1 as the
+  text says, but R₂ₐ is still in GL(4, ℤ), so nothing changes. The Σ₃₁ of arXiv:2502.15326 maps to the same H ⊕ H(3) by
+  R₂ₐ·diag(1, 1, −1, 1).
+
 This is consistent with your remark below eq. (4.23) that the monodromy group need not equal Γ₀(n)⁺. In the same model, the full
 group, or its Fricke subgroup +6, gives index 1.
 
 **What is quoted and what is checked.** Your T = H ⊕ ⟨12⟩ is quoted, not re-derived. We show compatibility, the index and the
 group. Lean 4 statements for the integer part (the recognised matrices, the invariant form, the change of basis to
-U ⊕ ⟨24⟩, and the index-4 embedding) are proposed and not yet validated.
+U ⊕ ⟨24⟩, and the index-4 embedding) are proved in Lean 4. They depend only on the standard axioms propext, Classical.choice and
+Quot.sound. They certify the arithmetic of the matrices, not that the matrices are the monodromy. The unequal-mass checks are
+exact Python on your printed matrices; there is no Lean for them yet.
 
 With best regards,
 [owner]

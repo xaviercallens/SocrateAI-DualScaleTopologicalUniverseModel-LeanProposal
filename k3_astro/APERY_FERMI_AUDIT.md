@@ -39,7 +39,7 @@ réseau d'orbite, où les trois générateurs sont entiers.
 - Le fichier se type-vérifie : `lake env lean`, exit 0. Contrôle négatif : une erreur de type injectée donne exit 1.
 - Dans un fichier brouillon non versé, les six énoncés se ferment par `decide`. Leurs axiomes sont uniquement propext,
   Classical.choice et Quot.sound. Contrôle négatif : la variante fausse `interP.det = 2` échoue.
-- Ces preuves n'entreront dans le dépôt qu'après validation des énoncés par le propriétaire.
+- Validés le 10 décembre 2026 : ces preuves sont maintenant dans `K3AstroProofs.lean`.
 
 **Comparaison avec la banane.** Pour la banane, l'image du réseau d'orbite est d'indice 4, avec une forme divisible par 2 (PB-5).
 Pour Apéry, c'est une isométrie sur T : la différence entre les deux familles tient en un déterminant.
@@ -55,9 +55,10 @@ Pour Apéry, c'est une isométrie sur T : la différence entre les deux familles
   l'a lu que sur un OCR de mauvaise qualité. Je n'ai pas comparé ce groupe à Γ₀(6)+6 ; les conventions sont à vérifier.
 - **Une monodromie prouvée symboliquement.** Les matrices sont reconnues comme rationnelles dans des boules certifiées ; c'est une
   étape de reconnaissance.
-- **Rien de gelé ni de prouvé dans le dépôt en Lean.** Six énoncés entiers sont proposés dans `PROPOSED_APERY_LATTICE.lean`
-  (voir ci-dessous). Ce sont des `def … : Prop` non validés, et `Statements.lean` n'est pas touché. Une fois prouvés, ils
-  certifieraient l'arithmétique de ces matrices, et non le fait qu'elles soient la monodromie de l'opérateur.
+- **Gel non encore posé.** Les six énoncés PA ont été validés par le propriétaire le 10 décembre 2026. Ils sont versés dans
+  `Statements.lean` (préfixe PA_), prouvés dans `K3AstroProofs.lean` par `decide`, et verrouillés dans
+  `docs/statement_lock.json`. Le gel attend un tag annoté posé sur son oui. Ils certifient l'arithmétique des matrices, et non le
+  fait qu'elles soient la monodromie de l'opérateur.
 - **Rien sur la physique** ; aucun lien avec le programme K3-DarkMatter.
 - **Producteur = vérificateur**, et aucune relecture humaine.
 
