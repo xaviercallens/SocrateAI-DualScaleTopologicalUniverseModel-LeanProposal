@@ -18,6 +18,12 @@
   `k3-astro-statements-freeze-2026-12-09` on the merge commit of PR #15 in `main` — the owner's act.
   After the freeze, an agent may change proofs and docstrings, never a declaration here.
 
+  ROUND 4 (2026-12-10). Twelve integer lattice statements (PB-1..5, PB-N banana; PA-1..5, PA-N Apéry) and their
+  27 matrix definitions, validated by the owner on 2026-12-10 ("Oui va pour 1, 2, 3 et 4", item 2), added in the
+  namespaces `BananaLattice` / `AperyLattice` with PB_ / PA_ name prefixes. Locked in `docs/statement_lock.json`
+  (39 additions, nothing changed). Their freeze is completed only by a new annotated tag set on the owner's yes;
+  the 2026-12-09 tag covers the first fifteen declarations only.
+
   Statements are `def … : Prop`; proofs live in `k3_astro/K3AstroProofs.lean`. This file contains no
   `theorem`, no `sorry`, no `axiom`. It is not imported by `Agora.lean`; the lakefile is unchanged
   (build: `k3_astro/build_k3_astro.sh`).
@@ -33,6 +39,8 @@
 
 import Agora.SymSquare
 import Agora.Sequences.PartnerOperators
+import Mathlib.LinearAlgebra.Matrix.Notation
+import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
 namespace K3Astro.Statements
 
@@ -164,5 +172,140 @@ def Statement_banana_symSquare : Prop :=
   partnerP2 banana_params = 1 - 20 * X + 64 * X ^ 2 ∧
   partnerP1 banana_params = -10 * X + 64 * X ^ 2 ∧
   partnerP0 banana_params = -2 * X + 16 * X ^ 2
+
+/-! ## Round 4 (2026-12-10): integer lattice statements, validated by the owner ("Oui va pour … 2", 2026-12-10)
+
+Copied verbatim from `k3_astro/PROPOSED_BANANA_LATTICE.lean` (PB, generator `gen_proposed_banana_lattice.py`) and
+`k3_astro/PROPOSED_APERY_LATTICE.lean` (PA, generator `gen_proposed_apery_lattice.py`); only the namespaces differ and every name carries a PB_ / PA_ prefix
+(the statement lock keys declarations by short name; without the prefix ten banana/Apéry names would collide).
+They certify the ARITHMETIC of matrices read from the certificates. That these matrices ARE the monodromy of the
+operators (recognition in certified balls), that the model elements generate Γ₀(6)+3 / Γ₀(6)+6 (explicit words),
+and that T is the transcendental lattice (Duhr; Peters–Stienstra) are NOT in Lean (Tier X / Tier L).
+Not frozen until the owner's tag. -/
+
+namespace BananaLattice
+
+open Matrix
+
+/-- Recognised monodromy around t = 0 (MUM point), orbit basis. -/
+def PB_R0 : Matrix (Fin 3) (Fin 3) ℤ := !![1, -15, -36; 0, 5, 16; 0, -1, -3]
+/-- Recognised monodromy around t = 4 (a reflection). -/
+def PB_R4 : Matrix (Fin 3) (Fin 3) ℤ := !![0, 1, 7; 1, 0, -7; 0, 0, 1]
+/-- Recognised monodromy around t = 16 (a reflection). -/
+def PB_R16 : Matrix (Fin 3) (Fin 3) ℤ := !![0, 1, 1; 0, 1, 0; 1, -1, 0]
+/-- Loop around t = ∞ (z = 0), the second MUM point: the product of the three loops in the order ['0', '4', '16'] (or its inverse,
+    as the generator found), written out. -/
+def PB_Rinf : Matrix (Fin 3) (Fin 3) ℤ := !![10, -18, -9; 5, -8, -3; -2, 3, 1]
+/-- The invariant symmetric bilinear form, orbit basis (unique up to scale; signature (2,1), det −24). -/
+def PB_formQ : Matrix (Fin 3) (Fin 3) ℤ := !![0, 1, 4; 1, 0, -3; 4, -3, 0]
+/-- Unimodular change of basis (columns f, e, w) splitting `PB_formQ` as U ⊕ ⟨24⟩. -/
+def PB_splitQ : Matrix (Fin 3) (Fin 3) ℤ := !![1, -99, 69; 0, -11, 4; 0, 3, -1]
+
+/-- Model of T = U ⊕ ⟨12⟩ (binary forms 6x·X² + 12z·XY + y·Y², norm 12z² − 2xy). -/
+def PB_gramT : Matrix (Fin 3) (Fin 3) ℤ := !![0, -1, 0; -1, 0, 0; 0, 0, 12]
+/-- Model action of τ ↦ τ + 1 on T. -/
+def PB_actCusp : Matrix (Fin 3) (Fin 3) ℤ := !![1, 0, 0; 6, 1, 12; 1, 0, 1]
+/-- Model action of the W₃-type involution e₁ = [[-15, 38], [-6, 15]] on T. -/
+def PB_actE1 : Matrix (Fin 3) (Fin 3) ℤ := !![75, 2, 60; 2888, 75, 2280; -190, -5, -151]
+/-- Model action of the W₃-type involution e₂ = [[-27, 61], [-12, 27]] on T. -/
+def PB_actE2 : Matrix (Fin 3) (Fin 3) ℤ := !![243, 8, 216; 7442, 243, 6588; -549, -18, -487]
+/-- The intertwiner (operator side → T), denominators cleared (factor 8). -/
+def PB_interP : Matrix (Fin 3) (Fin 3) ℤ := !![1, -3, -3; 24, -98, -128; -2, 7, 8]
+/-- The sublattice of T reached from the orbit lattice (columns; |det| = 4). -/
+def PB_subL : Matrix (Fin 3) (Fin 3) ℤ := !![1, 0, 0; 0, 2, 0; 0, 1, 2]
+/-- `PB_interP` in the basis of `PB_subL`, divided by 1 (a unimodular matrix: `PB_interP` maps ℤ³ onto 1·PB_subL·ℤ³). -/
+def PB_interInSub : Matrix (Fin 3) (Fin 3) ℤ := !![1, -3, -3; 12, -49, -64; -7, 28, 36]
+/-- Half of the form of T restricted to `PB_subL`. -/
+def PB_gramSub : Matrix (Fin 3) (Fin 3) ℤ := !![0, -1, 0; -1, 6, 12; 0, 12, 24]
+/-- Negative control: PB_R4 with one entry changed. -/
+def PB_R4bad : Matrix (Fin 3) (Fin 3) ℤ := !![0, 1, 8; 1, 0, -7; 0, 0, 1]
+
+/-- PROPOSED PB-1: the recognised matrices satisfy the monodromy relations: PB_R4, PB_R16 involutions; PB_R0 and PB_Rinf maximally
+    unipotent (cube of (R − 1) zero, square not zero). -/
+def Statement_PB_monodromy_relations : Prop :=
+  PB_R4 * PB_R4 = 1 ∧ PB_R16 * PB_R16 = 1 ∧ (PB_R0 - 1) ^ 3 = 0 ∧ (PB_R0 - 1) ^ 2 ≠ 0 ∧ (PB_Rinf - 1) ^ 3 = 0 ∧ (PB_Rinf - 1) ^ 2 ≠ 0
+
+/-- PROPOSED PB-2: the bilinear form `PB_formQ` is invariant under the three generators. -/
+def Statement_PB_form_invariant : Prop :=
+  PB_R0ᵀ * PB_formQ * PB_R0 = PB_formQ ∧ PB_R4ᵀ * PB_formQ * PB_R4 = PB_formQ ∧ PB_R16ᵀ * PB_formQ * PB_R16 = PB_formQ
+
+/-- PROPOSED PB-3: integral change of basis to U ⊕ ⟨24⟩. -/
+def Statement_PB_split_U24 : Prop :=
+  PB_splitQᵀ * PB_formQ * PB_splitQ = !![0, 1, 0; 1, 0, 0; 0, 0, 24] ∧ PB_splitQ.det = -1
+
+/-- PROPOSED PB-4: the intertwiner conjugates the monodromy to Γ₀(6)+3 acting on T (reflections up to the central −1). -/
+def Statement_PB_intertwining : Prop :=
+  PB_interP * PB_Rinf = PB_actCusp * PB_interP ∧ PB_interP * PB_R16 = -(PB_actE1 * PB_interP) ∧ PB_interP * PB_R4 = -(PB_actE2 * PB_interP) ∧
+  PB_actE1ᵀ * PB_gramT * PB_actE1 = PB_gramT ∧ PB_actE2ᵀ * PB_gramT * PB_actE2 = PB_gramT ∧ PB_actCuspᵀ * PB_gramT * PB_actCusp = PB_gramT
+
+/-- PROPOSED PB-5: the image of the orbit lattice is 1·PB_subL, PB_subL has index 4 in T, and the form of T on PB_subL is twice
+    `PB_gramSub`, of determinant −24 (i.e. 2·(U ⊕ ⟨24⟩) up to isometry). -/
+def Statement_PB_index_four : Prop :=
+  PB_interP = (1 : ℤ) • (PB_subL * PB_interInSub) ∧ PB_interInSub.det = 1 ∧ PB_subL.det = 4 ∧
+  PB_subLᵀ * PB_gramT * PB_subL = (2 : ℤ) • PB_gramSub ∧ PB_gramSub.det = -24
+
+/-- PROPOSED PB-N (negative control): a matrix that does not preserve the form — PB_R4 with one entry changed. -/
+def Statement_PB_negative_form : Prop := PB_R4badᵀ * PB_formQ * PB_R4bad ≠ PB_formQ
+
+end BananaLattice
+
+namespace AperyLattice
+
+open Matrix
+
+/-- Recognised monodromy around z = 0 (MUM point), in a Z-basis of the orbit lattice. -/
+def PA_A0 : Matrix (Fin 3) (Fin 3) ℤ := !![-359, -246, -450; 100, 66, 125; 236, 163, 296]
+/-- Recognised monodromy around z = 17 − 12√2 (a reflection). -/
+def PA_Am : Matrix (Fin 3) (Fin 3) ℤ := !![196, 125, 245; -78, -49, -98; -117, -75, -146]
+/-- Recognised monodromy around z = 17 + 12√2 (a reflection). -/
+def PA_Ap : Matrix (Fin 3) (Fin 3) ℤ := !![4, 5, 5; 0, 1, 0; -3, -5, -4]
+/-- Loop around z = ∞ (second MUM point): product of the three loops in the order ['0', 'zm', 'zp'], later loops on the left. -/
+def PA_Ainf : Matrix (Fin 3) (Fin 3) ℤ := !![-71, -54, -90; -26, -20, -33; 74, 57, 94]
+/-- The invariant symmetric bilinear form on the orbit lattice, primitive (det −12). -/
+def PA_formQ : Matrix (Fin 3) (Fin 3) ℤ := !![8, -7, 5; -7, -12, -12; 5, -12, 0]
+
+/-- Model of T = U ⊕ ⟨12⟩ (binary forms 6x·X² + 12z·XY + y·Y², norm 12z² − 2xy). -/
+def PA_gramT : Matrix (Fin 3) (Fin 3) ℤ := !![0, -1, 0; -1, 0, 0; 0, 0, 12]
+/-- Model action of τ ↦ τ + 1 on T. -/
+def PA_actCusp : Matrix (Fin 3) (Fin 3) ℤ := !![1, 0, 0; 6, 1, 12; 1, 0, 1]
+/-- Model action of the W₆-type involution e₁ = [[0, 1], [-6, 0]] on T. -/
+def PA_actE1 : Matrix (Fin 3) (Fin 3) ℤ := !![0, 1, 0; 1, 0, 0; 0, 0, -1]
+/-- Model action of the W₆-type involution e₂ = [[-12, 5], [-30, 12]] on T. -/
+def PA_actE2 : Matrix (Fin 3) (Fin 3) ℤ := !![24, 25, 120; 25, 24, 120; -10, -10, -49]
+/-- The intertwiner (orbit lattice → T), scaled to be integral and primitive. -/
+def PA_interP : Matrix (Fin 3) (Fin 3) ℤ := !![-20, -13, -25; -19, -12, -24; 8, 5, 10]
+/-- Basis of T (columns) splitting its form as U ⊕ ⟨12⟩. -/
+def PA_splitT : Matrix (Fin 3) (Fin 3) ℤ := !![0, -1, 0; 1, -384, 96; 0, -8, 1]
+/-- Negative control: PA_Am with one entry changed. -/
+def PA_Ambad : Matrix (Fin 3) (Fin 3) ℤ := !![196, 125, 246; -78, -49, -98; -117, -75, -146]
+
+/-- PROPOSED PA-1: monodromy relations: PA_Am, PA_Ap involutions of determinant −1; PA_A0 and PA_Ainf maximally unipotent. -/
+def Statement_PA_monodromy_relations : Prop :=
+  PA_Am * PA_Am = 1 ∧ PA_Ap * PA_Ap = 1 ∧ PA_Am.det = -1 ∧ PA_Ap.det = -1 ∧
+  (PA_A0 - 1) ^ 3 = 0 ∧ (PA_A0 - 1) ^ 2 ≠ 0 ∧ (PA_Ainf - 1) ^ 3 = 0 ∧ (PA_Ainf - 1) ^ 2 ≠ 0
+
+/-- PROPOSED PA-2: `PA_formQ` is invariant under the three generators and has determinant −12. -/
+def Statement_PA_form_invariant : Prop :=
+  PA_A0ᵀ * PA_formQ * PA_A0 = PA_formQ ∧ PA_Amᵀ * PA_formQ * PA_Am = PA_formQ ∧ PA_Apᵀ * PA_formQ * PA_Ap = PA_formQ ∧ PA_formQ.det = -12
+
+/-- PROPOSED PA-3: the intertwiner conjugates the monodromy to Γ₀(6)+6 acting on T (reflections up to the central −1),
+    and the three model elements preserve the form of T. -/
+def Statement_PA_intertwining : Prop :=
+  PA_interP * PA_A0 = PA_actCusp * PA_interP ∧ PA_interP * PA_Am = (-(PA_actE1 * PA_interP)) ∧ PA_interP * PA_Ap = (-(PA_actE2 * PA_interP)) ∧
+  PA_actE1ᵀ * PA_gramT * PA_actE1 = PA_gramT ∧ PA_actE2ᵀ * PA_gramT * PA_actE2 = PA_gramT ∧ PA_actCuspᵀ * PA_gramT * PA_actCusp = PA_gramT
+
+/-- PROPOSED PA-4 (index 1): the intertwiner is unimodular and carries `PA_formQ` to 1·(form of T); hence the orbit lattice
+    with its primitive form is isometric to T = U ⊕ ⟨12⟩ (up to the sign/scale 1). -/
+def Statement_PA_index_one : Prop :=
+  PA_interP.det = 1 ∧ PA_interPᵀ * PA_gramT * PA_interP = (1 : ℤ) • PA_formQ
+
+/-- PROPOSED PA-5: explicit splitting of T as U ⊕ ⟨12⟩. -/
+def Statement_PA_split_U12 : Prop :=
+  PA_splitTᵀ * PA_gramT * PA_splitT = !![0, 1, 0; 1, 0, 0; 0, 0, 12] ∧ PA_splitT.det = 1
+
+/-- PROPOSED PA-N (negative control): PA_Am with one entry changed does not preserve the form. -/
+def Statement_PA_negative_form : Prop := PA_Ambadᵀ * PA_formQ * PA_Ambad ≠ PA_formQ
+
+end AperyLattice
 
 end K3Astro.Statements
