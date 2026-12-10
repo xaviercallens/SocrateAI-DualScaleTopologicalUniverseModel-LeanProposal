@@ -164,4 +164,19 @@ de `SELECTOR.md` §3. Il ne devrait donc pas déclencher ce repli mécaniquement
   - la réduction de Harvey–Moore à la forme de DKL.
 - **Il ne modifie pas `SELECTOR.md`.**
 
+## Addendum 2026-12-10 — choix du propriétaire
+
+À la liste de décisions du 2026-12-10, qui recommandait les candidats (c) et (e), le propriétaire a répondu « Va y ». Ces deux
+candidats sont donc **retenus** pour l'étape 1 :
+- **(c)** isométries de Hodge de T, avec les deux conditions de relèvement du §3.1 ;
+- **(e)** vides de flux de M-théorie sur K3×K3.
+
+**Rien n'a été calculé**, pour deux raisons :
+- la règle cooper_s10 interdit toute conclusion sur X₃/X₄ ;
+- le critère d'échec de `SELECTOR.md` §3 n'est ni rempli ni gelé.
+
+**Étape suivante, qui demande une décision séparée.** Reporter ce choix dans `SELECTOR.md` §3 (par une PR sur K3-DarkMatter),
+puis le faire geler sous tag par T0. Avant ce gel, il faut encore fixer, pour chaque candidat : le cadre, le repère, le statut
+« horizon ou vide » et ce qui est déjà connu (R4).
+
 Generated-by: Claude Sonnet 5.5 (2026-12-10), citations (L) vérifiées par un agent dans les sources | Verified-by: relecture des certificats et des emplacements cités | Reviewed-by: T0 N

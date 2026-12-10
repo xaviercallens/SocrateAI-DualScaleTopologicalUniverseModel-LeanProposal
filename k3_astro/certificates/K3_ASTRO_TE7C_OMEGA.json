@@ -1,0 +1,50 @@
+{
+ "certificate": "K3_ASTRO_TE7C_OMEGA",
+ "prereg_tag": "prereg/te7c-omega-2026-12-10-amend1",
+ "prereg_commit": "034347b40d27e5762fbbfd4969317fa929dbf196",
+ "script_blob": "303a6a4df1262b2c1ff0b30fc9fc2688f70ae059",
+ "work_dps": 340,
+ "fit_dps": 150,
+ "confirm_dps": 300,
+ "height": 1000000,
+ "E1": {
+  "omega_computed_60": "21.4444295139357745195031667653426555729153504354086462420891",
+  "omega_printed": "21.4444295139357745195031667653426556",
+  "abs_diff": "2.7085e-35",
+  "threshold": "5e-35",
+  "verdict": "contrôle positif réussi"
+ },
+ "last_step_written": "final",
+ "E2": {
+  "abs_diff_at_1/2304": "7.056e-331",
+  "verdict": "identifié",
+  "negative_control_abs_diff_at_1/2305": "4.9746e-6",
+  "negative_control_behaved": true
+ },
+ "E3": {
+  "s_60": "1.22474487139158904909864203735294569598297374032833506421635",
+  "verdict": "identifié",
+  "s2": "3/2",
+  "residual": "0.0",
+  "negative_controls": {
+   "1/2000": {
+    "verdict": "non identifié",
+    "s2": null
+   },
+   "1/3000": {
+    "verdict": "non identifié",
+    "s2": null
+   }
+  },
+  "negative_controls_behaved": true,
+  "internal_roundtrip_control": {
+   "s0^2": "2",
+   "x0_30": "0.00013637066697500473034927297835",
+   "verdict": "identifié",
+   "s2": "2/1",
+   "note": "code-path control only; no CM point established by a source is used"
+  }
+ },
+ "controls_ok": true,
+ "tier": "N (numerical identification with digit margin), producer = verifier"
+}
