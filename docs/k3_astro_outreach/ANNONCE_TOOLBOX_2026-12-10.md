@@ -8,7 +8,7 @@ lengths: a short post (social or mailing list) and a paragraph for a mailing lis
 > Open-source toolbox for K3 periods in Feynman integrals and cosmological correlators. Give it a Picard–Fuchs operator:
 > it returns the Riemann scheme, certified monodromy (ball arithmetic, exact recognition), the orbit lattice, its genus,
 > the invariant overlattices, and optional Lean 4 statements. Worked example: the order-5 operator of the one-loop
-> cosmological box (arXiv:2610.38725). MIT. https://github.com/xaviercallens/k3-period-toolbox
+> cosmological box (arXiv:2610.38725). MIT. https://github.com/xaviercallens/k3-period-toolbox — DOI 10.5281/zenodo.25065904
 
 ## Paragraph
 
@@ -22,7 +22,7 @@ lengths: a short post (social or mailing list) and a paragraph for a mailing lis
 > mirror, ₃F₂(½,½,½), and the order-5 operator 𝓛₅ of the one-loop cosmological box of McCune and Schwartz. For 𝓛₅, no
 > source prints the transcendental lattice; the toolbox narrows it to five candidates under two stated assumptions, and does
 > not identify it. Limits are listed in the README under "What this toolbox does not prove". Operators from your own work
-> are welcome: https://github.com/xaviercallens/k3-period-toolbox.
+> are welcome: https://github.com/xaviercallens/k3-period-toolbox (archived version 0.1.0: https://doi.org/10.5281/zenodo.25065904).
 
 ## Checklist before posting
 
@@ -31,6 +31,7 @@ lengths: a short post (social or mailing list) and a paragraph for a mailing lis
 - [x] The repository URL is filled in here and in the three notes.
 - [ ] The McCune–Schwartz note has been sent before the post, or the owner has decided against sending it, so that they
       do not first learn of the analysis of their operator from a public post.
-- [ ] The DOI is in the post only if Zenodo has been published (second yes).
+- [x] Zenodo published 2026-12-10 after the owner's second yes: DOI 10.5281/zenodo.25065904 (record 25065904, concept
+      10.5281/zenodo.25065903), archive of commit 478507a of the dedicated repository. The DOI is now in both versions above.
 
 Generated-by: Claude Opus 5.5 | Reviewed-by: T0 N

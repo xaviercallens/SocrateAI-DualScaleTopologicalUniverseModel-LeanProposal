@@ -13,7 +13,7 @@ Lean 4 et un article pour les aider et créer un premier lien."
 | `NOTE_BKV_1406.2664.md` | Bloch, Kerr, Vanhove | (2.2.2) is the Domb member after t = 1/z, y = z·F; integral partner series to order 60 |
 | `NOTE_McCune_Schwartz_2610.38725.md` | McCune, Schwartz | certified monodromy of 𝓛₅, orbit lattice U ⊕ ⟨−4⟩² ⊕ ⟨8⟩, five candidates for T under two stated assumptions (tier X), and the open-source toolbox |
 | `ANNONCE_TOOLBOX_2026-12-10.md` | public post (owner posts) | short and long announcement of the toolbox, with a checklist before posting |
-| `ZENODO_DRAFT_k3-period-toolbox.json` | Zenodo (owner publishes, second yes) | metadata for a DOI of the dedicated repository https://github.com/xaviercallens/k3-period-toolbox; not published |
+| `ZENODO_DRAFT_k3-period-toolbox.json` | Zenodo (owner publishes, second yes) | earlier metadata draft; **published 2026-12-10** as DOI 10.5281/zenodo.25065904 (see `zenodo_toolbox_0.1.0/`) |
 
 **Rules for these drafts.**
 - Nothing is sent, posted or submitted without the owner's explicit yes.
