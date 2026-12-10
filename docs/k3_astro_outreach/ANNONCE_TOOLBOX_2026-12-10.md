@@ -8,7 +8,7 @@ lengths: a short post (social or mailing list) and a paragraph for a mailing lis
 > Open-source toolbox for K3 periods in Feynman integrals and cosmological correlators. Give it a Picard–Fuchs operator:
 > it returns the Riemann scheme, certified monodromy (ball arithmetic, exact recognition), the orbit lattice, its genus,
 > the invariant overlattices, and optional Lean 4 statements. Worked example: the order-5 operator of the one-loop
-> cosmological box (arXiv:2610.38725). MIT. [TOOLBOX_REPO_URL]
+> cosmological box (arXiv:2610.38725). MIT. https://github.com/xaviercallens/k3-period-toolbox
 
 ## Paragraph
 
@@ -22,12 +22,13 @@ lengths: a short post (social or mailing list) and a paragraph for a mailing lis
 > mirror, ₃F₂(½,½,½), and the order-5 operator 𝓛₅ of the one-loop cosmological box of McCune and Schwartz. For 𝓛₅, no
 > source prints the transcendental lattice; the toolbox narrows it to five candidates under two stated assumptions, and does
 > not identify it. Limits are listed in the README under "What this toolbox does not prove". Operators from your own work
-> are welcome: [TOOLBOX_REPO_URL].
+> are welcome: https://github.com/xaviercallens/k3-period-toolbox.
 
 ## Checklist before posting
 
-- [ ] The dedicated repository exists, and its README_EN quickstart runs from a clean clone.
-- [ ] The repository URL replaces [TOOLBOX_REPO_URL] here and in the three notes.
+- [x] The dedicated repository exists (https://github.com/xaviercallens/k3-period-toolbox, created 2026-12-10), and a
+      fresh clone passes every self-test and the regression (exit 0; leangen 3 = SKIP without a Lean project).
+- [x] The repository URL is filled in here and in the three notes.
 - [ ] The McCune–Schwartz note has been sent before the post, or the owner has decided against sending it, so that they
       do not first learn of the analysis of their operator from a public post.
 - [ ] The DOI is in the post only if Zenodo has been published (second yes).

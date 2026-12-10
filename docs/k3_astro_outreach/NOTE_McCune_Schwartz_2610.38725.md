@@ -37,7 +37,7 @@ prints T for the box. Your paper gives only the rank, so the index of L in T is 
 monodromy matrices is certified numerics followed by exact recognition, not a theorem. We make no statement about the
 physics of the wavefunction.
 
-**The toolbox.** The pipeline is now a reusable, MIT-licensed toolbox: [TOOLBOX_REPO_URL]. From an operator written in a
+**The toolbox.** The pipeline is now a reusable, MIT-licensed toolbox: https://github.com/xaviercallens/k3-period-toolbox. From an operator written in a
 small spec file, it computes:
 - the Riemann scheme;
 - integrality of the series;
