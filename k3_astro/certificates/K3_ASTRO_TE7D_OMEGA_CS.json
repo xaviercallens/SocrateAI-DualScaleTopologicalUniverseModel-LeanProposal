@@ -1,0 +1,82 @@
+{
+ "certificate": "K3_ASTRO_TE7D_OMEGA_CS",
+ "prereg_tag": "prereg/te7d-omega-chowla-selberg-2026-12-10",
+ "prereg_commit": "8be89bca59c8e834e17a4fd9095ac6f51372a7c9",
+ "script_blob": "a6f08f22f45f7479803e864cf75ecf3741d97169",
+ "work_dps": 460,
+ "fit_dps": 150,
+ "confirm_dps": 400,
+ "degree": 8,
+ "maxcoeff": 100000000,
+ "d_list": [
+  -3,
+  -4,
+  -7,
+  -8,
+  -11,
+  -15,
+  -19,
+  -20,
+  -23,
+  -24
+ ],
+ "controls": {
+  "positive_control": {
+   "value_40": "1.180340599016096226045337940558488587234",
+   "confirmed_hits": [
+    {
+     "d": -4,
+     "h": 1,
+     "w": 4,
+     "pi_exponent": "6/2",
+     "poly_high_to_low": [
+      -4,
+      1
+     ],
+     "confirmed": true,
+     "relative_residual": "0.0",
+     "y_40": "0.25"
+    }
+   ],
+   "unconfirmed_hits": 0,
+   "behaved": true
+  },
+  "negative_control": {
+   "value_40": "1.004879662092264279875102779296849281749",
+   "confirmed_hits": [],
+   "unconfirmed_hits": 0,
+   "behaved": true
+  }
+ },
+ "controls_ok": true,
+ "last_step_written": "final",
+ "target": {
+  "F_60": "1.00544718381158739615531550246340264277249760420030111614737",
+  "confirmed_hits": [
+   {
+    "d": -24,
+    "h": 2,
+    "w": 2,
+    "pi_exponent": "12/2",
+    "poly_high_to_low": [
+     -384,
+     1
+    ],
+    "confirmed": true,
+    "relative_residual": "0.0",
+    "y_40": "0.002604166666666666666666666666666666666667"
+   }
+  ],
+  "unconfirmed_hits": 0,
+  "verdict": "identifié",
+  "fields_identified": [
+   -24
+  ],
+  "expected_field_declared": -24
+ },
+ "skipped": {
+  "outside_cauchy_bound": 575,
+  "pslq_value_error": 0
+ },
+ "tier": "N (numerical identification with digit margin), producer = verifier"
+}
