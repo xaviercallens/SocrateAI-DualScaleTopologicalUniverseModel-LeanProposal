@@ -104,6 +104,37 @@ rang 3, 𝓛₅ en a un de rang 5.
 - Producteur = vérificateur.
 - Aucune affirmation ne change de tier.
 
+## Amendement 1 (2026-12-10) — correction d'un blocage, à l'aveugle
+
+**Ce qui s'est passé.** Le premier lancement, au tag `prereg/te7c-omega-2026-12-10` (commit `1cb88e8`), a atteint la limite de
+temps de 3000 s (code de sortie 124). Il n'a rien écrit ni rien affiché : le script ne sortait ses résultats qu'à la fin. **Aucun
+résultat sur la cible n'a été vu.**
+
+**Cause.** Dans le contrôle interne aller-retour, `mp.findroot` utilisait le solveur par défaut (sécante) avec un seul point de
+départ. Il place alors son second point en x₀ + 0.25 (source de mpmath, `calculus/optimization.py` : « x1 defaults to
+x0 + 0.25 »). C'est hors du rayon 1/256 de la série Π₀, qui ne converge plus : la boucle ne se termine pas.
+
+**Ce qui change**, uniquement dans le script :
+- un garde-fou dans `quartic_frobenius`, qui refuse tout x hors de (0, 1/256) ;
+- dans l'aller-retour, un solveur à encadrement (`anderson`) sur [1/20000, 1/5000], après une vérification explicite du
+  changement de signe ;
+- l'écriture du certificat après chaque étape, pour qu'un échec soit localisé et que les résultats déjà obtenus ne soient pas
+  perdus ;
+- deux contrôles de plus dans `--self-test`, sur des entrées sans rapport avec Ω : l'aller-retour à s₀² = 2, et le garde-fou à
+  x = 1/200, qui doit lever une erreur ;
+- `PREREG_TAG` pointe désormais vers le nouveau tag.
+
+**Ce qui ne change pas :** les données d'entrée, les hypothèses E1 à E3, les seuils, les contrôles, les règles de verdict et la
+lecture fixée d'avance.
+
+**Seule inférence possible sur la cible.** L'endroit du blocage est déduit, pas observé. Si le blocage a bien eu lieu dans
+l'aller-retour, le script avait dépassé la branche d'arrêt de E1, ce qui voudrait dire que le contrôle positif n'a pas échoué.
+On ne peut rien en déduire sur E2 ni sur E3.
+
+**Gel.** L'amendement est gelé par le tag annoté `prereg/te7c-omega-2026-12-10-amend1`. Le tag d'origine est conservé tel quel.
+
+**Avant ce tag**, `--self-test` sort à 0 avec ses sept contrôles, et `--run` refuse avec le code de sortie 2.
+
 ## Ce que ce module ne prouve pas
 
 - Rien sur la famille de 𝓛₅, sur le K3 de la boîte, sur la matière noire, ni sur X₃ ou X₄.

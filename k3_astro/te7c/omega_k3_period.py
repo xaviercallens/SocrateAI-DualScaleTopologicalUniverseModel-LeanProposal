@@ -24,7 +24,7 @@ import sys
 
 import mpmath as mp
 
-PREREG_TAG = "prereg/te7c-omega-2026-12-10"
+PREREG_TAG = "prereg/te7c-omega-2026-12-10-amend1"   # amendment 1: see the pre-registration, section "Amendement 1"
 REL = "k3_astro/te7c/omega_k3_period.py"
 OMEGA_PRINTED = "21.4444295139357745195031667653426556"     # appB_box.tex:232, 36 significant digits
 HEIGHT = 10**6            # PSLQ coefficient bound
@@ -46,7 +46,10 @@ def hyp2f1_series(a, b, c, z, tol):
 
 def quartic_frobenius(x, tol):
     """Pi0 = sum c_n x^n, Pi1 = Pi0 log x + sum c_n 4(H_{4n} - H_n) x^n, c_n = (4n)!/(n!)^4:
-    the Frobenius pair at x = 0 of theta^3 - 4x(4theta+1)(4theta+2)(4theta+3) (toolbox target quartic_mirror)."""
+    the Frobenius pair at x = 0 of theta^3 - 4x(4theta+1)(4theta+2)(4theta+3) (toolbox target quartic_mirror).
+    Amendment 1: refuses any x outside (0, 1/256), where the series diverges (the first run hung there)."""
+    if not (0 < x < mp.mpf(1)/256):
+        raise ValueError(f"quartic_frobenius: x = {mp.nstr(x, 10)} outside (0, 1/256)")
     p0, p1r = mp.mpf(0), mp.mpf(0)
     c, H4, H1, n = mp.mpf(1), mp.mpf(0), mp.mpf(0), 0
     xn = mp.mpf(1)
@@ -114,6 +117,16 @@ def S_term_check(j, a, b):
     return worst
 
 
+def roundtrip_x(s0, tol):
+    """Amendment 1: solve s(x) = s0 with a bracketing solver inside (0, 1/256), after an explicit sign check."""
+    lo, hi = mp.mpf(1)/20000, mp.mpf(1)/5000
+    f = lambda x: s_of_x(x, tol) - s0
+    flo, fhi = f(lo), f(hi)
+    if flo * fhi >= 0:
+        raise ValueError("roundtrip_x: no sign change on the bracket [1/20000, 1/5000]")
+    return mp.findroot(f, (lo, hi), solver="anderson")
+
+
 # ---------------------------------------------------------------- rationality test
 def rational_square(s, fit=FIT_DPS, confirm=CONFIRM_DPS, height=HEIGHT):
     """Is s^2 rational with numerator and denominator <= height? Returns (verdict, p, q, residual_at_confirm)."""
@@ -156,7 +169,17 @@ def self_test():
     w = S_term_check(0, mp.mpf(1)/7, mp.mpf(1)/11)
     out["S_series_recurrences_vs_direct_(a,b)=(1/7,1/11)"] = mp.nstr(w, 5)
     ok5 = w < mp.mpf(10)**(-300)
-    out["all_ok"] = bool(ok1 and ok2 and ok3 and ok4 and ok5)
+    x0 = roundtrip_x(mp.sqrt(2), tol)
+    v6, p6, q6, _ = rational_square(s_of_x(x0, tol))
+    out["roundtrip_s0^2=2"] = (v6, p6, q6, mp.nstr(x0, 20))
+    ok6 = v6 == "identifié" and (p6, q6) == (2, 1)
+    try:
+        quartic_frobenius(mp.mpf(1)/200, tol)
+        ok7 = False
+    except ValueError:
+        ok7 = True
+    out["radius_guard_raises_at_1/200"] = ok7
+    out["all_ok"] = bool(ok1 and ok2 and ok3 and ok4 and ok5 and ok6 and ok7)
     print(json.dumps(out, ensure_ascii=False, indent=1))
     return 0 if out["all_ok"] else 1
 
@@ -188,6 +211,11 @@ def run(out_path):
             "script_blob": blob, "work_dps": WORK_DPS, "fit_dps": FIT_DPS, "confirm_dps": CONFIRM_DPS, "height": HEIGHT}
     controls_ok = True
 
+    def dump(step):
+        cert["last_step_written"] = step
+        json.dump(cert, open(out_path, "w"), ensure_ascii=False, indent=1)
+        print(f"--- {step} written", flush=True)
+
     # E1 positive control: recompute Omega from eq:Omegahyp
     F = hyp2f1_series(mp.mpf(1)/8, mp.mpf(3)/8, mp.mpf(1), mp.mpf(1)/9, tol)
     S0 = S_series(0, mp.mpf(1)/4, mp.mpf(1)/16, tol)
@@ -197,12 +225,13 @@ def run(out_path):
     cert["E1"] = {"omega_computed_60": mp.nstr(omega, 60), "omega_printed": OMEGA_PRINTED,
                   "abs_diff": mp.nstr(diff, 5), "threshold": "5e-35",
                   "verdict": "contrôle positif réussi" if e1 else "contrôle positif ÉCHOUÉ: arrêt"}
+    print(json.dumps(cert["E1"], ensure_ascii=False, indent=1), flush=True)
     if not e1:
         controls_ok = False
         cert["stopped_after"] = "E1"
-        json.dump(cert, open(out_path, "w"), ensure_ascii=False, indent=1)
-        print(json.dumps(cert["E1"], ensure_ascii=False, indent=1))
+        dump("E1")
         return 1
+    dump("E1")
 
     # E2: [2F1(1/8,3/8;1;1/9)]^2 versus the quartic-mirror holomorphic period at x = 1/2304 (expected from Clausen, not pinned)
     p0_target, _ = quartic_frobenius(mp.mpf(1)/2304, tol)
@@ -215,11 +244,15 @@ def run(out_path):
                   "verdict": "identifié" if d2 < mp.mpf(10)**(-CONFIRM_DPS) else "non identifié",
                   "negative_control_abs_diff_at_1/2305": mp.nstr(d2n, 5),
                   "negative_control_behaved": bool(e2_neg_ok)}
+    print(json.dumps(cert["E2"], ensure_ascii=False, indent=1), flush=True)
+    dump("E2")
 
     # E3: CM test at x = 1/2304 through the period ratio s, s^2 rational of height <= HEIGHT
     s_t = s_of_x(mp.mpf(1)/2304, tol)
     v, p, q, res = rational_square(s_t)
     cert["E3"] = {"s_60": mp.nstr(s_t, 60), "verdict": v, "s2": (f"{p}/{q}" if p is not None else None), "residual": res}
+    print(json.dumps(cert["E3"], ensure_ascii=False, indent=1), flush=True)
+    dump("E3_target")
     negs = {}
     for xs in ("1/2000", "1/3000"):
         num, den = xs.split("/")
@@ -228,9 +261,10 @@ def run(out_path):
         negs[xs] = {"verdict": vn, "s2": (f"{pn}/{qn}" if pn is not None else None)}
     cert["E3"]["negative_controls"] = negs
     cert["E3"]["negative_controls_behaved"] = all(n["verdict"].startswith("non identifié") for n in negs.values())
+    dump("E3_negative_controls")
     # internal code-path control (not an independent CM point): pick s0^2 = 2, solve s(x0) = s0, re-test
     s0 = mp.sqrt(2)
-    x0 = mp.findroot(lambda x: s_of_x(x, tol) - s0, mp.mpf(1)/10000)
+    x0 = roundtrip_x(s0, tol)
     v0, p0_, q0_, _ = rational_square(s_of_x(x0, tol))
     cert["E3"]["internal_roundtrip_control"] = {"s0^2": "2", "x0_30": mp.nstr(x0, 30), "verdict": v0,
                                                 "s2": (f"{p0_}/{q0_}" if p0_ is not None else None),
@@ -239,7 +273,7 @@ def run(out_path):
     controls_ok &= bool(cert["E3"]["negative_controls_behaved"] and rt_ok)
     cert["controls_ok"] = bool(controls_ok)
     cert["tier"] = "N (numerical identification with digit margin), producer = verifier"
-    json.dump(cert, open(out_path, "w"), ensure_ascii=False, indent=1)
+    dump("final")
     print(json.dumps(cert, ensure_ascii=False, indent=1))
     return 0 if controls_ok else 1
 
