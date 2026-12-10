@@ -1,0 +1,14 @@
+{
+ "_status": "DRAFT, NOT PUBLISHED. A Zenodo DOI is permanent and cannot be withdrawn. To publish: the owner says yes a second time, then copies this file to the root of https://github.com/xaviercallens/k3-period-toolbox as .zenodo.json, enables the repository in Zenodo's GitHub integration, and creates a GitHub release (for example v0.1.0).",
+ "title": "k3-period-toolbox: certified monodromy and lattice tools for K3 Picard–Fuchs operators",
+ "upload_type": "software",
+ "version": "0.1.0",
+ "license": "MIT",
+ "creators": [{"name": "Callens, Xavier"}],
+ "description": "Exploratory toolbox for the K3 surfaces that appear in Feynman integrals and cosmological correlators. Given a Picard–Fuchs operator in a JSON spec, it computes the Riemann scheme and series integrality (exact arithmetic), the monodromy with certified ball arithmetic (SageMath + ore_algebra) and exact recognition inside the balls, the orbit lattice of the point of maximal unipotent monodromy, its genus and its monodromy-invariant even overlattices, and optional Lean 4 statements for the integer arithmetic. Its regression reproduces, with no mismatch, reference certificates for the equal-mass banana, the Apéry–Fermi family, the quartic mirror, 3F2(1/2,1/2,1/2) and the order-5 operator of the one-loop cosmological box (arXiv:2610.38725). Outputs are computations and recognitions, not theorems about the geometry; the toolbox does not identify a transcendental lattice by itself.",
+ "keywords": ["K3 surfaces", "Picard–Fuchs operators", "monodromy", "transcendental lattice", "Feynman integrals", "cosmological correlators", "ball arithmetic", "Lean 4"],
+ "related_identifiers": [
+  {"identifier": "https://github.com/xaviercallens/k3-period-toolbox", "relation": "isSupplementTo", "scheme": "url"},
+  {"identifier": "arXiv:2610.38725", "relation": "references", "scheme": "arxiv"}
+ ]
+}

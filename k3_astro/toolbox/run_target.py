@@ -25,8 +25,10 @@ Comparator rules:
 * a key absent from a certificate is a comparator ERROR (exit 3), never a pass;
 * not_reproduced entries must carry a non-empty reason (else ERROR).
 
-Exit codes: 0 every entry holds (or SKIP outside --regression), 1 mismatch / failing step / SKIP in --regression,
-2 refusal (forbidden --out, --skip-sage outside the self-test, --regression with --skip-sage), 3 comparator error.
+Exit codes: 0 every entry holds and every step ran, 1 mismatch / failing step / SKIP in --regression,
+2 refusal (forbidden --out, --skip-sage outside the self-test, --regression with --skip-sage), 3 comparator error,
+4 incomplete: outside --regression, some step or entry was SKIP (e.g. no Sage, or --lean-scratch with no Lean root);
+the steps that ran are fine, but a SKIP is never reported as exit 0 (open-source fix 2026-12-10).
 
 --skip-sage exists only for the self-test: step 2 is then replaced by a loader that adapts an existing
 K3_ASTRO_*_MONODROMY.json; entries whose toolbox value was copied from the very certificate they are compared with are
@@ -66,7 +68,7 @@ FAILING_VERDICT = re.compile(r"FAIL|ERROR|NOT_MET", re.I)
 STEP_TIMEOUT = {"pfop": 1800, "monodromy": 14400, "lattice": 7200, "leangen": 3600}
 GENUS_HELPER = os.path.join(HERE, "genus_helper.sage")
 
-EXIT_OK, EXIT_MISMATCH, EXIT_REFUSED, EXIT_ERROR = 0, 1, 2, 3
+EXIT_OK, EXIT_MISMATCH, EXIT_REFUSED, EXIT_ERROR, EXIT_INCOMPLETE = 0, 1, 2, 3, 4
 
 PASS_STATUSES = ("pass", "pass_recomputed_from_loaded", "pass_loaded_self")
 COMPARES = ("eq", "string", "gt0", "nonzero", "nonempty", "set", "subset", "keys", "genus", "smith_of", "sympy_eq",
@@ -939,6 +941,8 @@ def _exit_code(steps, results, regression_mode):
         return EXIT_MISMATCH
     if regression_mode and any(s["status"].startswith("SKIP(lean") for s in steps):
         return EXIT_MISMATCH
+    if "SKIP" in st or any(s["status"].startswith("SKIP") for s in steps):
+        return EXIT_INCOMPLETE
     return EXIT_OK
 
 
@@ -984,13 +988,9 @@ def run_spec(spec_path, out, skip_sage=False, mode="full", lean_scratch=False, r
 
 
 def lean_project_root():
-    """$LEAN_PROJECT_ROOT, else the sibling worktree DualScale-wt-k3-astro next to this repository when it has a .lake
-    (review fix 2026-12-10: the regression runs the decide scratch proofs there, in a scratch file under --out)."""
-    r = os.environ.get("LEAN_PROJECT_ROOT")
-    if r:
-        return r
-    cand = os.path.join(os.path.dirname(common.REPO_ROOT), "DualScale-wt-k3-astro")
-    return cand if os.path.isdir(os.path.join(cand, ".lake")) else None
+    """$LEAN_PROJECT_ROOT, or None. The regression runs the decide scratch proofs there, in a scratch file under --out.
+    (Open-source fix 2026-12-10: the former fallback to a machine-specific sibling directory was removed.)"""
+    return os.environ.get("LEAN_PROJECT_ROOT") or None
 
 
 def regression(out, lean_scratch=True):

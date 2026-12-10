@@ -41,8 +41,8 @@ python3 run_target.py --regression --no-lean-scratch --out <DIR>       # sans le
 `toolbox/`, ou à la racine du dépôt. Les journaux de chaque étape sont dans `<DIR>/logs/<nom>/`.
 
 Preuves scratch : `leangen.py --prove-scratch` lance `lake env lean` avec `cwd = $LEAN_PROJECT_ROOT` (un projet Lean
-dont `.lake` est construit). `--regression` utilise `$LEAN_PROJECT_ROOT`, ou à défaut le worktree voisin
-`DualScale-wt-k3-astro` s'il a un `.lake`. Le fichier scratch est écrit sous `<DIR>/lean_scratch/<nom>/`, jamais dans le
+dont `.lake` est construit). `--regression` utilise `$LEAN_PROJECT_ROOT`, et rien d'autre (le repli sur un dossier
+voisin propre à cette machine a été retiré le 10 décembre 2026). Le fichier scratch est écrit sous `<DIR>/lean_scratch/<nom>/`, jamais dans le
 dépôt ni dans `$LEAN_PROJECT_ROOT` (refus, chemins littéraux et résolus, car `.lake` est un lien symbolique sur cette
 machine). `Statements.lean` n'est jamais touché.
 
@@ -60,7 +60,9 @@ python3 run_target.py --self-test
 
 Codes de sortie : 0 succès ; 1 écart ou échec ; 2 refus (`--out` interdit, `--skip-sage` hors auto-test) ; 3 pour
 `run_target.py`, erreur du comparateur ; 3 pour `leangen.py`, **SKIP** : la partie Lean n'a pas été exécutée
-(`LEAN_PROJECT_ROOT` absent). Un SKIP n'est jamais un succès ; en régression, une étape Lean SKIP rend le code non nul.
+(`LEAN_PROJECT_ROOT` absent) ; 4 pour `run_target.py` hors régression, **incomplet** : une étape ou une entrée est SKIP
+(pas de Sage, ou `--lean-scratch` sans projet Lean). Un SKIP n'est jamais un succès ; en régression, une étape Lean SKIP
+rend le code non nul.
 
 ## Contrôles qui peuvent échouer (corrections de la revue du 10 décembre 2026)
 
