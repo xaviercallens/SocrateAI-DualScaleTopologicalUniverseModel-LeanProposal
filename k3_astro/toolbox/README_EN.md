@@ -72,8 +72,8 @@ Notes:
   `lakefile.lean`). The generated Lean file imports only three Mathlib modules, which are listed at the top of the file.
 - **Licences.** SageMath and `ore_algebra` are separate projects with their own licences. They are not distributed with
   this repository. The pip metadata of the installed `ore_algebra` says GPL.
-- **Without Sage**, only step 1 runs. Read [section 7](#7-reading-verdicts-and-exit-codes): in that case `run_target.py`
-  can still exit 0.
+- **Without Sage**, only step 1 runs, and `run_target.py --spec` exits **4** (incomplete). Read
+  [section 7](#7-reading-verdicts-and-exit-codes).
 
 ## 3. Install
 
