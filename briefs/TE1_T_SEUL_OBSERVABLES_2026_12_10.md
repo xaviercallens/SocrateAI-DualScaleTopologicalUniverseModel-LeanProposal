@@ -179,4 +179,29 @@ candidats sont donc **retenus** pour l'étape 1 :
 puis le faire geler sous tag par T0. Avant ce gel, il faut encore fixer, pour chaque candidat : le cadre, le repère, le statut
 « horizon ou vide » et ce qui est déjà connu (R4).
 
+## Correction datée 2026-12-10 (soir) — le critère de `SELECTOR.md` §3 est déjà écrit et gelé
+
+**L'erreur.** Cette note, y compris son addendum, disait que le critère d'échec de `SELECTOR.md` §3 était « `TBD-AT-FREEZE` »,
+puis « ni rempli ni gelé ». **C'est faux.** J'avais lu la version de `main` de K3-DarkMatter, qui n'est pas à jour.
+
+**L'état réel.** Il se trouve sur la branche de la PR #107 de K3-DarkMatter (ouverte, non fusionnée), au commit `78e8c7e`.
+- T0 a collé verbatim son « Critère d'échec pré-enregistré du sélecteur attracteur » le 2026-12-09.
+- T0 l'a gelé le même jour sous le tag annoté `selector-freeze-2026-12-09`.
+
+Le texte n'est donc pas modifié ici. Le choix du propriétaire, les candidats (c) et (e), se range ainsi dans le critère gelé :
+
+- **(c), isométries de Hodge et automorphismes → Niveau 1 de T0, condition 1** (« séparation structurale » : groupe
+  d'automorphismes, fibration, monodromie, arithmétique de T(X)).
+  - Le texte gelé note qu'aucune propriété de ce niveau n'est calculée dans le protocole et qu'aucun checker n'existe ; le niveau
+    se lit donc « inconclusive » tant qu'il n'y en a pas.
+  - (c) est un candidat naturel pour ce checker. L'écrire et le lancer produirait un verdict sur X₃ contre X₄, ce qui demande un
+    feu vert explicite du propriétaire. **Rien n'est lancé.**
+- **(e), vides de flux sur K3×K3 → Niveau 2 de T0** (les quatre questions du journal v3 §4.3). C'est déclaré d'avance, en
+  reprenant les notes de session du texte gelé : la quantité K3×K3 la plus proche déjà lue, l'algèbre de jauge des 7-branes,
+  passe les questions 1 et 4 et échoue aux questions 2 et 3 (variation non triviale, juge externe). (e) devra passer les quatre
+  questions pour compter.
+- **Clause d'étanchéité du texte gelé.** Aucun résultat du volet `k3_astro/` ne peut valider ni sauver le sélecteur, en
+  particulier ni TE-7 ni le résultat TE-7c sur Ω. Les candidats (c) et (e) reposent sur la littérature des cordes et des
+  surfaces K3, pas sur `k3_astro/`.
+
 Generated-by: Claude Sonnet 5.5 (2026-12-10), citations (L) vérifiées par un agent dans les sources | Verified-by: relecture des certificats et des emplacements cités | Reviewed-by: T0 N

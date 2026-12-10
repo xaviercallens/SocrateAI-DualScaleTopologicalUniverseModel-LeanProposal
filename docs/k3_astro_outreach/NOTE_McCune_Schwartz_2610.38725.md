@@ -50,6 +50,26 @@ published transcendental lattices: the equal-mass banana, the Apéry–Fermi fam
 ₃F₂(½,½,½). If the order-6 operator for equal opposite edges, or the order-8 operator for generic momenta, is available in
 machine-readable form, we would be glad to run it. A rank-6 family could also decide between the five candidates above.
 
+**A question.** 𝓛₅ has reflection monodromy, with local exponents 0, 1, 2, 3, ½, at two pairs of points:
+- the roots of Σ⁴ − 4Σ² + 12;
+- Σ = ±i/√3, the roots of 3Σ² + 1.
+
+Appendix B, after (eq:quadrel), reports the (Σ − Σ_c)^{5/2} branch of the discontinuity of V₄ at the first pair. Both pairs are
+among the singular points of your systems in `anc/box_line/singular_points.json`. Does the discontinuity of V₄ also branch at
+Σ = ±i/√3, or does the residue vanish there?
+
+**A side observation about Ω (numerical; pre-registered before it was run).**
+- (eq:Omegahyp) writes the first term of Ω as (2π³/√3)[₂F₁(1/8, 3/8; 1; 1/9)]². By Clausen's formula, this square is
+  ₃F₂(¼, ½, ¾; 1, 1; 1/9), which is the holomorphic period Σ (4n)!/(n!)⁴ xⁿ of the mirror-quartic K3 family at x = 1/2304. We
+  checked this equality to 330 digits.
+- The period ratio at that point is τ = Π₁/(2πi Π₀) = i√(3/2): PSLQ found 2τ² + 3 = 0 at 150 digits, and the relation still
+  holds at 320 digits. So x = 1/2304 appears to be a CM point of that family. If it is, the first term of Ω should have a
+  closed form in Gamma values (Chowla–Selberg). We have not derived it.
+- This is a numerical identification, not a proof. It concerns the mirror-quartic family, not the rank-5 K3 of 𝓛₅, and we
+  have not looked at the S₀ term.
+- The protocol, the script and the certificate are in the repository (`briefs/PREREG_TE7C_OMEGA_2026_12_10.md`,
+  `k3_astro/certificates/K3_ASTRO_TE7C_OMEGA.json`).
+
 With best regards,
 [owner]
 
