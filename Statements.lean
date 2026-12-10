@@ -24,6 +24,10 @@
   (39 additions, nothing changed). Their freeze is completed only by a new annotated tag set on the owner's yes;
   the 2026-12-09 tag covers the first fifteen declarations only.
 
+  ROUND 5 (2026-12-10). Six quartic-mirror statements (PQ-1..5, PQ-N) and their 10 matrix definitions, validated by the
+  owner on 2026-12-10, in namespace `QuarticLattice` (PQ_ prefix). Locked in `docs/statement_lock.json`; frozen only by a
+  new annotated tag on the owner's yes.
+
   Statements are `def … : Prop`; proofs live in `k3_astro/K3AstroProofs.lean`. This file contains no
   `theorem`, no `sorry`, no `axiom`. It is not imported by `Agora.lean`; the lakefile is unchanged
   (build: `k3_astro/build_k3_astro.sh`).
@@ -307,5 +311,67 @@ def Statement_PA_split_U12 : Prop :=
 def Statement_PA_negative_form : Prop := PA_Ambadᵀ * PA_formQ * PA_Ambad ≠ PA_formQ
 
 end AperyLattice
+
+/-! ## Round 5 (2026-12-10): quartic-mirror lattice statements PQ, validated by the owner ("Oui", 2026-12-10)
+
+Copied verbatim from `k3_astro/PROPOSED_QUARTIC_LATTICE.lean` (generator `gen_proposed_quartic_lattice.py`); only the
+namespace differs (names already carry the PQ_ prefix). Same scope as PB/PA: the ARITHMETIC of matrices read from the
+certificates; that they ARE the monodromy (recognition in certified balls), that the model elements generate Γ₀(2)+
+(explicit words), and that T = U ⊕ ⟨4⟩ is the transcendental lattice (Smith, after Batyrev) are NOT in Lean.
+Not frozen until the owner's tag. -/
+
+namespace QuarticLattice
+
+open Matrix
+
+/-- Recognised monodromy around x = 0 (MUM point), orbit basis. -/
+def PQ_R0 : Matrix (Fin 3) (Fin 3) ℤ := !![1, 0, -4; 0, 0, -1; 0, 1, 2]
+/-- Recognised monodromy around x = 1/256 (a reflection). -/
+def PQ_R1 : Matrix (Fin 3) (Fin 3) ℤ := !![0, 1, 3; 1, 0, -3; 0, 0, 1]
+/-- Loop around x = ∞: R1 · R0 (loop 0 first), written out. -/
+def PQ_Rinf : Matrix (Fin 3) (Fin 3) ℤ := !![0, 3, 5; 1, -3, -10; 0, 1, 2]
+/-- The invariant symmetric bilinear form, primitive (det −4). -/
+def PQ_formQ : Matrix (Fin 3) (Fin 3) ℤ := !![0, 1, 1; 1, 0, -2; 1, -2, 0]
+
+/-- Model of T = U ⊕ ⟨4⟩ (binary forms 2x·X² + 4z·XY + y·Y², norm 4z² − 2xy). -/
+def PQ_gramT : Matrix (Fin 3) (Fin 3) ℤ := !![0, -1, 0; -1, 0, 0; 0, 0, 4]
+/-- Model action of τ ↦ τ + 1 on T. -/
+def PQ_actCusp : Matrix (Fin 3) (Fin 3) ℤ := !![1, 0, 0; 2, 1, 4; 1, 0, 1]
+/-- Model action of the Fricke involution W₂ = [[0, 1], [-2, 0]] on T. -/
+def PQ_actW2 : Matrix (Fin 3) (Fin 3) ℤ := !![0, 1, 0; 1, 0, 0; 0, 0, -1]
+/-- The intertwiner (orbit lattice → T). -/
+def PQ_interP : Matrix (Fin 3) (Fin 3) ℤ := !![0, 1, 1; -1, 0, 2; 0, 0, 1]
+/-- Basis of T (columns) splitting its form as U ⊕ ⟨4⟩. -/
+def PQ_splitT : Matrix (Fin 3) (Fin 3) ℤ := !![0, -1, 0; 1, -128, 32; 0, -8, 1]
+/-- Negative control: R1 with one entry changed. -/
+def PQ_R1bad : Matrix (Fin 3) (Fin 3) ℤ := !![0, 1, 4; 1, 0, -3; 0, 0, 1]
+
+/-- PROPOSED PQ-1: R1 is an involution of determinant −1; R0 is maximally unipotent; the loop at ∞ has order exactly 4. -/
+def Statement_PQ_monodromy_relations : Prop :=
+  PQ_R1 * PQ_R1 = 1 ∧ PQ_R1.det = -1 ∧ (PQ_R0 - 1) ^ 3 = 0 ∧ (PQ_R0 - 1) ^ 2 ≠ 0 ∧
+  PQ_Rinf = PQ_R1 * PQ_R0 ∧ PQ_Rinf ^ 4 = 1 ∧ PQ_Rinf ^ 2 ≠ 1
+
+/-- PROPOSED PQ-2: `PQ_formQ` is invariant under both generators and has determinant −4. -/
+def Statement_PQ_form_invariant : Prop :=
+  PQ_R0ᵀ * PQ_formQ * PQ_R0 = PQ_formQ ∧ PQ_R1ᵀ * PQ_formQ * PQ_R1 = PQ_formQ ∧ PQ_formQ.det = -4
+
+/-- PROPOSED PQ-3: the intertwiner conjugates R0 to the cusp translation and R1 to minus the Fricke involution W₂
+    on T; both model elements preserve the form of T. -/
+def Statement_PQ_intertwining : Prop :=
+  PQ_interP * PQ_R0 = PQ_actCusp * PQ_interP ∧ PQ_interP * PQ_R1 = (-(PQ_actW2 * PQ_interP)) ∧
+  PQ_actW2ᵀ * PQ_gramT * PQ_actW2 = PQ_gramT ∧ PQ_actCuspᵀ * PQ_gramT * PQ_actCusp = PQ_gramT
+
+/-- PROPOSED PQ-4 (index 1): the intertwiner is unimodular and carries `PQ_formQ` to 1·(form of T). -/
+def Statement_PQ_index_one : Prop :=
+  PQ_interP.det = 1 ∧ PQ_interPᵀ * PQ_gramT * PQ_interP = (1 : ℤ) • PQ_formQ
+
+/-- PROPOSED PQ-5: explicit splitting of T as U ⊕ ⟨4⟩. -/
+def Statement_PQ_split_U4 : Prop :=
+  PQ_splitTᵀ * PQ_gramT * PQ_splitT = !![0, 1, 0; 1, 0, 0; 0, 0, 4] ∧ PQ_splitT.det = 1
+
+/-- PROPOSED PQ-N (negative control): R1 with one entry changed does not preserve the form. -/
+def Statement_PQ_negative_form : Prop := PQ_R1badᵀ * PQ_formQ * PQ_R1bad ≠ PQ_formQ
+
+end QuarticLattice
 
 end K3Astro.Statements

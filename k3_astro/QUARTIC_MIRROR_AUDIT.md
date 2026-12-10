@@ -66,7 +66,8 @@ en arithmétique exacte, et `--check` contrôle que le fichier est à jour. Tous
   reconnaissance.
 - **Rien sur les couplages de la dualité hétérotique–type II** relevés par la revue chez Klemm–Lerche–Mayr, ni sur aucune autre
   quantité physique. Rien sur le programme K3-DarkMatter.
-- **Rien de validé ni de gelé en Lean.** Les énoncés PQ ci-dessus sont des propositions. Même prouvés, ils certifieraient
+- **Gel non encore posé.** Les énoncés PQ, validés le 10 décembre 2026, sont versés dans `Statements.lean`, prouvés par `decide`
+  et verrouillés ; le gel attend un tag sur le oui du propriétaire. Ils certifient
   l'arithmétique des matrices, et non le fait qu'elles soient la monodromie de l'opérateur.
 - **Producteur = vérificateur**, et aucune relecture humaine.
 
