@@ -1,0 +1,131 @@
+{
+ "certificate": "K3_ASTRO_TE9_SPANNING_TREE_CHAIN",
+ "prereg_tag": "prereg/te9-spanning-tree-chain-2026-12-11",
+ "prereg_commit": "f492c1dfd205690c20a0bbedaceb118480c26edb",
+ "script_blob": "8b39dadd043e9e67bf5f4e72a7ef458d810f9b3d",
+ "work_dps": 80,
+ "confirm_rel": "1e-40",
+ "precision_gate": "1e-60",
+ "mutated_floor": "1e-3",
+ "k": 6,
+ "main_form": "f",
+ "mutated_form": "h",
+ "controls": {
+  "C1_lambda_sq_1d": {
+   "rel": "0.0",
+   "err": "3.1831e-93"
+  },
+  "C2_lambda_sq_2d_A": {
+   "rel": "0.0",
+   "err": "8.7087e-86"
+  },
+  "C2_lambda_sq_2d_B": {
+   "rel": "0.0",
+   "err": "8.7073e-86"
+  },
+  "C3_watson_A": {
+   "rel": "2.7809e-81",
+   "err": "6.2974e-89"
+  },
+  "C3_watson_B": {
+   "rel": "2.7809e-81",
+   "err": "2.0065e-83"
+  },
+  "C3_two_scheme_rel": "0.0",
+  "C4_mutated_watson_rel": "0.73205",
+  "C5_c2l_vs_brute_l_le_6": true,
+  "C6_m_P8": {
+   "quad_vs_series_rel": "6.246e-81",
+   "series_terms": 312,
+   "err_A": "7.4803e-89",
+   "err_B": "5.0027e-84",
+   "two_scheme_rel": "0.0"
+  },
+  "C7": {
+   "f_theta_equals_eta_quotient_n_le_400": true,
+   "f_multiplicative": true,
+   "h_multiplicative": true,
+   "f_a1_a12": [
+    1,
+    -2,
+    3,
+    4,
+    2,
+    -6,
+    -10,
+    -8,
+    9,
+    -4,
+    -10,
+    12
+   ]
+  },
+  "C8_sign_f_N24": {
+   "eps": 1,
+   "split_rel": {
+    "1": "2.52e-81",
+    "-1": "0.18177"
+   }
+  },
+  "C8_sign_h_N16": {
+   "eps": 1,
+   "split_rel": {
+    "1": "0.0",
+    "-1": "0.33676"
+   }
+  },
+  "C9_printed_constants": {
+   "det_S6_gram": 24,
+   "S3_det": 24,
+   "2|det|^(3/2)/4 == 24 sqrt6": true
+  },
+  "C10_negative_k8_pslq": null,
+  "checks": {
+   "C1": true,
+   "C2_A": true,
+   "C2_B": true,
+   "C3_A": true,
+   "C3_B": true,
+   "C4": true,
+   "C5": true,
+   "C6": true,
+   "C7_theta_eq_eta": true,
+   "C7_mult_f": true,
+   "C7_mult_h": true,
+   "C8_f": true,
+   "C8_h": true,
+   "C9": true,
+   "C10": true
+  }
+ },
+ "controls_ok": true,
+ "last_step_written": "final",
+ "m_P6": {
+  "value_60": "1.67338930297019673228343062165559807525770712134609610247515",
+  "err_A": "7.0252e-88",
+  "err_B": "6.0661e-86",
+  "two_scheme_rel": "0.0",
+  "precision_ok": true
+ },
+ "L_values": {
+  "L(f,3)_60": "0.882591498130990295139138822915518449146450917166023693657245",
+  "L(h,3)_60": "0.964194152526532852945106582313596498600712448930751986038236"
+ },
+ "mutated_target_controls": {
+  "H1_with_h_rel": "0.084633",
+  "ok": true
+ },
+ "hypotheses": {
+  "H1": {
+   "rel_residual": "2.52e-81",
+   "verdict": "confirmé"
+  },
+  "H0": {
+   "printed": "1.673389302970196732283",
+   "difference": "4.3062e-22",
+   "verdict": "concorde avec la décimale imprimée"
+  }
+ },
+ "verdicts_void": false,
+ "tier": "N (numerical agreement with digit margin), producer = verifier"
+}

@@ -1,0 +1,23 @@
+--- controls written
+--- m_P6 written
+--- L_values written
+--- final written
+{
+ "hypotheses": {
+  "H1": {
+   "rel_residual": "2.52e-81",
+   "verdict": "confirmé"
+  },
+  "H0": {
+   "printed": "1.673389302970196732283",
+   "difference": "4.3062e-22",
+   "verdict": "concorde avec la décimale imprimée"
+  }
+ },
+ "mutated": {
+  "H1_with_h_rel": "0.084633",
+  "ok": true
+ },
+ "controls_ok": true
+}
+run rc=0
