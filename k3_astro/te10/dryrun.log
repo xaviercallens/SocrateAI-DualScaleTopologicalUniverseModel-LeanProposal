@@ -1,0 +1,44 @@
+--- controls written
+--- plan written
+--- traces up to p=13 written
+--- traces up to p=23 written
+--- traces written
+--- final written
+{
+ "hypotheses": {
+  "HT1_untwisted": {
+   "primes_checked": 8,
+   "n_mismatches": 0,
+   "mismatching_primes": [],
+   "verdict": "confirmé"
+  },
+  "HT2_twisted_by_-3": {
+   "n_mismatches": 2,
+   "mismatching_primes": [
+    17,
+    23
+   ],
+   "verdict": "non confirmé"
+  },
+  "character_scan_read_only_if_both_fail": {
+   "tried": [
+    -1,
+    2,
+    -2,
+    3,
+    -3,
+    6,
+    -6
+   ],
+   "characters_that_fit_all_primes": []
+  }
+ },
+ "run_controls": {
+  "weil_bound": true,
+  "cm_zeros_at_inert_primes": true,
+  "inert_primes_checked": 4,
+  "nonzero_at_inert": []
+ },
+ "controls_ok": true,
+ "verdicts_void": false
+}

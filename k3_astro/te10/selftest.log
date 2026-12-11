@@ -1,0 +1,171 @@
+{
+ "S1_structure": {
+  "3": {
+   "deg_c4": 8,
+   "deg_c6": 12,
+   "discriminant_identity_symbolic_in_k": true,
+   "finite_factors": [
+    [
+     "3*s - 1",
+     2
+    ],
+    [
+     "s",
+     "12"
+    ],
+    [
+     "9*s**2 - 3*s + 1",
+     1
+    ],
+    [
+     "s**2 - 3*s + 1",
+     3
+    ]
+   ],
+   "deg_discriminant": 22,
+   "valuation_at_infinity": 2,
+   "euler_sum": "24",
+   "sum_m_minus_1": "17",
+   "rank_exact": "1",
+   "c4_nonzero_at_infinity": true,
+   "multiplicative": true,
+   "bad_primes": [
+    2,
+    3,
+    5
+   ]
+  },
+  "6": {
+   "deg_c4": 8,
+   "deg_c6": 12,
+   "discriminant_identity_symbolic_in_k": true,
+   "finite_factors": [
+    [
+     "3*s - 1",
+     2
+    ],
+    [
+     "6*s - 1",
+     2
+    ],
+    [
+     "s",
+     "12"
+    ],
+    [
+     "s**2 - 6*s + 1",
+     3
+    ]
+   ],
+   "deg_discriminant": 22,
+   "valuation_at_infinity": 2,
+   "euler_sum": "24",
+   "sum_m_minus_1": "18",
+   "rank_exact": "0",
+   "c4_nonzero_at_infinity": true,
+   "multiplicative": true,
+   "bad_primes": [
+    2,
+    3
+   ]
+  },
+  "7": {
+   "deg_c4": 8,
+   "deg_c6": 12,
+   "discriminant_identity_symbolic_in_k": true,
+   "finite_factors": [
+    [
+     "7*s - 1",
+     2
+    ],
+    [
+     "s",
+     "12"
+    ],
+    [
+     "9*s**2 - 7*s + 1",
+     1
+    ],
+    [
+     "s**2 - 7*s + 1",
+     3
+    ]
+   ],
+   "deg_discriminant": 22,
+   "valuation_at_infinity": 2,
+   "euler_sum": "24",
+   "sum_m_minus_1": "17",
+   "rank_exact": "1",
+   "c4_nonzero_at_infinity": true,
+   "multiplicative": true,
+   "bad_primes": [
+    2,
+    3,
+    5,
+    7,
+    13
+   ]
+  }
+ },
+ "S2_model_vs_cubic": {
+  "smooth_fibres_compared": 61,
+  "mismatches": 0
+ },
+ "S3_k3_residuals_zero": {
+  "7": 0,
+  "11": 0,
+  "13": 0,
+  "17": 0,
+  "19": 0,
+  "23": 0,
+  "29": 0,
+  "31": 0
+ },
+ "S6_primes_where_HT1_and_HT2_differ_first": [
+  5,
+  11,
+  29,
+  53,
+  59,
+  83
+ ],
+ "S7_real_plan": {
+  "k": 6,
+  "rank_correction": 0,
+  "n_primes": 76,
+  "first": [
+   5,
+   7,
+   11
+  ],
+  "last": [
+   383,
+   389,
+   397
+  ],
+  "bad": [
+   2,
+   3
+  ]
+ },
+ "checks": {
+  "S1_degrees": true,
+  "S1_identity": true,
+  "S1_euler_24": true,
+  "S1_multiplicative": true,
+  "S1_rank_matches_print": true,
+  "S1_bad_primes_k6": true,
+  "S1_bad_primes_k3": true,
+  "S2": true,
+  "S3_positive": true,
+  "S4_mutated_misses": true,
+  "S5_multiplicative": true,
+  "S5_cm_zeros": true,
+  "S5_weil": true,
+  "S5_printed_coef_row": true,
+  "S5_printed_schutt_row_is_twist": true,
+  "S6": true,
+  "S7_real_plan": true
+ },
+ "all_ok": true
+}
