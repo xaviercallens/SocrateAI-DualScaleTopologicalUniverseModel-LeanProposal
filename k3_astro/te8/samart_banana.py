@@ -41,7 +41,7 @@ from fractions import Fraction as Fr
 
 import mpmath as mp
 
-PREREG_TAG = "prereg/te8-samart-banana-2026-12-11"
+PREREG_TAG = "prereg/te8-samart-banana-2026-12-11-amend1"  # amendment 1 (2026-12-11); original tag kept
 REL = "k3_astro/te8/samart_banana.py"
 WORK_DPS = 80
 CONFIRM = mp.mpf(10) ** -40          # confirmed iff relative residual < 10^-40
@@ -366,7 +366,7 @@ def run(out_path):
                                                  "precision_ok": d["precision_ok"]}
         dump(f"I({t})")
     i16 = aux["I16_A100"]
-    v16b = i16["value"] - i16["tail"] + aux["mid_100_120"] + aux["tail_120"][0]
+    v16b = i16["value"] - i16["tail"] + aux["mid_100_120"] + aux["tail_120"]  # amendment 1: tail_series value, already unpacked
     d16 = abs(v16b - i16["value"]) / abs(i16["value"])
     p16 = bool(i16["precision_ok"] and d16 < PREC_GATE)
     cert["values"]["16"] = {"value_60": mp.nstr(i16["value"], 60), "two_cutoff_rel": mp.nstr(d16, 5), "precision_ok": p16}

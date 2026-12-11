@@ -129,3 +129,39 @@ aux preuves, n'est pas utilisée : le test est donc indépendant de la démonstr
 - Rien sur la matière noire, ni sur X₃ ou X₄.
 
 Generated-by: Claude Sonnet 5.5 (2026-12-11) | Verified-by: --self-test avant le tag | Reviewed-by: T0 N
+
+## Amendement 1 (2026-12-11, après le premier `--run`, en aveugle)
+
+**Ce qui s'est passé.** Le premier `--run`, lancé au tag `prereg/te8-samart-banana-2026-12-11` (commit `4101530`), s'est arrêté
+avec le code de sortie **3** (erreur interne) :
+
+```
+--- controls written
+--- I(1) written
+--- I(4) written
+--- I(-2) written
+--- I(-32) written
+INTERNAL ERROR: TypeError("'mpf' object is not subscriptable")
+```
+
+Le journal complet est `k3_astro/te8/run1_exit3.log`. L'erreur est à la ligne qui assemble I(16) avec la seconde coupure :
+- `tail_series` rend un triplet, déjà dépaqueté dans le `--self-test` (`ser2, ser2_err, k2 = …`) ;
+- `--run` indexait ensuite cette valeur comme un triplet (`aux["tail_120"][0]`).
+
+Aucune hypothèse n'a été évaluée, et aucune valeur de L n'a été écrite.
+
+**Aveugle.** Le certificat partiel du premier passage contient I(1), I(4), I(−2) et I(−32). Il est conservé sans avoir été lu,
+sous le nom `k3_astro/certificates/K3_ASTRO_TE8_SAMART_BANANA_RUN1_EXIT3.json`. La correction ne dépend d'aucune valeur
+calculée.
+
+**Correction, deux lignes du script, rien d'autre :**
+1. `aux["tail_120"][0]` devient `aux["tail_120"]`. C'est la même expression que celle du `--self-test`, qui calcule l'écart des
+   deux coupures.
+2. `PREREG_TAG` pointe vers le nouveau tag `prereg/te8-samart-banana-2026-12-11-amend1`, sans quoi la garde refuserait le script
+   corrigé. Le tag d'origine est conservé.
+
+Hypothèses, méthodes, seuils, contrôles et verdicts sont inchangés.
+
+**Contrôle de reproductibilité ajouté, sans effet sur les verdicts.** Après le second passage, les quatre valeurs I(1), I(4),
+I(−2) et I(−32) des deux passages seront comparées à 60 chiffres. Le calcul est déterministe : un écart serait rapporté comme une
+anomalie de l'implémentation.
