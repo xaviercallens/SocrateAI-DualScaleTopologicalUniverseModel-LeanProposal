@@ -1,0 +1,23 @@
+--- controls written
+--- m_P8 written
+--- L_values written
+--- final written
+{
+ "hypotheses": {
+  "H1": {
+   "rel_residual": "0.10791",
+   "verdict": "non confirmé"
+  },
+  "H0": {
+   "printed": "1.673389302970196732283",
+   "difference": "0.35199",
+   "verdict": "ne concorde pas"
+  }
+ },
+ "mutated": {
+  "H1_with_h_rel": "0.10791",
+  "ok": true
+ },
+ "controls_ok": true
+}
+dryrun rc=0
