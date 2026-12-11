@@ -1,0 +1,37 @@
+--- controls written
+--- I(1) written
+--- I(4) written
+--- I(-2) written
+--- I(-32) written
+--- values written
+--- final written
+{
+ "hypotheses": {
+  "H1": {
+   "rel_residual": "5.9044e-81",
+   "verdict": "confirmé"
+  },
+  "H2": {
+   "rel_residual": "1.4015e-81",
+   "verdict": "confirmé"
+  },
+  "H3a": {
+   "rel_residual": "1.8517e-81",
+   "verdict": "confirmé"
+  },
+  "H3b": {
+   "rel_residual": "5.5551e-81",
+   "verdict": "confirmé"
+  },
+  "H3c": {
+   "rel_residual": "3.7034e-81",
+   "verdict": "confirmé"
+  }
+ },
+ "mutated": {
+  "H1_with_g_rel": "0.19418",
+  "H2_with_f_rel": "0.1626",
+  "ok": true
+ },
+ "controls_ok": true
+}
